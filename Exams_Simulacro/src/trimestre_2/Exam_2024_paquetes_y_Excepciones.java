@@ -99,6 +99,7 @@ public class Exam_2024_paquetes_y_Excepciones {
 	}
 
 	public static double calcularImporte(long edad, String tipoAbono) throws geisonTapiaException {
+		assert tipoAbono == "Normal" || tipoAbono == "Familiar" || tipoAbono == "VIP" : "Tipo mal introducido";
 		double importe = 0;
 		final double importeNormal = 10, importeFamiliar = 30, importeVIP = 50;
 

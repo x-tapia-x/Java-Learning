@@ -15,7 +15,7 @@ public class pye_Ejer_04 {
 		// System.out.println("Cadena: ");
 		// cadena = sc.nextLine();
 
-		cadena = "Yo nací el 29/02/1998";
+		cadena = "Yo nací el 11429/02/1998";
 		LocalDate fecha = extraerFecha(cadena);
 
 	}
@@ -38,7 +38,7 @@ public class pye_Ejer_04 {
 			// @formatter:on
 
 		} else {
-			System.out.println("NO ENCONTRADO NADA");
+			System.out.println("NO HA ENCONTRADO NADA");
 		}
 		return fecha;
 	}
@@ -57,14 +57,31 @@ public class pye_Ejer_04 {
 			char caracter = cadena.charAt(i);
 			char carPat = patFecha.charAt(j);
 
-			if (carPat == 'n' && Character.isDigit(caracter)) {
-				textoFecha += caracter;
-				controlarPat += carPat;
-				j++;
-			} else if (carPat == '/' && caracter == '/') {
-				textoFecha += caracter;
-				controlarPat += carPat;
-				j++;
+			if (carPat == 'n') {
+				if (Character.isDigit(caracter)) {
+					textoFecha += caracter;
+					controlarPat += carPat;
+					j++;
+					if (!verificar(textoFecha, controlarPat)) {
+						i = controlarPat.length() -1; 
+						textoFecha = "";
+						controlarPat = "";
+						j = 0;
+						//i--;
+					}
+				}
+			} else {
+				if (caracter == '/') {
+					textoFecha += caracter;
+					controlarPat += carPat;
+					j++;
+				} else {
+					i = controlarPat.length() -1;
+					textoFecha = "";
+					controlarPat = "";
+					j = 0;
+					//i--;
+				}
 			}
 		}
 		return textoFecha;
@@ -95,5 +112,23 @@ public class pye_Ejer_04 {
 			}
 		}
 		return textoFecha;
+	}
+
+	public static boolean verificar(String textFecha, String patron) {
+		boolean correcto = false;
+		for (int i = 0; i < textFecha.length(); i++) {
+			char carPat = patron.charAt(i);
+			char caracter = textFecha.charAt(i);
+			if (carPat == 'n') {
+				if (caracter <= '9' && caracter >= '0') {
+					correcto = true;
+				}
+			} else {
+				if (caracter == '/') {
+					correcto = true;
+				}
+			}
+		}
+		return correcto;
 	}
 }
