@@ -15,18 +15,19 @@ public class pye_Ejer_04 {
 		// System.out.println("Cadena: ");
 		// cadena = sc.nextLine();
 
-		cadena = "Yo nací el 11429/02/1998";
+		cadena = "Yo nací el 11253a2329/02/1998123";
 		LocalDate fecha = extraerFecha(cadena);
 
 	}
 
 	public static LocalDate extraerFecha(String cadena) {
 		LocalDate fecha = null;
+		String fechaText;
 		if (cadena.matches(".*[0-3][0-9]/[0-1][0-9]/[0-9]{4}.*")) {
 			System.out.println("Bien");
 
-			System.out.println(extraerTextoFecha(cadena));
-
+			fechaText = extraerTextoFecha(cadena);
+			System.out.println(fechaText);
 			// @formatter:off
 			/*
 			Pattern p = Pattern.compile("[0-9]{2}/[0-9]{2}/[0-9]{4}");
@@ -63,11 +64,11 @@ public class pye_Ejer_04 {
 					controlarPat += carPat;
 					j++;
 					if (!verificar(textoFecha, controlarPat)) {
-						i = controlarPat.length() -1; 
+						i -= controlarPat.length();
 						textoFecha = "";
 						controlarPat = "";
 						j = 0;
-						//i--;
+						// i--;
 					}
 				}
 			} else {
@@ -76,17 +77,36 @@ public class pye_Ejer_04 {
 					controlarPat += carPat;
 					j++;
 				} else {
-					i = controlarPat.length() -1;
+					i -= controlarPat.length();
 					textoFecha = "";
 					controlarPat = "";
 					j = 0;
-					//i--;
+					// i--;
 				}
 			}
 		}
 		return textoFecha;
 	}
 
+	public static boolean verificar(String textFecha, String patron) {
+		boolean correcto = false;
+		for (int i = 0; i < textFecha.length(); i++) {
+			char carPat = patron.charAt(i);
+			char caracter = textFecha.charAt(i);
+			if (carPat == 'n') {
+				if (caracter <= '9' && caracter >= '0') {
+					correcto = true;
+				}
+			} else {
+				if (caracter == '/') {
+					correcto = true;
+				}
+			}
+		}
+		return correcto;
+	}
+	
+	// NO SIRVE //
 	public static String extraerTextoFechaFallido(String cadena) {
 		String textoFecha = "";
 		String patFecha = "nn/nn/nnnn";
@@ -114,21 +134,5 @@ public class pye_Ejer_04 {
 		return textoFecha;
 	}
 
-	public static boolean verificar(String textFecha, String patron) {
-		boolean correcto = false;
-		for (int i = 0; i < textFecha.length(); i++) {
-			char carPat = patron.charAt(i);
-			char caracter = textFecha.charAt(i);
-			if (carPat == 'n') {
-				if (caracter <= '9' && caracter >= '0') {
-					correcto = true;
-				}
-			} else {
-				if (caracter == '/') {
-					correcto = true;
-				}
-			}
-		}
-		return correcto;
-	}
+	
 }
