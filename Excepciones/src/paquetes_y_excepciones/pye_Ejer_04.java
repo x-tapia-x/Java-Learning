@@ -15,7 +15,9 @@ public class pye_Ejer_04 {
 		// System.out.println("Cadena: ");
 		// cadena = sc.nextLine();
 
-		cadena = "Yo nací el 11253a2329/02/1998123";
+		// cadena = "Yo nací el 11253a2329/02/1998123/0372004";
+		cadena = "Yo nací el 11253a23290372004";
+		// cadena = "Yo nací el 11253a2329/02/1998123";
 		LocalDate fecha = extraerFecha(cadena);
 
 	}
@@ -25,18 +27,8 @@ public class pye_Ejer_04 {
 		String fechaText;
 		if (cadena.matches(".*[0-3][0-9]/[0-1][0-9]/[0-9]{4}.*")) {
 			System.out.println("Bien");
-
 			fechaText = extraerTextoFecha(cadena);
 			System.out.println(fechaText);
-			// @formatter:off
-			/*
-			Pattern p = Pattern.compile("[0-9]{2}/[0-9]{2}/[0-9]{4}");
-			Matcher m = p.matcher(cadena);
-			if (m.find()) {
-				System.out.println("Texto extraído: " + m.group());
-			}
-			*/
-			// @formatter:on
 
 		} else {
 			System.out.println("NO HA ENCONTRADO NADA");
@@ -68,7 +60,6 @@ public class pye_Ejer_04 {
 						textoFecha = "";
 						controlarPat = "";
 						j = 0;
-						// i--;
 					}
 				}
 			} else {
@@ -81,7 +72,6 @@ public class pye_Ejer_04 {
 					textoFecha = "";
 					controlarPat = "";
 					j = 0;
-					// i--;
 				}
 			}
 		}
@@ -105,34 +95,5 @@ public class pye_Ejer_04 {
 		}
 		return correcto;
 	}
-	
-	// NO SIRVE //
-	public static String extraerTextoFechaFallido(String cadena) {
-		String textoFecha = "";
-		String patFecha = "nn/nn/nnnn";
-		String controlarPat = "";
-		char caracter, carPat;
-		for (int j = 0; j < patFecha.length(); j++) {
-			carPat = patFecha.charAt(j);
-			for (int i = 0; i < cadena.length(); i++) {
-				caracter = cadena.charAt(i);
-				if (carPat == 'n') {
-					if (caracter <= '9' && caracter >= '0') {
-						textoFecha += caracter;
-						controlarPat += carPat;
-						// break;
-					}
-				} else {
-					if (caracter == '/') {
-						textoFecha += caracter;
-						controlarPat += carPat;
-						// break;
-					}
-				}
-			}
-		}
-		return textoFecha;
-	}
-
 	
 }
