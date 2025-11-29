@@ -15,8 +15,8 @@ public class pye_Ejer_04_Bien {
 		// System.out.println("Cadena: ");
 		// cadena = sc.nextLine();
 
-		// cadena = "Yo nací el 11253a2329/02/1998123/0372004";
-		cadena = "Yo nací el 11253a23290372004";
+		 cadena = "Yo nací el 11253a2329/02/1998123/0372004";
+		// cadena = "Yo nací el 11253a23290372004";
 		// cadena = "Yo nací el 11253a2329/02/1998123";
 		LocalDate fecha = extraerFecha(cadena);
 
