@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.Scanner;
 
-public class Número_Oculto_Official {
+public class Número_Oculto {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
@@ -52,7 +52,6 @@ public class Número_Oculto_Official {
 			numOculto = generador.nextInt(rangoRandom);
 			while (numAleatorioUno == numOculto || numAleatorioDos == numOculto) {
 				numOculto = generador.nextInt(rangoRandom);
-
 			}
 
 			// LUEGO BORRAR
@@ -109,7 +108,5 @@ public class Número_Oculto_Official {
 			}
 		}
 		sc.close();
-
 	}
-
 }
