@@ -32,6 +32,9 @@ public class Exam_2024_paquetes_y_Excepciones {
 			System.out.print("Elige un tipo: ");
 			tipoAbono = sc.nextLine();
 			tipoAbono = tipoAbono.toUpperCase();
+			System.out.println(tipoAbono);
+			assert tipoAbono.equalsIgnoreCase("Normal") || tipoAbono.equalsIgnoreCase("Familiar")
+					|| tipoAbono.equalsIgnoreCase("VIP") : "Tipo mal introducido";
 			if (!validarTipoAbono(tipoAbono)) {
 				System.out.println("Tipo no válido");
 			}
@@ -99,7 +102,8 @@ public class Exam_2024_paquetes_y_Excepciones {
 	}
 
 	public static double calcularImporte(long edad, String tipoAbono) throws geisonTapiaException {
-		assert tipoAbono == "Normal" || tipoAbono == "Familiar" || tipoAbono == "VIP" : "Tipo mal introducido";
+		assert tipoAbono.equalsIgnoreCase("Normal") || tipoAbono.equalsIgnoreCase("Familiar")
+				|| tipoAbono.equalsIgnoreCase("VIP") : "Tipo mal introducido";
 		double importe = 0;
 		final double importeNormal = 10, importeFamiliar = 30, importeVIP = 50;
 
