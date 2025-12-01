@@ -16,7 +16,7 @@ public class pye_Ejer_04_Optimizado {
 		// cadena = sc.nextLine();
 		// cadena = "Yo nací el 00/02/1998123/0372004aa12/12/2012";
 		// cadena = "Yo nací el 12/02/19981233/03/2004aa32/12/2012asdf15/03/2004";
-		cadena = "Yo nací el 115/13/2003";
+		cadena = "Yo nací el 115/1a2/2003";
 		// cadena = "Yo nací el 1a29/02/1998123/03/2004a";
 		// cadena = "Yo nací el 11253a23290372004";
 		// cadena = "Yo nací el 11253a2329/02/1998123";

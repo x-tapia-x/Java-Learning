@@ -51,6 +51,7 @@ public class Ejercicio_Fechas_05 {
 
 		minsEntreHoras = ChronoUnit.MINUTES.between(hora1, hora2);
 		System.out.println("Entre la hora: " + hrMenor + " y " + hrMayor + " hay " + minsEntreHoras + " minutos");
+		System.out.println(hora1.format(DateTimeFormatter.ofPattern("HH:mm a")));
 		sc.close();
 	}
 }

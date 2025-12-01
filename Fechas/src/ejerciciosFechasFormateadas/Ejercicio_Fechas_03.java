@@ -35,6 +35,7 @@ public class Ejercicio_Fechas_03 {
 
 		fecha2 = fecha1.plusDays(dias);
 		System.out.println("Fecha transcurridos " + dias + " dias: " + fecha2);
+		
 		sc.close();
 	}
 }
