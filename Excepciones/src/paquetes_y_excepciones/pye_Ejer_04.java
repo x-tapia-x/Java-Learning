@@ -8,31 +8,32 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class pye_Ejer_04 {
+
 	static Scanner sc = new Scanner(System.in);
 
 	public static void main(String[] args) {
 		String cadena;
 		// System.out.println("Cadena: ");
 		// cadena = sc.nextLine();
-		cadena = "Yo nací el 1a29/02/1998123/0372004";
+		// cadena = "Yo nací el 00/02/1998123/0372004aa12/12/2012";
+		cadena = "Yo nací el 132/02/1998123/03/2004aa32/12/2012asdf15/03/2004";
 		// cadena = "Yo nací el 1a29/02/1998123/03/2004a";
 		// cadena = "Yo nací el 11253a23290372004";
 		// cadena = "Yo nací el 11253a2329/02/1998123";
 
 		LocalDate fecha = null;
-		if (cadena.matches(".*[0-3][0-9]/[0-1][0-9]/[0-9]{4}.*")) {
-			try {
-				fecha = extraerTextoFecha(cadena);
-				System.out.println(fecha);
-			} catch (pye_Ejer_04_MuchasFechas e) {
-				System.out.println("Se han encontrado muchas fechas");
-				System.out.println("Mensaje Excepcion: " + e.getMessage());
-			} catch (pye_Ejer_04_NingunaFecha e) {
-				System.out.println("No se ha encontrado ninguna fecha");
-				System.out.println("Mensaje Excepcion: " + e.getMessage());
+		try {
+			if (!cadena.matches(".*[0-3][0-9]/[0-1][0-9]/[0-9]{4}.*")) {
+				throw new pye_Ejer_04_NingunaFecha("Patron no coincide");
 			}
-		} else {
-			System.out.println("NO SE HA ENCONTRADO NADA");
+			fecha = extraerTextoFecha(cadena);
+			System.out.println(fecha);
+		} catch (pye_Ejer_04_MuchasFechas e) {
+			System.out.println("Se han encontrado muchas fechas");
+			System.out.println("Mensaje Excepcion: " + e.getMessage());
+		} catch (pye_Ejer_04_NingunaFecha e) {
+			System.out.println("No se ha encontrado ninguna fecha");
+			System.out.println("Mensaje Excepcion: " + e.getMessage());
 		}
 	}
 
@@ -80,33 +81,45 @@ public class pye_Ejer_04 {
 				}
 			}
 			if (j >= patFecha.length()) {
-				contFechas++;
-				if (contFechas > 1) {
-					break;
+				if (verificarFecha(textoFecha)) {
+					primeraFecha = textoFecha;
+					contFechas++;
+					if (contFechas > 1) {
+						break;
+					}
 				}
-				primeraFecha = textoFecha;
 				textoFecha = "";
 				controlarPat = "";
 				j = 0;
 			}
 		}
 
-		if (contFechas > 1) {
-			throw new pye_Ejer_04_MuchasFechas("1. Más de una fecha");
-		} else {
-			if (primeraFecha.length() == patFecha.length()) {
-				DateTimeFormatter patronFecha = DateTimeFormatter.ofPattern("dd/LL/yyyy");
+		if (primeraFecha.length() == patFecha.length()) {
+			DateTimeFormatter patronFecha = DateTimeFormatter.ofPattern("dd/LL/yyyy");
+			boolean correcto = false;
+			fecha = null;
+			do {
 				try {
 					fecha = LocalDate.parse(primeraFecha, patronFecha);
-					return fecha;
+					if (contFechas > 1) {
+						throw new pye_Ejer_04_MuchasFechas("1. Más de una fecha");
+					}
+					correcto = true;
+					// ns si cambiar esto por el return
 				} catch (DateTimeParseException e) {
-					throw new pye_Ejer_04_NingunaFecha("2. Ninguna fecha");
+					primeraFecha = textoFecha;
+					textoFecha = "";
+					if (primeraFecha.equals("")) {
+						throw new pye_Ejer_04_NingunaFecha("2. Ninguna fecha");
+					}
+					contFechas--;
 				}
-			} else {
-				// este error no deberia salir ya que antes de entrar a la funcion supuestmante
-				// hemos comprobado que haya una fecha
-				throw new pye_Ejer_04_NingunaFecha("3. Ninguna fecha");
-			}
+			} while (!correcto);
+			return fecha;
+		} else {
+			// este error no deberia salir ya que antes de entrar a la funcion supuestmante
+			// hemos comprobado que haya una fecha
+			throw new pye_Ejer_04_NingunaFecha("3. Ninguna fecha");
 		}
 	}
 
@@ -128,4 +141,14 @@ public class pye_Ejer_04 {
 		return correcto;
 	}
 
+	static boolean verificarFecha(String textFecha) {
+		LocalDate fecha;
+		DateTimeFormatter patronFecha = DateTimeFormatter.ofPattern("dd/LL/yyyy");
+		try {
+			fecha = LocalDate.parse(textFecha, patronFecha);
+			return true;
+		} catch (DateTimeParseException e) {
+			return false;
+		}
+	}
 }
