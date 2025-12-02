@@ -62,8 +62,13 @@ public class TapiaGeisonRA2RA3 {
 			salida = pedirHoraSalida(entrada);
 
 			try {
-				if (entrada.isAfter(entradaFijada)) {
-					throw new GeisonTapia("Entra tarde");
+				if (entrada.isAfter(entradaFijada) || salida.isBefore(salidaFijada)) {
+					if (salida.isBefore(salidaFijada)) {
+						throw new GeisonTapia("Sale muy temprano");
+					} else {
+						throw new GeisonTapia("Entra tarde");
+					}
+
 				} else {
 					horasTotales += ChronoUnit.HOURS.between(entrada, salida);
 					minutosTotales += calculaMinutos(entrada, salida);
@@ -71,6 +76,7 @@ public class TapiaGeisonRA2RA3 {
 			} catch (GeisonTapia e) {
 				horasTotales += 6;
 				incidencias++;
+				System.out.println("Incidencia: " + e.getMessage());
 			}
 		}
 
@@ -95,7 +101,9 @@ public class TapiaGeisonRA2RA3 {
 					num_emple = cod_emple.substring(3, cod_emple.length());
 					try {
 						num_empleado = Integer.parseInt(num_emple);
-						correcto = true;
+						if (num_empleado >= 100 && num_empleado <= 500) {
+							correcto = true;
+						}
 					} catch (NumberFormatException e) {
 						// correcto = false // no sabia que poner ya que correcto ya está como false, y
 						// volverlo a poner seria repetitivo igual funciona si o dejo vacio
