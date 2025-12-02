@@ -32,7 +32,6 @@ public class Exam_2024_paquetes_y_Excepciones {
 			System.out.print("Elige un tipo: ");
 			tipoAbono = sc.nextLine();
 			tipoAbono = tipoAbono.toUpperCase();
-			System.out.println(tipoAbono);
 			assert tipoAbono.equalsIgnoreCase("Normal") || tipoAbono.equalsIgnoreCase("Familiar")
 					|| tipoAbono.equalsIgnoreCase("VIP") : "Tipo mal introducido";
 			if (!validarTipoAbono(tipoAbono)) {
