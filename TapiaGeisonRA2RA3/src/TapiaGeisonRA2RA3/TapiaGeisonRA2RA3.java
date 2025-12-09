@@ -92,6 +92,15 @@ public class TapiaGeisonRA2RA3 {
 		boolean correcto = false;
 		do {
 			System.out.print("Codigo de empleado: ");
+			
+			
+			
+			
+			
+			
+			
+			
+			
 			cod_emple = sc.nextLine();
 			if (cod_emple.matches(regex)) {
 				String depart = cod_emple.substring(0, 3);
