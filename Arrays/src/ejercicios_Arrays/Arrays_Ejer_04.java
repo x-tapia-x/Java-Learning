@@ -24,17 +24,9 @@ public class Arrays_Ejer_04 {
 		String otroNombre;
 		System.out.println("Escribe Otro nombre: ");
 		otroNombre = sc.nextLine();
-		int pos = -1;
-
 		Arrays.sort(nombres);
 
-		for (int i = 0; i < nombres.length; i++) {
-			String nombre = nombres[i];
-			if (nombre.equalsIgnoreCase(otroNombre)) {
-				pos = i;
-				break;
-			}
-		}
+		int pos = buscar(nombres, otroNombre);
 
 		if (pos == -1) {
 			System.out.println("No encontrado");
@@ -46,6 +38,15 @@ public class Arrays_Ejer_04 {
 
 		sc.close();
 
+	}
+
+	public static int buscar(String caja[], String valorBuscar) {
+		for (int i = 0; i < caja.length; i++) {
+			if (caja[i].equalsIgnoreCase(valorBuscar)) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 }

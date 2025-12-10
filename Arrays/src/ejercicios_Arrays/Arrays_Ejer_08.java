@@ -1,0 +1,13 @@
+package ejercicios_Arrays;
+
+import java.util.Locale;
+import java.util.Scanner;
+
+public class Arrays_Ejer_08 {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		sc.useLocale(Locale.ENGLISH);
+	}
+
+}
