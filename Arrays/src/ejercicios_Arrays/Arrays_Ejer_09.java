@@ -12,6 +12,7 @@ public class Arrays_Ejer_09 {
 		String peliculas[] = { "Los Ilusionistas", "Del Revés", "Titanic", "Jurassic Park", "Jurassic World",
 				"Toy Story", "Frozen", "Blanca Nieves", "Rápidos y Furiosos", "El Conjuro", "Annabelle",
 				"Buscando a Nemo", "El Rey León", "Godzilla", "El Show de Truman", "Escape Room", "Narnia", "Zootopia",
+				
 				"Yo Antes de Ti", "Moana" };
 		int oportunidades = 5;
 		Random r = new Random();
