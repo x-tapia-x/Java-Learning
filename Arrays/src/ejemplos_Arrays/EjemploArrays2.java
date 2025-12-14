@@ -20,7 +20,7 @@ public class EjemploArrays2 {
 		for(int i=0;i<numeros.length;i++) {
 			System.out.println(numeros[i]);
 		}
-
+		sc.close();
 	}
 
 }

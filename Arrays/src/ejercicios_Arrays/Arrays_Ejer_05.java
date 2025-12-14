@@ -43,6 +43,8 @@ public class Arrays_Ejer_05 {
 			System.out.println("Comercial: " + comerciales[i]);
 			System.out.println("Ventas: " + ventas[i]);
 		}
+		
+		sc.close();
 	}
 
 	public static int buscar(String caja[], String valorBuscar) throws NoExiste {

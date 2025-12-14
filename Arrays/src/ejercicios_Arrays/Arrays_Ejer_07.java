@@ -53,6 +53,8 @@ public class Arrays_Ejer_07 {
 		for (int i = 0; i < contPrimero; i++) {
 			System.out.println(primero[i]);
 		}
+		
+		sc.close();
 	}
 
 }

@@ -1,6 +1,5 @@
 package ejemplos_Arrays;
 
-import java.util.Locale;
 import java.util.Scanner;
 
 public class Ejemplo2 {
@@ -28,7 +27,7 @@ public class Ejemplo2 {
 		}
 		
 		System.out.println("El número "+num+" aparece "+cont+" veces");
-		
+		sc.close();
 	}
 
 }

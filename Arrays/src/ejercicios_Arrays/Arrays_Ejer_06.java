@@ -27,6 +27,8 @@ public class Arrays_Ejer_06 {
 		for (int i = 0; i < frecuencias.length; i++) {
 			System.out.println("cantidad de " + i + ": " + frecuencias[i]);
 		}
+		
+		sc.close();
 	}
 
 }

@@ -1,7 +1,6 @@
 package Número_Oculto;
 
 import java.util.InputMismatchException;
-import java.util.Iterator;
 import java.util.Locale;
 import java.util.Random;
 import java.util.Scanner;
@@ -65,7 +64,7 @@ public class Número_Oculto_Oficial {
 				System.out.println(mensajeEmpate());
 			}
 		}
-
+		sc.close();
 	}
 
 	public static void mostrarTemática() {

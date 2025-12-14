@@ -16,21 +16,27 @@ public class String_Ejer_10 {
 			matricula = sc.nextLine();
 		} while (!validarMatricula(matricula));
 
-		/*
-		 * do { System.out.print("NIF: "); nif = sc.nextLine(); } while
-		 * (!validarNif(nif));
-		 * 
-		 * do { System.out.print("Codigo Postal: "); codPostal = sc.nextInt(); } while
-		 * (!validarCP(codPostal));
-		 * 
-		 * do { System.out.print("Telefono: "); telefono = sc.nextInt(); } while
-		 * (!validarTelef(telefono));
-		 * 
-		 * sc.nextLine();
-		 * 
-		 * do { System.out.print("Codigo de usuario: "); codUser = sc.nextLine(); }
-		 * while (!validarCodUser(codUser));
-		 */
+		do {
+			System.out.print("NIF: ");
+			nif = sc.nextLine();
+		} while (!validarNif(nif));
+
+		do {
+			System.out.print("Codigo Postal: ");
+			codPostal = sc.nextInt();
+		} while (!validarCP(codPostal));
+
+		do {
+			System.out.print("Telefono: ");
+			telefono = sc.nextInt();
+		} while (!validarTelef(telefono));
+
+		sc.nextLine();
+
+		do {
+			System.out.print("Codigo de usuario: ");
+			codUser = sc.nextLine();
+		} while (!validarCodUser(codUser));
 
 		System.out.println("FIN DEL PROGRAMA");
 

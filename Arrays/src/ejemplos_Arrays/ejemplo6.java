@@ -35,7 +35,7 @@ public class ejemplo6 {
 			System.out.println("El número buscado no existe");
 		else
 			System.out.println("Está en la posición:"+pos);
-		
+		sc.close();
 	}
 
 }

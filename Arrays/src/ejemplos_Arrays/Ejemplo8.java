@@ -1,7 +1,6 @@
 package ejemplos_Arrays;
 
 import java.util.Arrays;
-import java.util.EnumSet;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -56,6 +55,7 @@ public class Ejemplo8 {
 		for (int i = 0; i < resultado.length; i++) {
 			System.out.print(resultado[i] + " - ");
 		}
+		sc.close();
 	}
 
 	public static void burbuja(int v[]) {

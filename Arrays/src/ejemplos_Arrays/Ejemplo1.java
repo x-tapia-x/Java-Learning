@@ -29,7 +29,7 @@ public class Ejemplo1 {
 			if (notas[i] < 5)
 				System.out.println(notas[i]);
 		}
-		
+		sc.close();
 	}
 
 }

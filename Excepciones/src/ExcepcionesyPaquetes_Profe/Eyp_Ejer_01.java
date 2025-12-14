@@ -33,6 +33,7 @@ public class Eyp_Ejer_01 {
 		}while(!(f1.isBefore(f2)));
 
 		System.out.println("La difencia es:"+diferencia(f1,f2));
+		sc.close();
 	}
 	/**
 	 * Función que calcula la diferencia entre dos fechas. Si son del mismo mes en días y si no en meses

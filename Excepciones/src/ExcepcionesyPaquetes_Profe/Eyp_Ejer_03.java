@@ -57,7 +57,7 @@ public class Eyp_Ejer_03 {
 				System.out.println("La fecha que buscas es posterior a la anotada");
 		} while (fecha.isEqual(fechal) == false);
 		System.out.println("Fecha generado por el ordenador:"+ fecha.format(patron));
-
+		sc.close();
 	}
 
 

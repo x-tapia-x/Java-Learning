@@ -21,7 +21,7 @@ public class Eyp_Ejer_02 {
 		} catch (CadenaVaciaException e) {
 			System.out.println(e.getMessage());
 		}
-
+		sc.close();
 	}
 	/**
 	 * Función que devuelve las veces que una cadena está incluida en otra

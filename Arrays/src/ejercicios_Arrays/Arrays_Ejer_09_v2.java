@@ -1,5 +1,6 @@
 package ejercicios_Arrays;
 
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
 import java.util.Scanner;
@@ -14,35 +15,112 @@ public class Arrays_Ejer_09_v2 {
 				"Buscando a Nemo", "El Rey León", "Godzilla", "El Show de Truman", "Escape Room", "Narnia", "Zootopia",
 
 				"Yo Antes de Ti", "Moana" };
-		int oportunidades = 5;
+
+		int intentosMax = 5;
 		Random r = new Random();
-		int numR = r.nextInt(20);
+		String arrayPeli[];
+		String arrayAdivinado[];
+		int numsAntes[] = new int[20]; // El numero random puede hacer que la pelicula vuelva a ser la misma, si este
+										// se repite, por lo que lo vamos a controlar
+		int puntos = 0;
 
-		String palabra = peliculas[numR].toUpperCase();
-		String letra;
+		do {
 
-		String arraypeli[] = palabra.split("");
+			int numR = r.nextInt(20);
+			int intentos = 0;
 
-		for (int i = 0; i < oportunidades; i++) {
-			System.out.print("Escribe una letra: ");
-			letra = sc.nextLine();
-			System.out.println("Aparece: " + vecesLetra(palabra, letra) + " veces");
-		}
+			String palabra = peliculas[numR].toUpperCase();
+			String letra;
 
+			arrayPeli = palabra.split("");
+			arrayAdivinado = new String[arrayPeli.length];
+
+			rellenarArrayAdivinado(arrayAdivinado, arrayPeli);
+
+			mostrarAcertado(arrayAdivinado);
+
+			System.out.println();
+			do {
+				System.out.print("Escribe una letra: ");
+				letra = sc.nextLine();
+				if (!verificarLetra(arrayPeli, arrayAdivinado, letra)) {
+					intentos++;
+				}
+				;
+				mostrarAcertado(arrayAdivinado);
+				if (comprobarAcertado(arrayAdivinado, arrayPeli)) {
+					break;
+				}
+				System.out.println(" Intentos: " + (intentosMax - intentos));
+			} while (intentos < intentosMax);
+
+			if (comprobarAcertado(arrayAdivinado, arrayPeli)) {
+				System.out.println("Haz acertado la palabra!");
+				System.out.println("Seguimos jugando");
+				puntos += 3;
+				System.out.println();
+			} else {
+				System.out.println("Lo lamento, se acabaron tus intentos");
+				System.out.println("Fin del juego");
+			}
+		} while (comprobarAcertado(arrayAdivinado, arrayPeli));
+		System.out.println("=====================================");
+		System.out.println("Puntos Obtenidos: " + puntos);
 		sc.close();
 	}
 
-	public static int vecesLetra(String cadena, String l) {
-		String letra;
-		int cont = 0;
-		l = l.toUpperCase();
-		for (int i = 0; i < cadena.length(); i++) {
-			letra = cadena.substring(i);
-			if (letra == l) {
-				cont++;
+	public static void rellenarArrayAdivinado(String acertado[], String peli[]) {
+		acertado[0] = peli[0];
+		acertado[peli.length - 1] = peli[peli.length - 1];
+		for (int i = 1; i < acertado.length - 1; i++) {
+			if (peli[i].equals(" ")) {
+				acertado[i] = " ";
+			} else {
+				acertado[i] = "_";
 			}
 		}
-		return cont;
 	}
 
+	public static boolean verificarLetra(String peli[], String acertado[], String l) {
+		int cont = 0;
+		// for (int i = 1; i < acertado.length - 1; i++) {
+		// verificar si la letra ya ha sido introducida antes validandola en las letras
+		// del array acertado, eso se controlará con excepciones, PREGUNTAR a begoña si
+		// se tiene que controlar eso y si se cuenta como intento fallido o como 0;
+		// Sería una excepcion propia que se retorne y afuera decirle un mensaje de esa
+		// letra ya se ha introducido anterior mente
+		// }
+
+		for (int i = 1; i < peli.length - 1; i++) {
+			if (!peli[i].equals(" ")) {
+				if (peli[i].equalsIgnoreCase(l)) {
+					acertado[i] = peli[i];
+					cont++;
+				}
+			}
+		}
+		if (cont == 0) {
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	public static void mostrarAcertado(String acertado[]) {
+		System.out.print(" ");
+		for (int i = 0; i < acertado.length; i++) {
+			System.out.print(acertado[i] + " ");
+		}
+		System.out.println();
+	}
+
+	public static boolean comprobarAcertado(String acertado[], String peli[]) {
+		for (int i = 0; i < peli.length; i++) {
+			if (!peli[i].equalsIgnoreCase(acertado[i])) {
+				return false;
+			}
+		}
+		return true;
+	}
 }

@@ -28,6 +28,7 @@ public class EjemploArrays3 {
 		for(int i=0;i<cadenas.length;i++) {
 			System.out.println(cadenas[i]);
 		}
+		sc.close();
 	}
 
 }

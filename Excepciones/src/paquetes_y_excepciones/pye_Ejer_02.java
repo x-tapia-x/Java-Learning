@@ -28,6 +28,7 @@ public class pye_Ejer_02 {
 		} catch (pye_Ejer_02_cadenaVacia e) {
 			System.out.println("Una de las cadenas está vacía");
 		}
+		sc.close();
 	}
 
 	public static int numeroVeces(String cadena1, String cadena2) throws pye_Ejer_02_cadenaVacia {

@@ -1,7 +1,5 @@
 package ejemplos_Arrays;
 
-import java.util.Scanner;
-
 public class EjemploArrays1 {
 
 	public static void main(String[] args) {
@@ -13,7 +11,6 @@ public class EjemploArrays1 {
 		for(int i=0;i<numeros.length;i++) {
 			System.out.println(numeros[i]);
 		}
-
 	}
 
 }

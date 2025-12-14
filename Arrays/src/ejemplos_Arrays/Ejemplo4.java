@@ -52,6 +52,7 @@ public class Ejemplo4 {
 			// TODO Auto-generated catch block
 			System.out.println(e.getMessage());
 		}
+		sc.close();
 	}
 
 	/**

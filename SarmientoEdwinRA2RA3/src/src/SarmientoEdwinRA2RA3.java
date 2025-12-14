@@ -1,6 +1,5 @@
 package src;
 
-import java.io.ObjectInputStream.GetField;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -85,7 +84,7 @@ public class SarmientoEdwinRA2RA3 {
 		System.out.println(
 				"Has trabajado un total de : " + horatrabajadas + " horas" + " y " + minutostrabajados + " minutos");
 		System.out.println("Has cumplido un total de : " + contador + " incidencias");
-
+		sc.close();
 	}
 
 	public static boolean validarcodigo(String codigoemple) {
