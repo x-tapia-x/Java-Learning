@@ -13,20 +13,27 @@ public class Arrays_Ejer_09_v2 {
 		String peliculas[] = { "Los Ilusionistas", "Del Revés", "Titanic", "Jurassic Park", "Jurassic World",
 				"Toy Story", "Frozen", "Blanca Nieves", "Rápidos y Furiosos", "El Conjuro", "Annabelle",
 				"Buscando a Nemo", "El Rey León", "Godzilla", "El Show de Truman", "Escape Room", "Narnia", "Zootopia",
-
-				"Yo Antes de Ti", "Moana" };
+				"Yo Antes de Ti", "Avatar", "Vengadores", "Iron Man", "Capitán América", "Spider-Man", "Batman",
+				"Superman", "Wonder Woman", "Harry Potter", "El Señor de los Anillos", "El Hobbit", "Star Wars",
+				"Inception", "Interstellar", "Creed", "Piratas del Caribe", "Indiana Jones", "Transformers",
+				"Misión Imposible", "Kung Fu Panda", "Ratatouille", "Los juegos del hambre", "Buscando a Dory",
+				"La Monja", "Divergente", "La sirenita", "Cómo Entrenar a tu Dragón", "Madagascar", "El Gato con Botas",
+				"La Era de Hielo", "Big Hero", "Destino Final", "Insidious", "La Matanza de Texas", "Titanic",
+				"El Diario de Noa", "Crepúsculo", "Diario de una Pasión" };
 
 		int intentosMax = 5;
 		Random r = new Random();
 		String arrayPeli[];
 		String arrayAdivinado[];
-		int numsAntes[] = new int[20]; // El numero random puede hacer que la pelicula vuelva a ser la misma, si este
-										// se repite, por lo que lo vamos a controlar
+		int numsAntes[] = new int[peliculas.length];
+		// El numero random puede hacer que la pelicula vuelva a ser la
+		// misma, si este
+		// se repite, por lo que lo vamos a controlar
 		int puntos = 0;
 
 		do {
 
-			int numR = r.nextInt(20);
+			int numR = r.nextInt(peliculas.length);
 			int intentos = 0;
 
 			String palabra = peliculas[numR].toUpperCase();
@@ -57,10 +64,12 @@ public class Arrays_Ejer_09_v2 {
 			if (comprobarAcertado(arrayAdivinado, arrayPeli)) {
 				System.out.println("Haz acertado la palabra!");
 				System.out.println("Seguimos jugando");
+				System.out.println("-----------------------------");
 				puntos += 3;
 				System.out.println();
 			} else {
 				System.out.println("Lo lamento, se acabaron tus intentos");
+				System.out.println("La palabra era: " + palabra);
 				System.out.println("Fin del juego");
 			}
 		} while (comprobarAcertado(arrayAdivinado, arrayPeli));
