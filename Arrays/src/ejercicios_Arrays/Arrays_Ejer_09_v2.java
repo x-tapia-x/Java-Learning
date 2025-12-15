@@ -1,6 +1,5 @@
 package ejercicios_Arrays;
 
-import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
 import java.util.Scanner;
@@ -13,7 +12,7 @@ public class Arrays_Ejer_09_v2 {
 		String peliculas[] = { "Los Ilusionistas", "Del Revés", "Titanic", "Jurassic Park", "Jurassic World",
 				"Toy Story", "Frozen", "Blanca Nieves", "Rápidos y Furiosos", "El Conjuro", "Annabelle",
 				"Buscando a Nemo", "El Rey León", "Godzilla", "El Show de Truman", "Escape Room", "Narnia", "Zootopia",
-				"Yo Antes de Ti", "Avatar", "Vengadores", "Iron Man", "Capitán América", "Spider-Man", "Batman",
+				"Yo Antes de Ti", "Avatar", "Vengadores", "Iron Man", "Capitán América", "Spider Man", "Batman",
 				"Superman", "Wonder Woman", "Harry Potter", "El Señor de los Anillos", "El Hobbit", "Star Wars",
 				"Inception", "Interstellar", "Creed", "Piratas del Caribe", "Indiana Jones", "Transformers",
 				"Misión Imposible", "Kung Fu Panda", "Ratatouille", "Los juegos del hambre", "Buscando a Dory",
