@@ -1,6 +1,5 @@
 package Matrices_Ejercicios;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class Matriz_Ejer_02 {
@@ -10,13 +9,30 @@ public class Matriz_Ejer_02 {
 
 		int f, c;
 		System.out.println("CREAR UNA MATRIZ");
-		System.out.print("Filas: ");
+		System.out.print("Filas y columnas: ");
 		f = sc.nextInt();
-		System.out.print("Columna: ");
-		c = sc.nextInt();
+		c = f;
 
 		int matriz[][] = new int[f][c];
-		
+		int cont = 0;
+
+		for (int i = 0; i < f; i++) {
+			for (int j = 0; j < c; j++) {
+				if (i == j) {
+					matriz[i][j] = 1;
+				} else {
+					matriz[i][j] = 0;
+				}
+			}
+		}
+
+		for (int i = 0; i < f; i++) {
+			for (int j = 0; j < c; j++) {
+				System.out.print(matriz[i][j]);
+			}
+			System.out.println();
+		}
+
 		sc.close();
 	}
 

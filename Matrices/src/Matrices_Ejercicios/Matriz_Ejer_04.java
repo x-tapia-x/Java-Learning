@@ -1,6 +1,5 @@
 package Matrices_Ejercicios;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class Matriz_Ejer_04 {

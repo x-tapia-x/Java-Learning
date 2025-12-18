@@ -9,27 +9,39 @@ public class Matriz_Ejer_03 {
 		Scanner sc = new Scanner(System.in);
 
 		Random r = new Random();
-		int f = r.nextInt(6);
-		int c = r.nextInt(6);
+		int f = r.nextInt(5) + 2;
+		int c = r.nextInt(5) + 2;
 		int matriz[][] = new int[f][c];
-		int transpuesta[][] = new int[f][c];
-		int num = r.nextInt(10);
+		int transpuesta[][] = new int[c][f];
+		int num;
 
 		for (int i = 0; i < f; i++) {
 			for (int j = 0; j < c; j++) {
+				num = r.nextInt(10);
 				matriz[i][j] = num;
 			}
 		}
-		// 1 7 4
-		// 5 0 2
-		// 3 4 8
 
-		// 1 5 3
-		// 7 0 4
-		// 4 2 8
-		for (int i = 0; i < transpuesta.length; i++) {
+		for (int i = 0; i < f; i++) {
+			for (int j = 0; j < c; j++) {
+				System.out.print(matriz[i][j] + " ");
+			}
+			System.out.println();
 		}
 
+		System.out.println("Transpuesta: ");
+		for (int i = 0; i < f; i++) {
+			for (int j = 0; j < c; j++) {
+				num = matriz[i][j];
+				transpuesta[j][i] = num;
+			}
+		}
+		for (int i = 0; i < c; i++) {
+			for (int j = 0; j < f; j++) {
+				System.out.print(transpuesta[i][j] + " ");
+			}
+			System.out.println();
+		}
 		sc.close();
 	}
 
