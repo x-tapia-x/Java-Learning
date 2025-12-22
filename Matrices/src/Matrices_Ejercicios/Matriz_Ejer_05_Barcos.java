@@ -30,9 +30,10 @@ public class Matriz_Ejer_05_Barcos {
 
 	public static void main(String[] args) {
 
-		int f = 8, c = 8;
+		final int f = 8, c = 8;
 		char matrizJugador[][] = new char[f][c];
 		int matrizBarcos[][] = new int[f][c];
+		int matrizBarcosCopia[][] = new int[f][c];
 
 		int filaJugador = -1, columnaJugador = -1, intentosMax = 20;
 		boolean continuar;
@@ -47,7 +48,8 @@ public class Matriz_Ejer_05_Barcos {
 			}
 		} while (!continuar);
 
-		mostrarBarcos(f, c, matrizBarcos);
+		copiarBarcos(f, c, matrizBarcos, matrizBarcosCopia);
+		// mostrarBarcos(f, c, matrizBarcos);
 
 		int intentos = 0;
 		boolean ganado = true;
@@ -58,7 +60,6 @@ public class Matriz_Ejer_05_Barcos {
 			do {
 				System.out.println();
 				System.out.print("Ingresa una fila y columna(f-c): ");
-				// controlar que el número introucido no sea mayor que 7 ni menor que 0
 				String cadena = sc.nextLine();
 				int pos = cadena.indexOf("-", 1);
 				if (pos != -1 && cadena.length() == 3) {
@@ -67,6 +68,7 @@ public class Matriz_Ejer_05_Barcos {
 						filaJugador = Integer.parseInt(datos[0]);
 						columnaJugador = Integer.parseInt(datos[1]);
 						if (filaJugador >= 0 && filaJugador < f)
+							// la fila introducida no puede ser mayor que la fila
 							if (columnaJugador >= 0 && columnaJugador < c)
 								continuar = true;
 							else
@@ -142,6 +144,7 @@ public class Matriz_Ejer_05_Barcos {
 			System.out.println("Has ganado!");
 		} else {
 			System.out.println("Has perdido :( !");
+			mostrarBarcos(f, c, matrizBarcosCopia);
 		}
 		sc.close();
 	}
@@ -289,5 +292,13 @@ public class Matriz_Ejer_05_Barcos {
 		}
 
 		System.out.println(bg + color + mensaje + ANSI_RESET);
+	}
+
+	public static void copiarBarcos(int f, int c, int barcos[][], int copia[][]) {
+		for (int i = 0; i < f; i++) {
+			for (int j = 0; j < c; j++) {
+				copia[i][j] = barcos[i][j];
+			}
+		}
 	}
 }
