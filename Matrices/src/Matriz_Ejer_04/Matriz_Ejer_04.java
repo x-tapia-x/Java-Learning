@@ -1,4 +1,4 @@
-package Matrices_Ejercicios;
+package Matriz_Ejer_04;
 
 import java.util.Scanner;
 
