@@ -8,35 +8,33 @@ public class EscudosEjercitoRomano {
 	static Scanner sc = new Scanner(System.in);
 
 	public static void main(String[] args) {
-
-		int canalActual, canalDeseado, sumaCanales;
-
+		int legionarios, tam, sobra, escudos = 0;
 		do {
-			canalActual = pedirCanal("Canal Actual: ");
-			canalDeseado = pedirCanal("Canal Deseado: ");
-
-			sumaCanales = canalActual + canalDeseado;
-			if (sumaCanales > 99) {
-				System.out.println("Resto: " + sumaCanales % 99);
-			} else {
-				System.out.println(canalDeseado - canalActual);
+			System.out.print("Legionarios: ");
+			legionarios = sc.nextInt();
+			if (legionarios > 10000000) {
+				System.out.println("No se pueden superar los 10 Millones de legionarios");
 			}
-		} while (canalActual != 0 || canalDeseado != 0);
+		} while (legionarios > 10000000);
+
+		while (legionarios > 0) {
+			tam = (int) Math.sqrt(legionarios);
+			legionarios = legionarios - (tam * tam);
+
+			escudos += calculo(tam);
+		}
+		System.out.println("Escudos: " + escudos);
 	}
 
-	public static int pedirCanal(String mensaje) {
-		int canal = 0;
-		boolean correcto = false;
-		do {
-			System.out.print(mensaje);
-			try {
-				canal = sc.nextInt();
-				correcto = true;
-			} catch (InputMismatchException e) {
-				sc.nextLine();
-				System.out.println("Error: Debe ser un número");
-			}
-		} while (!correcto);
-		return canal;
-	};
+	public static int calculo(int tam) {
+		int escudos = 0;
+		escudos += (tam - 2) * 4 * 2; // los del borde centro
+		escudos += 4 * 3; // los del borde esquinas
+		if (tam > 1) { // todos los del centro
+			escudos += (tam - 2) * (tam - 2);
+		} else {
+			escudos+=1;
+		}
+		return escudos;
+	}
 }
