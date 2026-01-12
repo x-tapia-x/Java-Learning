@@ -1,4 +1,4 @@
-package Ejer_01_Satelite;
+package Clases_Ejer_01_Satelite;
 
 public class Satelite {
 
