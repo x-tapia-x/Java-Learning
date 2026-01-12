@@ -12,6 +12,7 @@ public class Etiqueta {
 		for (int i = 0; i < ancho; i++) {
 			System.out.print(caracter);
 		}
+
 		System.out.println();
 		System.out.print(caracter);
 		for (int i = 0; i < ancho - 2; i++) {

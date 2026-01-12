@@ -13,6 +13,12 @@ public class Satelite {
 		paralelo = p;
 	}
 
+	public Satelite(int m, int p, int d) {
+		meridiano = m;
+		paralelo = p;
+		distancia = d;
+	}
+
 	public boolean estaOrbita() {
 		return distancia > 0;
 	}
