@@ -30,7 +30,22 @@ public class Clases_Ejer_03_Alumnos {
 			alumnos[i] = new Alumno(matricula, notas);
 
 			alumnos[i].mostrarAlumnoNotas();
+
 		}
 
+		int aux[];
+		for (int j = 1; j < alumnos.length; j++) {
+			for (int k = 0; k < alumnos.length - j; k++)
+				if (alumnos[k].getMedia() > alumnos[k + 1].getMedia()) {
+					aux = alumnos[k];
+					alumnos[k] = alumnos[k + 1];
+					alumnos[k + 1] = ;
+				}
+		}
+		
+		for (int j = 0; j < notas.length; j++) {
+			alumnos[j].mostrarAlumnoNotas();
+		}
 	}
+
 }

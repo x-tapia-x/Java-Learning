@@ -5,6 +5,7 @@ public class Alumno {
 	private String matricula;
 
 	private int[] notas = new int[3];
+	private int media;
 
 	public Alumno() {
 	}
@@ -12,6 +13,10 @@ public class Alumno {
 	public Alumno(String m, int[] n) {
 		matricula = m;
 		notas = n;
+		media = 0;
+		for (int i = 0; i < n.length; i++) {
+			media += n[i];
+		}
 	}
 
 	public void mostrarAlumnoNotas() {
@@ -23,6 +28,10 @@ public class Alumno {
 
 	public String getMatricula() {
 		return matricula;
+	}
+
+	public int getMedia() {
+		return media;
 	}
 
 }

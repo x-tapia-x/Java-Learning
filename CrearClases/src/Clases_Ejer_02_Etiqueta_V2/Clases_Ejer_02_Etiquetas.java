@@ -8,7 +8,7 @@ public class Clases_Ejer_02_Etiquetas {
 		// TODO Auto-generated method stub
 		Scanner sc = new Scanner(System.in);
 
-		Etiqueta miEtiqueta = new Etiqueta('+', 6, 3);
+		Etiqueta miEtiqueta = new Etiqueta('+', 7, 6);
 		miEtiqueta.dibujar();
 		System.out.println("==============");
 		miEtiqueta.dibujarCarcasa();
