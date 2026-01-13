@@ -18,6 +18,7 @@ public class EjemClases1 {
 		Scanner sc = new Scanner(System.in);
 		miPersona1 = new Persona('H');
 		miPersona2 = new Persona('M', "22222B", 43, 3, false);
+		
 		// Pedir datos de persona por teclado
 		Persona miPersona3;
 		System.out.print("Introduce NIF: ");
