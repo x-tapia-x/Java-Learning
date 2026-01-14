@@ -1,4 +1,4 @@
-package Ejer_02_Etiqueta_V2_Clases;
+package Ejer_02_Etiqueta_v2_Clases;
 
 public class Etiqueta {
 

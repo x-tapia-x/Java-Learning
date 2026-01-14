@@ -2,7 +2,7 @@ package Ejer_02_Etiqueta_Clases;
 
 import java.util.Scanner;
 
-public class Clases_Ejer_02_Etiquetas {
+public class Ejer_02_Etiquetas {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

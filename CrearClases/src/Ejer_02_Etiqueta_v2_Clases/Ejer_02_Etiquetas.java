@@ -1,8 +1,8 @@
-package Ejer_02_Etiqueta_V2_Clases;
+package Ejer_02_Etiqueta_v2_Clases;
 
 import java.util.Scanner;
 
-public class Clases_Ejer_02_Etiquetas {
+public class Ejer_02_Etiquetas {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

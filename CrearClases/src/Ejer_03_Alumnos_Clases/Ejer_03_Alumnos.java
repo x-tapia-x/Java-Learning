@@ -2,7 +2,7 @@ package Ejer_03_Alumnos_Clases;
 
 import java.util.Scanner;
 
-public class Clases_Ejer_03_Alumnos {
+public class Ejer_03_Alumnos {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
