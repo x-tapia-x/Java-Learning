@@ -4,12 +4,10 @@ import java.util.Scanner;
 
 import Ejer_03_Alumnos_Clases.Alumno;
 
-public class Ejer_04_AlumsAprobados {
+public class Ejer_06_AlumsAprobados {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		Scanner sc = new Scanner(System.in);
-
-		Alumno alum1 = new Alumno();
 
 		Alumno[] alumnos = new Alumno[3];
 		String matricula;
@@ -47,7 +45,7 @@ public class Ejer_04_AlumsAprobados {
 			alumnos[i].mostrarAlumnoNotas();
 		}
 
-		System.out.println("Alumos Aprobados: ");// +Alumno.ge);
+		System.out.println("Alumos Aprobados: "Alumno.get);// +Alumno.ge);
 	}
 
 	public static void burbujaClase(Alumno[] arrayClase) {
