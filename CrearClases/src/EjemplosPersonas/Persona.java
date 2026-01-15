@@ -9,6 +9,11 @@ public class Persona {
 	private int edad, numHijos;
 	private char sexo;
 	private boolean casado;
+	private static int numPersonas = 0, bodas = 0, casados = 0;
+
+	public Persona() {
+		numPersonas++;
+	}
 
 	public Persona(char s) {
 		nif = "";
@@ -16,6 +21,7 @@ public class Persona {
 		numHijos = 0;
 		casado = false;
 		sexo = s;
+		numPersonas++;
 	}
 
 	public Persona(char s, String n, int e, int nh, boolean c) {
@@ -24,6 +30,10 @@ public class Persona {
 		numHijos = nh;
 		sexo = s;
 		casado = c;
+		numPersonas++;
+		if (c) {
+			casados++;
+		}
 	}
 
 	public void cumplirAnyos() {
@@ -35,6 +45,8 @@ public class Persona {
 			return false;
 		else {
 			casado = true;
+			bodas++;
+			casados++;
 			return true;
 		}
 	}
@@ -61,4 +73,18 @@ public class Persona {
 		return sexo;
 	}
 
+	public static int getNumPersonas() {
+		// un metodo que solo usa variables estáticas es statico
+		return numPersonas;
+	}
+
+	public static int getNumBodas() {
+		// un metodo que solo usa variables estáticas es statico
+		return bodas;
+	}
+
+	public static int getNumCasados() {
+		// un metodo que solo usa variables estáticas es statico
+		return casados;
+	}
 }

@@ -1,5 +1,62 @@
 package Ejer_05_Frutas_Clases;
 
 public class Fruta {
+	private String nombreFruta, procedencia;
+	private int kilos; // seria mejor un double, no?
+	private double precioCosteKilo, precioVentaKilo;
+
+	private static double beneficio = 0;
+
+	public static double getBeneficio() {
+		return beneficio;
+	}
+
+	public Fruta(String nombreFruta, String procedencia, int kilos, double precioCosteKilo, double precioVentaKilo) {
+		this.nombreFruta = nombreFruta;
+		this.procedencia = procedencia;
+		this.kilos = kilos;
+		this.precioCosteKilo = precioCosteKilo;
+		this.precioVentaKilo = precioVentaKilo;
+		// deberia comprobar aqui que el coste no sea mayor que el de venta???
+
+	}
+
+	public void mostrarFruta() {
+		System.out.println(" --> " + nombreFruta);
+		System.out.println("Procedencia: " + procedencia);
+		System.out.println("Kilos: " + kilos);
+		System.out.println("Coste: " + precioCosteKilo + "€");
+		System.out.println("Venta: " + precioVentaKilo + "€");
+	}
+
+	public boolean rebajar(double precioRebajado) {
+
+		if (precioRebajado > precioCosteKilo) {
+			precioVentaKilo = precioRebajado;
+			return true;
+		}
+		return false;
+	}
+
+	public double vender(int cantidadKilos) throws ventaException {
+		if (kilos - cantidadKilos >= 0) {
+			kilos -= cantidadKilos;
+			double precio = cantidadKilos * precioVentaKilo;
+			beneficio += precio;
+			return precio;
+		}
+		throw new ventaException("Error, insuficiente " + nombreFruta);
+
+	}
+
+	public boolean equals(Fruta f2) {
+		if (this.procedencia == f2.procedencia)
+			return true;
+		return false;
+	}
+
+	public String getNombreFruta() {
+		return nombreFruta;
+	}
 
 }

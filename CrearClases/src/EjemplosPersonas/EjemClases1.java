@@ -18,7 +18,7 @@ public class EjemClases1 {
 		Scanner sc = new Scanner(System.in);
 		miPersona1 = new Persona('H');
 		miPersona2 = new Persona('M', "22222B", 43, 3, false);
-		
+
 		// Pedir datos de persona por teclado
 		Persona miPersona3;
 		System.out.print("Introduce NIF: ");
@@ -45,6 +45,11 @@ public class EjemClases1 {
 		System.out.println(miPersona1.toString());
 		System.out.println(miPersona2.toString());
 		System.out.println(miPersona3.toString());
+		// System.out.println("Numero total de personas: " + Persona.numPersonas);
+		// esto es en caso de que en la clase esté en privado
+		System.out.println("Numero total de personas: " + Persona.getNumPersonas());
+		System.out.println("Bodas celebradas: " + Persona.getNumBodas());
+		System.out.println("Casados: " + Persona.getNumCasados());
 	}
 
 }

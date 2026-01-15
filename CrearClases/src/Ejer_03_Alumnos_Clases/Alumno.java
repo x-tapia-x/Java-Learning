@@ -4,7 +4,7 @@ public class Alumno {
 
 	private String matricula;
 
-	private int[] notas = new int[3];
+	private int[] notas = new int[4];
 	private int media;
 
 	public Alumno() {
