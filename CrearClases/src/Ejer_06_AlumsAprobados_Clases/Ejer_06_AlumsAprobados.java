@@ -2,8 +2,6 @@ package Ejer_06_AlumsAprobados_Clases;
 
 import java.util.Scanner;
 
-import Ejer_03_Alumnos_Clases.Alumno;
-
 public class Ejer_06_AlumsAprobados {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -45,7 +43,7 @@ public class Ejer_06_AlumsAprobados {
 			alumnos[i].mostrarAlumnoNotas();
 		}
 
-		System.out.println("Alumos Aprobados: "Alumno.get);// +Alumno.ge);
+		System.out.println("Alumos Aprobados: "+Alumno.getAlumnosAprobados());
 	}
 
 	public static void burbujaClase(Alumno[] arrayClase) {

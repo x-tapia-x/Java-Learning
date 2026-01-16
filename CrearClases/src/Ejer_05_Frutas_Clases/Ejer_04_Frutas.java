@@ -12,10 +12,10 @@ public class Ejer_04_Frutas {
 		f2.mostrarFruta();
 		f3.mostrarFruta();
 
-		if (f1.equals(f2)) {
+		if (f1.equalsProcedencia(f2)) {
 			System.out.println(f1.getNombreFruta() + " y " + f2.getNombreFruta() + " tienen la misma procedencia");
 		}
-		if (f1.equals(f4)) {
+		if (f1.equalsProcedencia(f4)) {
 			System.out.println(f1.getNombreFruta() + " y " + f4.getNombreFruta() + " tienen la misma procedencia");
 		}
 

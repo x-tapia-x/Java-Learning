@@ -8,7 +8,7 @@ public class Alumno {
 	private int media;
 
 	private static int alumnosAprobados = 0;
-	
+
 	public Alumno() {
 	}
 
@@ -19,6 +19,7 @@ public class Alumno {
 		for (int i = 0; i < n.length; i++) {
 			media += n[i];
 		}
+		media = media / n.length;
 
 		if (media >= 5) {
 			alumnosAprobados++;

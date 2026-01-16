@@ -49,7 +49,7 @@ public class Fruta {
 
 	}
 
-	public boolean equals(Fruta f2) {
+	public boolean equalsProcedencia(Fruta f2) {
 		if (this.procedencia == f2.procedencia)
 			return true;
 		return false;
