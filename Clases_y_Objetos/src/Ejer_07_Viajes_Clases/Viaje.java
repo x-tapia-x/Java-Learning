@@ -7,7 +7,7 @@ public class Viaje {
 	private int reservas;
 
 	private static int viajes = 0;
-	private static int recaudacion = 0;
+	private static double recaudacion = 0;
 
 	public Viaje(String originCity, String destinationCity, int plazas, double importe) {
 		this.originCity = originCity;
@@ -32,16 +32,16 @@ public class Viaje {
 	public double reservarPlazas(int numPlazasAdultos, int numPlazasNiños) {
 		double precio = 0;
 		int numPlazas = numPlazasAdultos + numPlazasNiños;
-		if (plazas - numPlazas >= 0) {
+		if (plazas - (reservas + numPlazas) >= 0) {
 			precio = numPlazasAdultos * importe + numPlazasNiños * importe;
-			reservas++;
+			reservas += numPlazas;
 			recaudacion += precio;
 			return precio;
 		}
 		return 0;
 	}
 
-	public static int getRecaudacion() {
+	public static double getRecaudacion() {
 		return recaudacion;
 	}
 
@@ -51,13 +51,11 @@ public class Viaje {
 		}
 		return false;
 	}
-	
 
 	@Override
 	public String toString() {
 		return "Viaje [originCity=" + originCity + ", destinationCity=" + destinationCity + ", code=" + code
 				+ ", plazas=" + plazas + ", importe=" + importe + ", reservas=" + reservas + "]";
 	}
-
 
 }
