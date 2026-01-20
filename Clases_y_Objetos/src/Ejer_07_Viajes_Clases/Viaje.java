@@ -33,7 +33,7 @@ public class Viaje {
 		double precio = 0;
 		int numPlazas = numPlazasAdultos + numPlazasNiños;
 		if (plazas - (reservas + numPlazas) >= 0) {
-			precio = numPlazasAdultos * importe + numPlazasNiños * importe;
+			precio = numPlazasAdultos * importe + (numPlazasNiños * importe * 0.8);
 			reservas += numPlazas;
 			recaudacion += precio;
 			return precio;
@@ -48,6 +48,7 @@ public class Viaje {
 	public boolean modificarPlazas(int newPlazas) {
 		if (newPlazas >= reservas) {
 			plazas = newPlazas;
+			return true;
 		}
 		return false;
 	}

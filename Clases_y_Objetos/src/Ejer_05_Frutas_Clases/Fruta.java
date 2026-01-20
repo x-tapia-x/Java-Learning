@@ -29,20 +29,21 @@ public class Fruta {
 		System.out.println("Venta: " + precioVentaKilo + "€");
 	}
 
-	public boolean rebajar(double precioRebajado) {
+	public boolean rebajar(double imp) {
 
-		if (precioRebajado > precioCosteKilo) {
-			precioVentaKilo = precioRebajado;
-			return true;
+		if (precioVentaKilo - imp < precioCosteKilo) {
+			return false;
 		}
-		return false;
+		precioVentaKilo -= imp;
+		return true;
 	}
 
 	public double vender(int cantidadKilos) throws ventaException {
-		if (kilos - cantidadKilos >= 0) {
+		double precio = 0;
+		if (kilos >= cantidadKilos) {
 			kilos -= cantidadKilos;
-			double precio = cantidadKilos * precioVentaKilo;
-			beneficio += precio;
+			precio = cantidadKilos * precioVentaKilo;
+			beneficio += cantidadKilos * (precioVentaKilo - precioCosteKilo);
 			return precio;
 		}
 		throw new ventaException("Error, insuficiente " + nombreFruta);
@@ -50,7 +51,7 @@ public class Fruta {
 	}
 
 	public boolean equalsProcedencia(Fruta f2) {
-		if (this.procedencia == f2.procedencia)
+		if (this.procedencia.equalsIgnoreCase(f2.procedencia))
 			return true;
 		return false;
 	}

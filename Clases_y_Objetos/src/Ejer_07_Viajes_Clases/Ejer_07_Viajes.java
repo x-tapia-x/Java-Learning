@@ -17,8 +17,18 @@ public class Ejer_07_Viajes {
 		v2.reservarPlazas(4, 5);
 
 		// PREGUNTAR BIEN
-		v1.modificarPlazas(25);
-		v2.modificarPlazas(10);
+		
+		if (v1.modificarPlazas(25)) {
+			System.out.println("Se han modificado las plazas con exito --> v1");
+		} else {
+			System.out.println("error al modificar las plazas --> v1");
+		}
+		
+		if (v2.modificarPlazas(9)) {
+			System.out.println("Se han modificado las plazas con exito --> v2");
+		} else {
+			System.out.println("error al modificar las plazas --> v2");
+		}
 
 		System.out.println(v1.toString());
 		System.out.println(v2.toString());

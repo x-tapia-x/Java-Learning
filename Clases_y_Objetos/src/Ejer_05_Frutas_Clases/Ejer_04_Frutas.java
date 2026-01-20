@@ -5,8 +5,7 @@ public class Ejer_04_Frutas {
 		Fruta f1 = new Fruta("Mamey", "México", 8, 5, 6.5);
 		Fruta f2 = new Fruta("Chirimoya", "India", 15, 2.5, 3.3);
 		Fruta f3 = new Fruta("Manzana", "España", 20, 2, 3);
-		Fruta f4 = new
-				Fruta("Uva", "México", 100, 1, 0.5);
+		Fruta f4 = new Fruta("Uva", "México", 100, 1, 0.5);
 
 		f1.mostrarFruta();
 		f2.mostrarFruta();
