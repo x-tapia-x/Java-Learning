@@ -49,6 +49,7 @@ public class Vehiculo {
 		if (!alquilado)
 			return false;
 		alquilado = false;
+		vehiculosAlq--;
 		return true;
 	}
 

@@ -5,15 +5,115 @@ import java.util.Scanner;
 public class Ejer_03_Cargamentos {
 
 	static Scanner sc = new Scanner(System.in);
-	
+
+	static Cargamento cargamentos[];
+	static int cargAltas = 0;
+
 	public static void main(String[] args) {
-		Cargamento cargamentos[] = new Cargamento[10];
-		int opcion;
-		menu();
+		int cantCarg;
+
 		do {
-			System.out.print("Opción: ");
-			opcion = sc.nextInt();
-		} while (opcion != 1 && opcion != 2 && opcion != 3 && opcion != 4 && opcion != 5 && opcion != 6);
+			System.out.print("Cargamentos: ");
+			cantCarg = sc.nextInt();
+			if (cantCarg < 1 || cantCarg > 10) {
+				System.out.println("Num de cargamentos max 10 y min 1");
+			}
+		} while (cantCarg < 1 || cantCarg > 10);
+
+		cargamentos = new Cargamento[cantCarg];
+
+		int opcion = 0;
+		do {
+			menu();
+			do {
+				System.out.print("Opción: ");
+				opcion = sc.nextInt();
+			} while (opcion < 1 || opcion > 7);
+
+			String nombreFruta, procedencia;
+			int kilos, pos;
+			double precioCosteKilo, precioVentaKilo;
+			double rebaja;
+			boolean noEncontrado = true;
+			sc.nextLine();
+			switch (opcion) {
+			case 1:
+				if (cargAltas <= cargamentos.length) {
+					System.out.print("Nombre fruta: ");
+					nombreFruta = sc.nextLine();
+					System.out.print("Procedencia: ");
+					procedencia = sc.nextLine();
+					System.out.print("Kilos: ");
+					kilos = sc.nextInt();
+					System.out.print("Precio Coste: ");
+					precioCosteKilo = sc.nextDouble();
+					System.out.print("Precio Venta: ");
+					precioVentaKilo = sc.nextDouble();
+
+					cargamentos[cargAltas] = new Cargamento(nombreFruta, procedencia, kilos, precioCosteKilo,
+							precioVentaKilo);
+					cargAltas++;
+
+				} else {
+					System.out.println("Cantidad de cargamentos superada");
+				}
+				break;
+			case 2:
+				for (int i = 0; i < cargAltas; i++) {
+					System.out.println(cargamentos[i].toString());
+					System.out.println("--------");
+				}
+				break;
+			case 3:
+				System.out.print("Nombre fruta: ");
+				nombreFruta = sc.nextLine();
+				System.out.print("Procedencia: ");
+				procedencia = sc.nextLine();
+				// hay que tenerlo en cuenta en la busqueda??
+
+				System.out.print("Rebaja: ");
+				rebaja = sc.nextDouble();
+
+				pos = buscarCargamento(nombreFruta);
+				if (pos >= 0) {
+					cargamentos[pos].rebajar(rebaja);
+				} else {
+					System.out.println("Cargamento no encontrado");
+				}
+
+				break;
+			case 4:
+
+				System.out.print("Nombre fruta: ");
+				nombreFruta = sc.nextLine();
+				System.out.print("Kilos: ");
+				kilos = sc.nextInt();
+				pos = 0;
+				do {
+					pos = buscarCargamento2(nombreFruta, pos);
+					if (pos >= 0) {
+						if (kilos >= cargamentos[pos].getKilos())
+							cargamentos[pos].vender(kilos);
+						else {
+							noEncontrado = false;
+						}
+					} else {
+						System.out.println("Cargamento no encontrado");
+					}
+				} while (noEncontrado);
+
+				break;
+			case 5:
+				System.out.println("Beneficio Almacen: " + Cargamento.getBeneficio());
+				break;
+			case 6:
+				borrarTodosLosCargamentos();
+				break;
+			case 7:
+				System.out.println("Fin del programa");
+				break;
+			}
+		} while (opcion != 7);
 	}
 
 	public static void menu() {
@@ -24,5 +124,44 @@ public class Ejer_03_Cargamentos {
 		System.out.println(" 4. Vender");
 		System.out.println(" 5. Beneficio obtenido");
 		System.out.println(" 6. Borrar los cargamentos con 0kg");
+		System.out.println(" 7. Salir");
 	}
+
+	public static int buscarCargamento(String nombreF) {
+		for (int i = 0; i < cargAltas; i++) {
+			if (cargamentos[i].getNombreFruta() == nombreF) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	public static int buscarCargamento2(String nombreF, int post) {
+		for (int i = post; i < cargAltas; i++) {
+			if (cargamentos[i].getNombreFruta() == nombreF) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	public static void borrarTodosLosCargamentos() {
+		for (int i = 0; i < cargAltas; i++) {
+			// System.out.println(cargamentos[i].getKilos());
+			if (cargamentos[i].getKilos() == 0) {
+				cargamentos[i] = null;
+				arreglarCargamentos(i);
+				// 
+				i--;
+			}
+		}
+	}
+
+	public static void arreglarCargamentos(int pos) {
+		for (int i = pos; i < cargAltas; i++) {
+			cargamentos[i] = cargamentos[i + 1];
+		}
+		cargAltas--;
+	}
+
 }

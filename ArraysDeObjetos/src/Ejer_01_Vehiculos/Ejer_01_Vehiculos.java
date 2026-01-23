@@ -48,12 +48,14 @@ public class Ejer_01_Vehiculos {
 		System.out.println("1. Alquilar");
 		System.out.println("2. Devolver");
 		System.out.println("3. Ver info");
+		System.out.println("4. Info general");
+		System.out.println("5. Salir");
 		do {
 			opcion = sc.nextInt();
-			if (opcion > 3 || opcion < 0) {
+			if (opcion > 5 || opcion < 1) {
 				System.out.println("Opcion no válida");
 			}
-		} while (opcion > 3 || opcion < 0);
+		} while (opcion > 5 || opcion < 1);
 		System.out.println("Anota la matricula: ");
 		sc.nextLine();
 		String matricula;
@@ -75,6 +77,11 @@ public class Ejer_01_Vehiculos {
 			break;
 		case 3:
 			v.infoVehiculo();
+			break;
+		case 4:
+			break;
+		case 5:
+			System.out.println("Fin del programa");
 			break;
 		}
 

@@ -54,7 +54,7 @@ public class Ejer_02_Garajes {
 		do {
 			System.out.print("Opción: ");
 			opcion = sc.nextInt();
-		} while (opcion != 1 && opcion != 2 && opcion != 3 && opcion != 4 && opcion != 5);
+		} while (opcion < 1 || opcion > 5);
 		int posG;
 		switch (opcion) {
 		case 1:
