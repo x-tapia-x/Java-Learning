@@ -1,0 +1,8 @@
+Geison,Tapia,10,2004-03-15
+Franklin,Bonilla,7,2004-02-26
+Karoll,Trejos,9,1998-06-11
+Edwin,Sarmiento,8,2006-02-27
+Pablo,Pietro,6.9,2006-05-18
+Rodrigo,Hernandez,8.5,2006-07-23
+Joan,Alaya,10,2005-05-03
+Yennifer,Cuevas,6,2005-09-09
