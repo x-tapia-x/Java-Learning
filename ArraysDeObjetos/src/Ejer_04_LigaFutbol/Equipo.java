@@ -16,11 +16,10 @@ public class Equipo {
 	public void anotarPartido(Equipo eq2, int goles1, int goles2) {
 		this.golesFavor += goles1;
 		this.golesContra += goles2;
-		
-		
+
 		eq2.golesFavor += goles1;
 		eq2.golesContra += goles2;
-		
+
 	}
 
 	public String getNombre() {

@@ -50,6 +50,7 @@ public class Ejer_04_LigaFutbol {
 					golesEq1 = sc.nextInt();
 					System.out.println("Goles de " + equipos[pos2] + ": ");
 					golesEq2 = sc.nextInt();
+					eq1.anotarPartido(eq2, goles1, goles2);
 				}
 				break;
 			case 2:
