@@ -21,8 +21,15 @@ public class Persona {
 		mayoresEdad++;
 		return true;
 	}
-}
 
+	public void cumplirAños() {
+		edad++;
+	}
+
+	public static int getMayoresEdad() {
+		return mayoresEdad;
+	}
+}
 
 
 

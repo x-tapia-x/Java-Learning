@@ -8,6 +8,6 @@ public class Main {
 		Persona p4 = new Persona();
 		Persona p5 = new Persona("Jose", 17);
 
-		System.out.println(Persona.getMayoresEdad());
+		// System.out.println(Persona.getMayoresEdad());
 	}
 }
