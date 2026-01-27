@@ -1,4 +1,4 @@
-package Matrices_Ejer_04;
+package Matrices_Ejer_04_Bingo;
 
 import java.util.Arrays;
 import java.util.Random;
@@ -29,6 +29,7 @@ public class Jugador {
 				} while (buscarNum(num, carton));
 				carton[i][j] = num;
 			}
+			Arrays.sort(carton[i]);
 		}
 	}
 
