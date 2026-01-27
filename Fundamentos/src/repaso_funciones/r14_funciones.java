@@ -12,7 +12,7 @@ public class r14_funciones {
 	    int pos = Arrays.binarySearch(nums, 1);
 	    System.out.println(pos);
 	}
-	
+
 	public static void procesar(int[] v) {
 	    Arrays.fill(v, 0, 2, -1);
 	    Arrays.sort(v);

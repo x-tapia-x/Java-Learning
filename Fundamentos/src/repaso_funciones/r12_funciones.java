@@ -6,14 +6,14 @@ import java.util.Random;
 public class r12_funciones {
 
 	public static void main(String[] args) {
-		
+
 		int[] nums = { 2, -3, 5, 1, 8 };
 		int[] positivos = new int[5];
 		Random r = new Random();
 		int num;
 		int contPositivos = 0;
-		for (int i = 0; i < nums.length; i++) {
-			num = nums[i];
+		for (int num2 : nums) {
+			num = num2;
 			if (num >= 0) {
 				positivos[contPositivos] = num;
 				contPositivos++;
@@ -23,7 +23,7 @@ public class r12_funciones {
 		for (int i = 0; i < contPositivos; i++) {
 			System.out.println(positivos[i]);
 		}
-		
+
 	}
 
 

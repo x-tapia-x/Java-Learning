@@ -6,7 +6,7 @@ import java.util.Random;
 public class r11_funciones {
 
 	public static void main(String[] args) {
-		
+
 		int[] nums = { 2, -3, 5, 1, 8 };
 		int[] positivos = new int[5];
 
@@ -14,8 +14,8 @@ public class r11_funciones {
 		int num;
 		int contPositivos = 0;
 
-		for (int i = 0; i < nums.length; i++) {
-			num = nums[i];
+		for (int num2 : nums) {
+			num = num2;
 			if (num >= 0) {
 				positivos[contPositivos] = num;
 				contPositivos++;
@@ -24,8 +24,8 @@ public class r11_funciones {
 
 		Arrays.sort(positivos);
 
-		for (int i = 0; i < positivos.length; i++) {
-			System.out.println(positivos[i]);
+		for (int element : positivos) {
+			System.out.println(element);
 		}
 
 	}

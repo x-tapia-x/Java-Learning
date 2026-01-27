@@ -12,8 +12,8 @@ public class r13_funciones {
 		Random r = new Random();
 		int num;
 		int contPositivos = 0;
-		for (int i = 0; i < nums.length; i++) {
-			num = nums[i];
+		for (int num2 : nums) {
+			num = num2;
 			if (num >= 0) {
 				positivos[contPositivos] = num;
 				contPositivos++;

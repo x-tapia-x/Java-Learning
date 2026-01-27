@@ -9,7 +9,7 @@ public class ejer17 {
 		int[] nums = { 9, 3, 5, 1 };
 		Arrays.sort(nums);
 		System.out.println(nums[0]);
-		
+
 	}
 
 }

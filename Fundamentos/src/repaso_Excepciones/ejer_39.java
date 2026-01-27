@@ -6,8 +6,8 @@ import java.util.Scanner;
 public class ejer_39 {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
-		
-		
+
+
 		boolean correcto = false;
 		boolean mayor;
 		do {
@@ -20,8 +20,8 @@ public class ejer_39 {
 				sc.nextLine();
 			}
 		} while (!correcto);
-		
-		
+
+
 		sc.close();
 	}
 }

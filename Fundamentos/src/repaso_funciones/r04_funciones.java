@@ -9,8 +9,8 @@ public class r04_funciones {
 		int nums[] = { 1, 3, 5, 7, 9, 5 };
 		Arrays.fill(nums, 0, 3, 2);
 
-		for (int i = 0; i < nums.length; i++) {
-			System.out.print(nums[i] + ", ");
+		for (int num : nums) {
+			System.out.print(num + ", ");
 		}
 	}
 

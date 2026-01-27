@@ -2,7 +2,7 @@ package repaso_String;
 
 
 public class ejer_06 {
-	
+
 	public static void main(String[] args) {
 		contarA("programacion");
 	}
@@ -16,5 +16,5 @@ public class ejer_06 {
 		}
 		System.out.println(contador);
 	}
-	
+
 }

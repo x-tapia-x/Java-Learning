@@ -65,6 +65,6 @@ public class Zapping {
 			}
 		} while (!correcto);
 		return canal;
-	};
+	}
 
 }

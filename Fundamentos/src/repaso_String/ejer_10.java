@@ -1,7 +1,7 @@
 package repaso_String;
 
 public class ejer_10 {
-	
+
 	public static void main(String[] args) {
 		System.out.println(buscar("examen"));
 	}

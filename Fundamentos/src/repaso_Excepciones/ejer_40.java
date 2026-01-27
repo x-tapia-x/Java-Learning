@@ -4,7 +4,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ejer_40 {
-	
+
 	static Scanner sc = new Scanner(System.in);
 	public static void main(String[] args) {
 		int number;
@@ -25,5 +25,5 @@ public class ejer_40 {
 		} while (!correcto);
 		return num;
 	}
-	
+
 }

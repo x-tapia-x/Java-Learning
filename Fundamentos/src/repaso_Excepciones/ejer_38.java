@@ -2,8 +2,8 @@ package repaso_Excepciones;
 
 public class ejer_38 {
 	public static void main(String[] args) {
-		
-		
+
+
 		int num = Integer.parseInt("-5");
 		try {
 			if (num < 0) {
@@ -14,6 +14,6 @@ public class ejer_38 {
 			System.out.println("Error: " + e.getMessage());
 		}
 
-		
+
 	}
 }

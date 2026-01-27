@@ -6,6 +6,6 @@ public class ejer_05 {
 
 		String clave = "12345";
 		System.out.println(clave.matches("\\d{5}"));
-		
+
 	}
 }
