@@ -1,4 +1,4 @@
-package Matrices_Ejer_04;
+package Matrices_Ejer_04_Bingo;
 
 import java.util.Random;
 

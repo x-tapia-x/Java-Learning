@@ -65,6 +65,10 @@ public class Cargamento {
 		return nombreFruta;
 	}
 
+	public String getProcedencia() {
+		return procedencia;
+	}
+
 	@Override
 	public String toString() {
 		return "Cargamento [nombreFruta=" + nombreFruta + ", procedencia=" + procedencia + ", kilos=" + kilos
@@ -75,5 +79,4 @@ public class Cargamento {
 		return kilos;
 	}
 
-	
 }
