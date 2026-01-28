@@ -59,10 +59,10 @@ public class Ejer_04_LigaFutbol_Ficheros {
 			do {
 				System.out.print("Opción: ");
 				opt = sc.nextInt();
-				if (opt < 0 && opt > 4) {
+				if (opt < 0 || opt > 4) {
 					System.out.println("Opción no válida");
 				}
-			} while (opt < 0 && opt > 4);
+			} while (opt < 0 || opt > 4);
 
 			String nameEq1, nameEq2;
 			int pos1, pos2;

@@ -37,13 +37,13 @@ public class misFunciones {
 		String fechaString;
 		boolean correcto = false;
 		do {
-			System.out.print("Anota una fecha: ");
+			System.out.print("Anota una fecha" + patron + ": ");
 			fechaString = sc.nextLine();
 			try {
 				fecha = LocalDate.parse(fechaString, patronFecha);
 				correcto = true;
 			} catch (DateTimeParseException e) {
-				System.out.println("Fecha incorrecta");
+				System.out.println("Formato de fecha incorrecta");
 			}
 		} while (!correcto);
 		return fecha;
@@ -54,6 +54,22 @@ public class misFunciones {
 		boolean correcto = false;
 		do {
 			System.out.print("Anota un número: ");
+			try {
+				numero = sc.nextInt();
+				correcto = true;
+			} catch (InputMismatchException e) {
+				System.out.println("No es un Entero");
+				sc.nextLine();
+			}
+		} while (!correcto);
+		return numero;
+	}
+
+	public static int pedirEntero2(String mensaje) {
+		int numero = 0;
+		boolean correcto = false;
+		do {
+			System.out.print(mensaje);
 			try {
 				numero = sc.nextInt();
 				correcto = true;

@@ -24,16 +24,16 @@ public class Equipo {
 			this.victorias++;
 			this.puntos += 3;
 			eq2.derrotas++;
-			eq2.puntos += 0;
 		} else {
 			if (goles1 < goles2) {
 				eq2.victorias++;
-				this.puntos += 3;
+				eq2.puntos += 3;
 				this.derrotas++;
-				this.puntos += 0;
 			} else {
 				this.empates++;
 				eq2.empates++;
+				this.puntos++;
+				eq2.puntos++;
 			}
 		}
 
@@ -42,7 +42,7 @@ public class Equipo {
 	public int getPuntos() {
 		return puntos;
 	}
-	
+
 	public String getNombre() {
 		return nombre;
 	}
@@ -52,5 +52,5 @@ public class Equipo {
 		return "Equipo [nombre=" + nombre + ", victorias=" + victorias + ", derrotas=" + derrotas + ", empates="
 				+ empates + ", golesFavor=" + golesFavor + ", golesContra=" + golesContra + ", puntos=" + puntos + "]";
 	}
-	
+
 }
