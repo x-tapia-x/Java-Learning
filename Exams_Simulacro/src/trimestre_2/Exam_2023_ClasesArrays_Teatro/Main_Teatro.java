@@ -93,6 +93,12 @@ public class Main_Teatro {
 									System.out.println("No se ha podido realizar la compra");
 								} else {
 									System.out.println("Compra realizada de: " + precioCompra + "€");
+									for (int i = 0; i < eNormal; i++) {
+										elegirButaca("Normal", pos);
+									}
+									for (int i = 0; i < eVIP; i++) {
+										elegirButaca("VIP", pos);
+									}
 								}
 							} else
 								System.out.println("No se puede superar las 5 entradas en total");
@@ -110,6 +116,46 @@ public class Main_Teatro {
 			System.out.println();
 		} while (opt != 6);
 		System.out.println(" == FIN DEL PROGRAMA == ");
+	}
+
+	public static void elegirButaca(String tipo, int pos) {
+		String posBut;
+		boolean entradaOcupada = false, tipoIncorrecto;
+		int[] posButaca = new int[2];
+		representaciones[pos].mostrarButacas();
+		do {
+			do {
+				tipoIncorrecto = true;
+				System.out.print("Elije una butaca(f-c): ");
+				posBut = sc.nextLine();
+				if (posBut.substring(1, 2).equals("-")) {
+					posButaca[0] = Integer.parseInt(posBut.split("-")[0]);
+					posButaca[1] = Integer.parseInt(posBut.split("-")[1]);
+					if (tipo.equals("Normal")) {
+						if (posButaca[0] < 3) {
+							System.out.println("Tipo de entrada no coincide");
+						} else {
+							tipoIncorrecto = false;
+						}
+					} else {
+						if (tipo.equals("VIP")) {
+							if (posButaca[0] >= 3) {
+								System.out.println("Tipo de entrada no coincide");
+							} else {
+								tipoIncorrecto = false;
+							}
+						}
+					}
+				} else {
+					System.out.println("Butaca incorrecta");
+				}
+			} while (posButaca[0] >= 8 || posButaca[1] >= 5 || tipoIncorrecto);
+			if (!representaciones[pos].elegirButaca(posButaca[0], posButaca[1])) {
+				entradaOcupada = true;
+			} else {
+				System.out.println("Butaca elegida con exito!");
+			}
+		} while (entradaOcupada);
 	}
 
 	public static boolean validarFormatoCodObra(String cod) {

@@ -2,6 +2,7 @@ package trimestre_2.Exam_2023_ClasesArrays_Teatro;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 
 public class Representación {
 	private String cod;
@@ -9,10 +10,11 @@ public class Representación {
 	LocalDate fecha;
 	int contVIP, contNormales;
 
-	// static final int EntradasVIP = 15, EntradasNormales = 25;
-	static final int EntradasVIP = 7, EntradasNormales = 5;
+	static final int EntradasVIP = 15, EntradasNormales = 25;
+	// static final int EntradasVIP = 7, EntradasNormales = 5;
 	static final double costeVIP = 20, costeNormal = 14;
 	static double totalRecaudado;
+	char[][] butacas = new char[8][5];
 
 	public Representación() {
 
@@ -22,6 +24,10 @@ public class Representación {
 		this.titulo = titulo;
 		this.fecha = fecha;
 		this.cod = crearCodigo(titulo, fecha);
+
+		for (int i = 0; i < butacas.length; i++) {
+			Arrays.fill(butacas[i], 'D');
+		}
 	}
 
 	private String crearCodigo(String titulo, LocalDate fecha) {
@@ -36,13 +42,28 @@ public class Representación {
 			return 0;
 		if (contNormales + eNormal > EntradasNormales)
 			return 0;
-		// aqui se debeia poner lo de la matriz CREO
-
 		contVIP += eVIP;
 		contNormales += eNormal;
 		double precio = costeNormal * eNormal + costeVIP * eVIP;
 		totalRecaudado += precio;
 		return precio;
+	}
+
+	public void mostrarButacas() {
+		for (int i = 0; i < butacas.length; i++) {
+			for (int j = 0; j < butacas[i].length; j++) {
+				System.out.print(" |" + butacas[i][j] + "| ");
+			}
+			System.out.println();
+		}
+	}
+
+	public boolean elegirButaca(int fila, int columna) {
+		if (butacas[fila][columna] == 'O') {
+			return false;
+		}
+		butacas[fila][columna] = 'O';
+		return true;
 	}
 
 	public LocalDate getFecha() {
@@ -72,7 +93,5 @@ public class Representación {
 		return "Representación [cod=" + cod + ", titulo=" + titulo + ", fecha=" + fecha + ", contVIP=" + contVIP
 				+ ", contNormales=" + contNormales + "]";
 	}
-
-
 
 }

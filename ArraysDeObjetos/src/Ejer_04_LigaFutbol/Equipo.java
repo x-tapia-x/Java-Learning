@@ -2,7 +2,7 @@ package Ejer_04_LigaFutbol;
 
 public class Equipo {
 	private String nombre;
-	private int victorias, derrotas;
+	private int victorias, derrotas, partidos;
 	private int empates, golesFavor, golesContra;
 	private int puntos;
 
@@ -37,6 +37,8 @@ public class Equipo {
 			}
 		}
 
+		this.partidos++;
+		eq2.partidos++;
 	}
 
 	public int getPuntos() {
