@@ -183,6 +183,8 @@ public class Main_Teatro {
 		return -1;
 	}
 
+	// Hay forma de hacer la anterior funcion y la siguiente en una???
+	// Aunque sea con cosas que desconocemos
 	public static int buscarCod(String cod) {
 		for (int i = 0; i < contRepre; i++) {
 			if (representaciones[i].getCod().equals(cod)) {
