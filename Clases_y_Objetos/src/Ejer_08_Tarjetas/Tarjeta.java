@@ -47,9 +47,9 @@ public class Tarjeta {
 	public boolean recargar(double importe, String clave, int mes, int año) {
 		if (mes == 0)
 			return false;
-		if (this.año > año)
+		if (this.año < año)
 			return false;
-		if (this.año == año && this.mes > mes)
+		if (this.año == año && this.mes < mes)
 			return false;
 		if (!this.clave.equals(clave))
 			return false;

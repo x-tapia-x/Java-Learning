@@ -81,5 +81,34 @@ public class Ejer_08_Tarjetas {
 		System.out.println(t2.toString());
 		System.out.println(t3.toString());
 		System.out.println(t4.toString());
+		
+		if (t1.pagar(5, "0123", 12, 2030))
+			System.out.println("12. Pagado con exito");
+		else
+			System.out.println("12. Error al pagar - No hay saldo");
+		
+		if (t1.pagar(5, "1123", 12, 2030))
+			System.out.println("Recargado con exito");
+		else
+			System.out.println("No se ha podido recargar");
+		
+		if (t1.recargar(5, "0123", 12, 2030))
+			System.out.println("2. Recargado con exito");
+		else
+			System.out.println("2. No se ha podido recargar");
+		
+		if (t1.pagar(5, "0123", 12, 2030))
+			System.out.println("13. Pagado con exito");
+		else
+			System.out.println("13. Error al pagar - No hay saldo");
+		if (t1.pagar(5, "0123", 12, 2030))
+			System.out.println("13. Pagado con exito");
+		else
+			System.out.println("13. Error al pagar - No hay saldo");
+		
+		System.out.println(t1.toString());
+		System.out.println(t2.toString());
+		System.out.println(t3.toString());
+		System.out.println(t4.toString());
 	}
 }
