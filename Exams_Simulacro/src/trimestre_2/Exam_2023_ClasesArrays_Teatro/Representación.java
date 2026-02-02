@@ -10,10 +10,10 @@ public class Representación {
 	LocalDate fecha;
 	int contVIP, contNormales;
 
-	static final int EntradasVIP = 15, EntradasNormales = 25;
+	private static final int EntradasVIP = 15, EntradasNormales = 25;
 	// static final int EntradasVIP = 7, EntradasNormales = 5;
-	static final double costeVIP = 20, costeNormal = 14;
-	static double totalRecaudado;
+	private static final double costeVIP = 20, costeNormal = 14;
+	private static double totalRecaudado;
 	char[][] butacas = new char[8][5];
 
 	public Representación() {

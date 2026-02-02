@@ -32,14 +32,15 @@ public class Main_Teatro2 {
 			System.out.println("3. Mostrar la información de todas las representaciones");
 			System.out.println("4. Comprar entradas");
 			System.out.println("5. Mostrar importe total recaudado");
-			System.out.println("6. Salir");
+			System.out.println("6. Dar de alta una representación en pos 2");
+			System.out.println("7. Salir");
 			do {
 				System.out.print("Opción: ");
 				opt = sc.nextInt();
-				if (opt > 6 || opt < 1) {
+				if (opt > 7 || opt < 1) {
 					System.out.println("Opción no válida");
 				}
-			} while (opt > 6 || opt < 1);
+			} while (opt > 7 || opt < 1);
 
 			String titulo, codObra;
 			LocalDate fecha;
@@ -48,17 +49,21 @@ public class Main_Teatro2 {
 			int pos;
 			switch (opt) {
 			case 1:
-				sc.nextLine();
-				System.out.print("Titulo: "); // Hamlet
-				titulo = sc.nextLine();
-				fecha = misFunciones.pedirFechaFormateada("dd/MM/yyyy"); // 04/05/2026
-				pos = buscarFecha(fecha);
-				if (pos == -1) {
-					representaciones[contRepre++] = new Representación(titulo, fecha);
-					System.out.println("Representación creada con éxito");
+				if (contRepre > representaciones.length) {
+					System.out.println("Total de presentaciones alcanzados");
 				} else {
-					System.out.println("Esa fecha ya está usada");
-					// DUDA: Se debe volver a pedir la fecha?
+					sc.nextLine();
+					System.out.print("Titulo: "); // Hamlet
+					titulo = sc.nextLine();
+					fecha = misFunciones.pedirFechaFormateada("dd/MM/yyyy"); // 04/05/2026
+					pos = buscarFecha(fecha);
+					if (pos == -1) {
+						representaciones[contRepre++] = new Representación(titulo, fecha);
+						System.out.println("Representación creada con éxito");
+					} else {
+						System.out.println("Esa fecha ya está usada");
+						// DUDA: Se debe volver a pedir la fecha?
+					}
 				}
 				break;
 			case 2:
@@ -107,9 +112,24 @@ public class Main_Teatro2 {
 			case 5:
 				System.out.println("Total Recaudado: " + Representación.getTotalRecaudado());
 				break;
+			case 6:
+				if (contRepre > representaciones.length) {
+					System.out.println("Total de presentaciones alcanzados");
+				} else {
+					sc.nextLine();
+					System.out.print("Titulo: "); // Hamlet
+					titulo = sc.nextLine();
+					fecha = misFunciones.pedirFechaFormateada("dd/MM/yyyy"); // 04/05/2026
+					pos = buscarFecha(fecha);
+					if (pos == -1) {
+						moverRepresentaciones();
+						representaciones[1] = new Representación(titulo, fecha);
+						System.out.println("Representación creada con éxito");
+					}
+				}
 			}
 			System.out.println();
-		} while (opt != 6);
+		} while (opt != 7);
 		System.out.println(" == FIN DEL PROGRAMA == ");
 	}
 
@@ -161,4 +181,14 @@ public class Main_Teatro2 {
 			}
 		}
 	}
+
+	public static void moverRepresentaciones() {
+		int pos = 1;
+		for (int i = contRepre; i >= pos; i--) {
+			representaciones[i] = representaciones[i - 1];
+		}
+		representaciones[pos] = null;
+		contRepre++;
+	}
+
 }
