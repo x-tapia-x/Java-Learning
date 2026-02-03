@@ -20,6 +20,7 @@ public class Representación {
 
 	}
 
+	
 	public Representación(String titulo, LocalDate fecha) {
 		this.titulo = titulo;
 		this.fecha = fecha;
