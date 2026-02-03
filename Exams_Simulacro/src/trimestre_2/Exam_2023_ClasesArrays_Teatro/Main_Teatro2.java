@@ -12,11 +12,11 @@ public class Main_Teatro2 {
 	static int contRepre;
 
 	public static void main(String[] args) {
-		representaciones[contRepre++] = new Representación("Hamlet", LocalDate.of(2026, 5, 4));
-		representaciones[contRepre++] = new Representación("100", LocalDate.of(2026, 10, 10));
 		representaciones[contRepre++] = new Representación("Escencia", LocalDate.of(2026, 3, 15));
 		representaciones[contRepre++] = new Representación("Wicked", LocalDate.of(2026, 7, 7));
-
+		representaciones[contRepre++] = new Representación("Hamlet", LocalDate.of(2026, 5, 4));
+		representaciones[contRepre++] = new Representación("100", LocalDate.of(2026, 10, 10));
+		
 		menu();
 	}
 
