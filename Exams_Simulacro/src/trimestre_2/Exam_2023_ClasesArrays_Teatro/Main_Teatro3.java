@@ -8,6 +8,7 @@ import java.util.Scanner;
 public class Main_Teatro3 {
 	static Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
 	static Representación[] representaciones = new Representación[10];
+	// a que se referia con lo de actualizar ???
 	static int contRepre;
 
 	public static void main(String[] args) {
@@ -79,9 +80,9 @@ public class Main_Teatro3 {
 				if (!validarFormatoCodObra(codObra)) {
 					System.out.println("Formato de código de obra incorrecto");
 				} else {
-					pos = buscarCod(codObra);
-					if (pos >= -1) {
-						eVIP = r.nextInt(5);
+					try {
+						pos = buscarCod(codObra);
+						eVIP = r.nextInt(4);
 						// le pongo 5 para que haya la probabilidad de que salga 4 y se produzca el
 						// >3
 						eNormal = r.nextInt(5);
@@ -89,7 +90,7 @@ public class Main_Teatro3 {
 						System.out.println("Entradas VIP: " + eVIP);
 
 						if (eVIP <= 3 && eNormal <= 3)
-							if (eVIP + eNormal <= 5) {
+							if (eVIP + eNormal <= 5 && eVIP + eNormal != 0) {
 								precioCompra = representaciones[pos].comprarEntradas(eVIP, eNormal);
 								if (precioCompra == 0) {
 									System.out.println("No se ha podido realizar la compra");
@@ -103,11 +104,12 @@ public class Main_Teatro3 {
 									}
 								}
 							} else
-								System.out.println("No se puede superar las 5 entradas en total");
+								System.out
+										.println("No se puede superar las 5 entradas en total, ni tener un total de 0");
 						else
 							System.out.println("Por categoria no se debe superar las 3 entradas");
-					} else {
-						System.out.println("Codigo de obra no encontrado");
+					} catch (NoEncontradoException e) {
+						System.out.println(e.getMessage());
 					}
 				}
 				break;
@@ -193,13 +195,13 @@ public class Main_Teatro3 {
 
 	// Hay forma de hacer la anterior funcion y la siguiente en una???
 	// Aunque sea con cosas que desconocemos
-	public static int buscarCod(String cod) {
+	public static int buscarCod(String cod) throws NoEncontradoException {
 		for (int i = 0; i < contRepre; i++) {
 			if (representaciones[i].getCod().equals(cod)) {
 				return i;
 			}
 		}
-		return -1;
+		throw new NoEncontradoException("Código de obra no encontrado");
 	}
 
 	public static void ordenarPorFechas() {
