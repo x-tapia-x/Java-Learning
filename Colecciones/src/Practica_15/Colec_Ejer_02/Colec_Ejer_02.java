@@ -11,8 +11,16 @@ public class Colec_Ejer_02 {
 
 	public static void main(String[] args) {
 		String nombre, procedencia;
-		double precioCoste, precioVenta;
+		double precioCoste, precioVenta, rebaja, precio;
 		int kilos;
+
+		cargamentos.add(new Cargamento("Pera", "Perú", 19, 1, 2));
+		cargamentos.add(new Cargamento("Manzana", "España", 15, 1.2, 2.6));
+		cargamentos.add(new Cargamento("Uva", "Brazil", 13, 1.1, 1.4));
+		cargamentos.add(new Cargamento("Melon", "México", 15, 1.05, 1.65));
+		cargamentos.add(new Cargamento("Mandarina", "China", 0, 2, 3));
+		cargamentos.add(new Cargamento("Banana", "Italia", 2, 0.5, 1.5));
+		cargamentos.add(new Cargamento("Guanabana", "Alemania", 0, 1.7, 4));
 
 		int opt;
 		Cargamento car;
@@ -27,40 +35,77 @@ public class Colec_Ejer_02 {
 			System.out.print("Opción: ");
 			opt = sc.nextInt();
 
+			int pos;
+			sc.nextLine();
 			switch (opt) {
 			case 1:
-				System.out.println("Nombre: ");
+				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
-				if (buscar(cargamentos, nombre) == -1) {
+				pos = buscar(cargamentos, nombre);
+				if (pos != -1) {
 					System.out.println("Ya existe");
 				} else {
-					System.out.println("Procedencia: ");
+					System.out.print("Procedencia: ");
 					procedencia = sc.nextLine();
-					System.out.println("Kilos: ");
+					System.out.print("Kilos: ");
 					kilos = sc.nextInt();
-					System.out.println("Precio Coste");
+					System.out.print("Precio Coste: ");
 					precioCoste = sc.nextDouble();
-					System.out.println("Precio Venta");
+					System.out.print("Precio Venta: ");
 					precioVenta = sc.nextDouble();
 					car = new Cargamento(nombre, procedencia, kilos, precioCoste, precioVenta);
 					cargamentos.add(car);
 				}
 				break;
 			case 2:
+				for (int i = 0; i < cargamentos.size(); i++) {
+					System.out.println(cargamentos.get(i));
+				}
 				break;
 			case 3:
+				System.out.print("Nombre: ");
+				nombre = sc.nextLine();
+				pos = buscar(cargamentos, nombre);
+				if (pos == -1) {
+					System.out.println("No existe");
+				} else {
+					System.out.print("Precio rebaja: ");
+					rebaja = sc.nextDouble();
+					if (cargamentos.get(pos).rebajar(rebaja)) {
+						System.out.println("Reabaja hecha con éxito");
+					} else {
+						System.out.println("Error al aplicar la rebaja");
+					}
+				}
 				break;
 			case 4:
+				System.out.print("Nombre: ");
+				nombre = sc.nextLine();
+				pos = buscar(cargamentos, nombre);
+				if (pos == -1) {
+					System.out.println("No existe");
+				} else {
+					System.out.print("Kilos: ");
+					kilos = sc.nextInt();
+					precio = cargamentos.get(pos).vender(kilos);
+					if (precio == 0) {
+						System.out.println("Error al vender");
+					} else {
+						System.out.println("VENDIDO AL PRECIO: " + precio + "€");
+					}
+				}
 				break;
 			case 5:
+				System.out.println("Beneficio: " + Cargamento.getBeneficio());
 				break;
 			case 6:
+				borrarTodosLosCargamentosSinKilos();
 				break;
 			case 7:
 				break;
 			default:
 			}
-		} while (opt != 6);
+		} while (opt != 7);
 		System.out.println(" === FIN DEL PROGRAMA === ");
 	}
 
@@ -70,5 +115,14 @@ public class Colec_Ejer_02 {
 				return i;
 		}
 		return -1;
+	}
+
+	public static void borrarTodosLosCargamentosSinKilos() {
+		for (int i = 0; i < cargamentos.size(); i++) {
+			// System.out.println(cargamentos[i].getKilos());
+			if (cargamentos.get(i).getKilos() == 0) {
+				cargamentos.remove(i);
+			}
+		}
 	}
 }
