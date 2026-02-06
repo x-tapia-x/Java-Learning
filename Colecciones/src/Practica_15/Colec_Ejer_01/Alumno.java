@@ -10,14 +10,15 @@ public class Alumno {
 
 	}
 
+	public Alumno(String nombre) {
+		this.nombre = nombre;
+	}
+
 	public Alumno(String nombre, double nota) {
-		super();
 		this.nombre = nombre;
 		this.nota = nota;
 	}
 
-	
-	
 	public String getNombre() {
 		return nombre;
 	}
@@ -35,7 +36,6 @@ public class Alumno {
 		return "Alumno [nombre=" + nombre + ", nota=" + nota + "]";
 	}
 
-
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -47,6 +47,5 @@ public class Alumno {
 		Alumno other = (Alumno) obj;
 		return Objects.equals(nombre, other.nombre);
 	}
-	
-	
+
 }

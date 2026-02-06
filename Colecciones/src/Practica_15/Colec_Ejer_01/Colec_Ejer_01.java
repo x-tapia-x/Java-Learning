@@ -81,6 +81,17 @@ public class Colec_Ejer_01 {
 				System.out.println("Nombre: ");
 				nombre = sc.nextLine();
 				pos = buscar(alumnos, nombre);
+				pos = alumnos.indexOf(new Alumno(nombre));
+
+				if (pos == -1) {
+					System.out.println("No está");
+				} else {
+					System.out.println("Datos del alumno: " + alumnos.get(pos));
+				}
+
+				pos = alumnos.indexOf(new Alumno(nombre));
+
+				System.out.println(pos);
 				if (pos == -1) {
 					System.out.println("No está");
 				} else {
