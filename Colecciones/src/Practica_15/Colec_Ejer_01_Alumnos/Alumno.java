@@ -1,4 +1,4 @@
-package Practica_15.Colec_Ejer_01;
+package Practica_15.Colec_Ejer_01_Alumnos;
 
 import java.util.Objects;
 

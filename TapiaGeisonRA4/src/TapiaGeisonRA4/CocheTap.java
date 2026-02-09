@@ -63,6 +63,7 @@ public class CocheTap {
 			estado = 2;
 			contAlquilados++;
 			contReservados--;
+			// return true;
 		}
 		return false;
 
@@ -80,6 +81,8 @@ public class CocheTap {
 		int segundos = r.nextInt(191) + 10;
 		imp = IMPORTE_PAGAR * segundos;
 		ganancias += imp;
+		
+		// falta ponerlo a libre estado = 0; liberar();
 		return imp;
 	}
 

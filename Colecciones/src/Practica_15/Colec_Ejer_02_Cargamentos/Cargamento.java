@@ -1,4 +1,4 @@
-package Practica_15.Colec_Ejer_02;
+package Practica_15.Colec_Ejer_02_Cargamentos;
 
 public class Cargamento {
 

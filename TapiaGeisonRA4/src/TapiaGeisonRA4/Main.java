@@ -120,6 +120,7 @@ public class Main {
 				pos = buscarMatricula(matricula);
 				if (pos > -1) {
 					if (coches[pos].estado() == 2) {
+						// System.out.println(coches[pos].estacionar());
 					} else {
 						System.out.println("Error no está alquilado");
 					}
