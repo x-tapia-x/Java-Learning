@@ -2,6 +2,7 @@ package Practica_15.Colec_Ejer_03_UsuariosCine;
 
 import java.util.LinkedList;
 import java.util.Locale;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Colec_Ejer_03 {
@@ -11,10 +12,20 @@ public class Colec_Ejer_03 {
 
 	public static void main(String[] args) {
 		int numEntDis;
+		Random r = new Random();
+
 		System.out.print("Entradas disponibles: ");
 		numEntDis = sc.nextInt();
 
-		Usuario.setEntradasDisponibles(numEntDis);
+		Cine cine = new Cine(numEntDis);
+
+		usuarios.add(new Usuario("Geison", 2));
+		usuarios.add(new Usuario("Franklin", 3));
+		usuarios.add(new Usuario("Karoll", 1));
+		usuarios.add(new Usuario("Fabricio", 4));
+		usuarios.add(new Usuario("Carlos", 5));
+		usuarios.add(new Usuario("Angel", 3));
+		usuarios.add(new Usuario("Dani", 2));
 
 		// System.out.println("Entradas: " + Usuario.getEntradasDisponibles());
 
@@ -42,15 +53,34 @@ public class Colec_Ejer_03 {
 				usuarios.add(new Usuario(nombre, entradas));
 				break;
 			case 2:
-				
+				// FALTA: sacar usuario
+				if (usuarios.size() > 0) {
+					entradas = usuarios.getFirst().getEntradas();
+					usuarios.removeFirst();
+					if (cine.comprarEntradas(entradas) > 0) {
+						System.out.println("Entradas compradas");
+						System.out.println("Entradas disponibles: " + cine.getEntrDisp());
+					} else {
+						if (cine.comprarEntradas(entradas) == 0) {
+							System.out.println("EL cine ha quedado lleno");
+							usuarios.clear();
+						} else {
+							System.out.println("Entradas insuficientes");
+						}
+					}
+				} else {
+					System.out.println("ERROR: No hay cola");
+				}
 				break;
 			case 3:
-
+				int alea = r.nextInt();
+				usuarios.remove(alea);
 				break;
 			default:
 				for (int i = 0; i < usuarios.size(); i++) {
 					System.out.println(usuarios.get(i).toString());
 				}
+				System.out.println(cine.toString());
 				System.out.println("Adios!");
 				break;
 			}
