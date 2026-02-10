@@ -27,7 +27,6 @@ public class Main {
 		coches[contCoches++] = new CocheTap("4444DDD");
 		coches[contCoches++] = new CocheTap("5555FFF");
 		for (int i = 0; i < coches.length; i++) {
-
 			System.out.println("Alta vehiculo");
 			System.out.print("Escribe matricula: ");
 			matricula = sc.nextLine();
@@ -46,6 +45,7 @@ public class Main {
 				System.out.println("Error FORMATRO MATRICULA");
 			}
 		}
+		
 		int opt = 0;
 		do {
 			opt = 0;
@@ -121,6 +121,7 @@ public class Main {
 				if (pos > -1) {
 					if (coches[pos].estado() == 2) {
 						// System.out.println(coches[pos].estacionar());
+						// coches[pos].liberar();
 					} else {
 						System.out.println("Error no está alquilado");
 					}

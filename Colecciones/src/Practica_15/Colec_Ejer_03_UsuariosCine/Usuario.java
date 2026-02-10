@@ -11,8 +11,6 @@ public class Usuario {
 		this.nombre = nombre;
 		this.entradas = entradas;
 	}
-
-	
 	
 	public int getEntradas() {
 		return entradas;

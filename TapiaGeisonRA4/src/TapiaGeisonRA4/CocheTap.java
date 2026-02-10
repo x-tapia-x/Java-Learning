@@ -81,8 +81,7 @@ public class CocheTap {
 		int segundos = r.nextInt(191) + 10;
 		imp = IMPORTE_PAGAR * segundos;
 		ganancias += imp;
-		
-		// falta ponerlo a libre estado = 0; liberar();
+
 		return imp;
 	}
 
@@ -91,7 +90,4 @@ public class CocheTap {
 		return "CocheTap [matricula=" + matricula + ", codReserva=" + codReserva + ", ganancias=" + ganancias
 				+ ", estado=" + estado + ", timeReserva=" + timeReserva + "]";
 	}
-
-
-
 }
