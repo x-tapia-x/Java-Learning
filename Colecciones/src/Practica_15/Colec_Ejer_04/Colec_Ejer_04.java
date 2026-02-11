@@ -4,13 +4,17 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Scanner;
 
-import Practica_15.Colec_Ejer_01_Alumnos.Alumno;
-
 public class Colec_Ejer_04 {
 	static Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
 	static HashMap<String, Double> alumnos = new HashMap<String, Double>();
 
 	public static void main(String[] args) {
+
+		alumnos.put("Geison", 7.2);
+		alumnos.put("Franklin", 2.5);
+		alumnos.put("Karoll", 4.5);
+		alumnos.put("Fabricio", 8.6);
+		alumnos.put("Carlos", 1.9);
 
 		int opt, pos;
 		Double nota;
@@ -85,18 +89,14 @@ public class Colec_Ejer_04 {
 					System.out.println("El alumno no existe");
 				}
 				break;
-			case 6 :
-				/*
-				for (Map.Entry<keyType, valType> entry : map.entrySet()) {
-					
-					keyType key = entry.getKey();
-					valType val = entry.getValue();
-					
-				}*/
+			case 6:
+				for (String name : alumnos.keySet()) {
+					System.out.println("Clave: " + name + " --> Valor: " + alumnos.get(name));
+				}
 				break;
-				
 			}
 		} while (opt != 6);
+		System.out.println(" === Fin del programa === ");
 
 	}
 
