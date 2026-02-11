@@ -11,10 +11,15 @@ public class Colec_Ejer_04 {
 	public static void main(String[] args) {
 
 		alumnos.put("Geison", 7.2);
+		mostrarAlumnos();
 		alumnos.put("Franklin", 2.5);
+		mostrarAlumnos();
 		alumnos.put("Karoll", 4.5);
+		mostrarAlumnos();
 		alumnos.put("Fabricio", 8.6);
+		mostrarAlumnos();
 		alumnos.put("Carlos", 1.9);
+		mostrarAlumnos();
 
 		int opt, pos;
 		Double nota;
@@ -55,6 +60,7 @@ public class Colec_Ejer_04 {
 				}
 				break;
 			case 3:
+				// FIX
 				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
 				if (alumnos.containsKey(nombre)) {
@@ -90,9 +96,7 @@ public class Colec_Ejer_04 {
 				}
 				break;
 			case 6:
-				for (String name : alumnos.keySet()) {
-					System.out.println("Clave: " + name + " --> Valor: " + alumnos.get(name));
-				}
+				mostrarAlumnos();
 				break;
 			}
 		} while (opt != 6);
@@ -100,4 +104,9 @@ public class Colec_Ejer_04 {
 
 	}
 
+	public static void mostrarAlumnos() {
+		for (String name : alumnos.keySet()) {
+			System.out.println("Clave: " + name + " --> " + "" + "Valor: " + alumnos.get(name));
+		}
+	}
 }
