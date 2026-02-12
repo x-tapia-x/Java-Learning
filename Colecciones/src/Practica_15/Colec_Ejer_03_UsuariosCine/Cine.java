@@ -22,6 +22,7 @@ public class Cine {
 		return entrDisp;
 	}
 
+	
 	@Override
 	public String toString() {
 		return "Cine [entrDisp=" + entrDisp + "]";

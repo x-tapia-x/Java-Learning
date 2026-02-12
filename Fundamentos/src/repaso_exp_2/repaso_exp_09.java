@@ -5,7 +5,7 @@ import java.io.IOException;
 public class repaso_exp_09 {
 
 	public static void main(String[] args) {
-		
+		/*
 		try {
 		    // ...
 		} catch (Exception e) {
@@ -13,7 +13,7 @@ public class repaso_exp_09 {
 		} catch (IOException e) {
 		    // ...
 		}
-
+*/
 	}
 
 }

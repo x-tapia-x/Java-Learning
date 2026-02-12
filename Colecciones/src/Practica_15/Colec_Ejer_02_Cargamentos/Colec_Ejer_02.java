@@ -41,21 +41,16 @@ public class Colec_Ejer_02 {
 			case 1:
 				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
-				pos = buscar(cargamentos, nombre);
-				if (pos != -1) {
-					System.out.println("Ya existe");
-				} else {
-					System.out.print("Procedencia: ");
-					procedencia = sc.nextLine();
-					System.out.print("Kilos: ");
-					kilos = sc.nextInt();
-					System.out.print("Precio Coste: ");
-					precioCoste = sc.nextDouble();
-					System.out.print("Precio Venta: ");
-					precioVenta = sc.nextDouble();
-					car = new Cargamento(nombre, procedencia, kilos, precioCoste, precioVenta);
-					cargamentos.add(car);
-				}
+				System.out.print("Procedencia: ");
+				procedencia = sc.nextLine();
+				System.out.print("Kilos: ");
+				kilos = sc.nextInt();
+				System.out.print("Precio Coste: ");
+				precioCoste = sc.nextDouble();
+				System.out.print("Precio Venta: ");
+				precioVenta = sc.nextDouble();
+				car = new Cargamento(nombre, procedencia, kilos, precioCoste, precioVenta);
+				cargamentos.add(car);
 				break;
 			case 2:
 				for (int i = 0; i < cargamentos.size(); i++) {
@@ -65,7 +60,10 @@ public class Colec_Ejer_02 {
 			case 3:
 				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
-				pos = buscar(cargamentos, nombre);
+				System.out.print("Procedencia: ");
+				procedencia = sc.nextLine();
+				Cargamento buscar = new Cargamento(nombre, procedencia);
+				pos = cargamentos.indexOf(buscar);
 				if (pos == -1) {
 					System.out.println("No existe");
 				} else {
@@ -81,7 +79,21 @@ public class Colec_Ejer_02 {
 			case 4:
 				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
-				pos = buscar(cargamentos, nombre);
+				System.out.print("Kilos: ");
+				kilos = sc.nextInt();
+				pos = 0;
+				boolean noEncontrado = true;
+				do {
+					pos = buscar(cargamentos, nombre, pos);
+					if (pos >= 0) {
+						if (kilos > cargamentos.get(pos).getKilos()) {
+							cargamentos.get(pos).vender(kilos);
+							noEncontrado = false;
+						}
+					} else {
+						System.out.println("No encontrado");
+					}
+				} while (noEncontrado);
 				if (pos == -1) {
 					System.out.println("No existe");
 				} else {
@@ -109,14 +121,6 @@ public class Colec_Ejer_02 {
 		System.out.println(" === FIN DEL PROGRAMA === ");
 	}
 
-	public static int buscar(ArrayList<Cargamento> cargamentos, String nombre) {
-		for (int i = 0; i < cargamentos.size(); i++) {
-			if (cargamentos.get(i).getNombreFruta().equalsIgnoreCase(nombre))
-				return i;
-		}
-		return -1;
-	}
-
 	public static void borrarTodosLosCargamentosSinKilos() {
 		for (int i = 0; i < cargamentos.size(); i++) {
 			// System.out.println(cargamentos[i].getKilos());
@@ -124,5 +128,13 @@ public class Colec_Ejer_02 {
 				cargamentos.remove(i);
 			}
 		}
+	}
+
+	public static int buscar(ArrayList<Cargamento> cargamentos, String nombre, int pos) {
+		for (int i = pos; i < cargamentos.size(); i++) {
+			if (cargamentos.get(i).getNombreFruta().equalsIgnoreCase(nombre))
+				return i;
+		}
+		return -1;
 	}
 }

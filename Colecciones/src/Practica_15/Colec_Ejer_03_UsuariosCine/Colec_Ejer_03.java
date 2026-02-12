@@ -53,7 +53,6 @@ public class Colec_Ejer_03 {
 				usuarios.add(new Usuario(nombre, entradas));
 				break;
 			case 2:
-				// FALTA: sacar usuario
 				if (usuarios.size() > 0) {
 					entradas = usuarios.getFirst().getEntradas();
 					usuarios.removeFirst();
@@ -62,8 +61,10 @@ public class Colec_Ejer_03 {
 						System.out.println("Entradas disponibles: " + cine.getEntrDisp());
 					} else {
 						if (cine.comprarEntradas(entradas) == 0) {
+							System.out.println("Entradas compradas");
 							System.out.println("EL cine ha quedado lleno");
 							usuarios.clear();
+							System.exit(0);
 						} else {
 							System.out.println("Entradas insuficientes");
 						}
