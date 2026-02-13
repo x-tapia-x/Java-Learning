@@ -24,7 +24,7 @@ public class Colec_Ejer_03 {
 		usuarios.add(new Usuario("Karoll", 1));
 		usuarios.add(new Usuario("Fabricio", 4));
 		usuarios.add(new Usuario("Carlos", 5));
-		usuarios.add(new Usuario("Angel", 3));
+		//usuarios.add(new Usuario("Angel", 3));
 		usuarios.add(new Usuario("Dani", 2));
 
 		// System.out.println("Entradas: " + Usuario.getEntradasDisponibles());
@@ -37,6 +37,7 @@ public class Colec_Ejer_03 {
 				System.out.println("2. Usuario compra sus entradas");
 				System.out.println("3. Usuario Random bandona la cola");
 				System.out.println("4. Salir");
+				System.out.println("Entradas disponibles: " + cine.getEntrDisp());
 				System.out.print("Opción: ");
 				opt = sc.nextInt();
 			} while (opt < 0 || opt > 4);
@@ -56,11 +57,12 @@ public class Colec_Ejer_03 {
 				if (usuarios.size() > 0) {
 					entradas = usuarios.getFirst().getEntradas();
 					usuarios.removeFirst();
-					if (cine.comprarEntradas(entradas) > 0) {
+					numEntDis = cine.comprarEntradas(entradas);
+					if (numEntDis > 0) {
 						System.out.println("Entradas compradas");
 						System.out.println("Entradas disponibles: " + cine.getEntrDisp());
 					} else {
-						if (cine.comprarEntradas(entradas) == 0) {
+						if (numEntDis == 0) {
 							System.out.println("Entradas compradas");
 							System.out.println("EL cine ha quedado lleno");
 							usuarios.clear();

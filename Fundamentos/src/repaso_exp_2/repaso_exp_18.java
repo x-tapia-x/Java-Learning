@@ -13,7 +13,6 @@ public class repaso_exp_18 {
 		    System.out.print("C");
 		}
 		System.out.println("D");
-
 	}
 
 }

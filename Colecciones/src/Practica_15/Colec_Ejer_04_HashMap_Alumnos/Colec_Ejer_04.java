@@ -1,4 +1,4 @@
-package Practica_15.Colec_Ejer_04;
+package Practica_15.Colec_Ejer_04_HashMap_Alumnos;
 
 import java.util.HashMap;
 import java.util.Locale;

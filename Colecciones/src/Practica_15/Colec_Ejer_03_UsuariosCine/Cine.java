@@ -11,7 +11,7 @@ public class Cine {
 	}
 
 	public int comprarEntradas(int entradas) {
-		if (entrDisp - entradas > 0) {
+		if (entrDisp - entradas >= 0) {
 			entrDisp -= entradas;
 			return entrDisp;
 		}

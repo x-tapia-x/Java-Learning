@@ -12,6 +12,8 @@ public class ejHashSet {
     numbers.add(4);
     numbers.add(7);
     numbers.add(8);
+    numbers.add(4);
+    numbers.add(3);
 
     // Recorrer el set
     System.out.println("Elementos del conjunto:");
