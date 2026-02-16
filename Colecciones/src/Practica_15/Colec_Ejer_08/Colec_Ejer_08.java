@@ -63,6 +63,7 @@ public class Colec_Ejer_08 {
 			System.out.println("4. Info general");
 			System.out.println("5. Salir");
 			do {
+				System.out.print("Opción: ");
 				opcion = sc.nextInt();
 				if (opcion > 5 || opcion < 1) {
 					System.out.println("Opcion no válida");
@@ -73,7 +74,7 @@ public class Colec_Ejer_08 {
 				sc.nextLine();
 				matricula = pedirMatricula();
 				if (vehiculos.containsKey(matricula)) {
-					int dias = pedirEntero("Dias a alquilar");
+					int dias = pedirEntero("Dias a alquilar: ");
 					precioAlquiler = vehiculos.get(matricula).alquilarVehiculo(dias);
 					if (precioAlquiler == 0) {
 						System.out.println("No se ha podido alquilar");
@@ -81,7 +82,7 @@ public class Colec_Ejer_08 {
 						System.out.println("Alquilado a: " + precioAlquiler + " €");
 					}
 				} else {
-					System.out.println("Matricula no entrada");
+					System.out.println("Matricula no encontrada");
 				}
 				break;
 			case 2:
@@ -101,7 +102,7 @@ public class Colec_Ejer_08 {
 				sc.nextLine();
 				matricula = pedirMatricula();
 				if (vehiculos.containsKey(matricula)) {
-					vehiculos.get(matricula).toString();
+					System.out.println(vehiculos.get(matricula).toString());;
 				} else {
 					System.out.println("Matricula no entrada");
 				}
@@ -113,13 +114,13 @@ public class Colec_Ejer_08 {
 				}
 				break;
 			case 5:
-				System.out.println("Fin del programa");
 				break;
 			}
 		} while (opcion != 5);
 
 		System.out.println("Vehiculos alquilados: " + Vehiculo.getVehiculosAlq());
 		System.out.println("Ganancia Total: " + Vehiculo.getGananciasTotales());
+		System.out.println("==== Fin del programa ====");
 	}
 
 	public static boolean validarMatricula(String matricula) {
