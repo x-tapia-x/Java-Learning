@@ -8,10 +8,13 @@ public class repaso_exp_09 {
 		
 		try {
 		    // ...
+			System.out.println("A");
 		} catch (Exception e) {
 		    // ...
+			System.out.println("B");
 		} catch (IOException e) {
 		    // ...
+			System.out.println("C");
 		}
 
 	}
