@@ -16,7 +16,8 @@ public class Colec_Ejer_09 {
 		HashSet<String> paises = new HashSet<String>();
 		LinkedList<Carta> cartas = new LinkedList<>();
 		ArrayList<Carta> excluidas = new ArrayList<Carta>();
-		// HashMap<String, ArrayList>= new HashMap<String, ArrayList>(); 
+		HashMap<String, LinkedList<Carta>> cartasClasificadas = new HashMap<String, LinkedList<Carta>>();
+		;
 
 		String pais;
 		paises.add("Alemania");
@@ -33,14 +34,11 @@ public class Colec_Ejer_09 {
 		for (int i = paises.size(); i < 10; i++) {
 			System.out.print("Pais destino Nº" + (i + 1) + ": ");
 			pais = sc.nextLine();
-
 			if (!paises.add(pais)) {
 				System.out.println("Ya existe");
 				i--;
 			}
 		}
-
-		// linkedList en orden alfabetico;
 
 		System.out.println(" ---- Paises Destino ---- ");
 		for (String p : paises)
@@ -54,11 +52,19 @@ public class Colec_Ejer_09 {
 		System.out.println("2. Clasificar Cartas");
 		System.out.println("3. Mostrar Colecciones");
 		System.out.println("4. Salir");
+
+		cartas.add(new Carta("Geison", "Italia", "Roma"));
+		cartas.add(new Carta("Karoll", "Colombia", "Medellín"));
+		cartas.add(new Carta("Luis", "Italia", "Lu"));
+		cartas.add(new Carta("Zara", "Colombia", "Paisa"));
+		cartas.add(new Carta("Samanta", "Italia", "aja"));
+
 		do {
 			System.out.print("Opcíon: ");
 			opt = sc.nextInt();
 			switch (opt) {
 			case 1:
+				sc.nextLine();
 				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
 				System.out.print("Pais: ");
@@ -68,7 +74,7 @@ public class Colec_Ejer_09 {
 				ciudad = sc.nextLine();
 				if (!excluida) {
 					int pos = buscarCartaNombre(cartas, nombre);
-					System.out.println("pos: " + pos);
+					// System.out.println("pos: " + pos);
 					cartas.add(pos, new Carta(nombre, pais, ciudad));
 					System.out.println("--> Incluidas: ");
 					mostrarLL(cartas);
@@ -80,13 +86,34 @@ public class Colec_Ejer_09 {
 				}
 				break;
 			case 2:
-				
+				cartasClasificadas = new HashMap<String, LinkedList<Carta>>();
+				// lo creo OTRA VEZ para se cree una nueva clasificación
+				// A no ser que solo se quiera que se añada los que no están clasificados
+				// QUE NO CREO
+				for (int i = 0; i < cartas.size(); i++) {
+					pais = cartas.get(i).getPais();
+					nombre = cartas.get(i).getNombre();
+					if (cartasClasificadas.containsKey(pais)) {
+						cartasClasificadas.get(pais).add(cartas.get(i));
+						// tengo entendido que ahí le pasa el valor referencia
+					} else {
+						LinkedList<Carta> clasif = new LinkedList<Carta>();
+						clasif.add(cartas.get(i));
+						cartasClasificadas.put(pais, clasif);
+					}
+				}
+				System.out.println("--> Clasificadas");
+				mostrarHM(cartasClasificadas);
 				break;
 			case 3:
 				System.out.println("--> Incluidas: ");
 				mostrarLL(cartas);
+				System.out.println();
 				System.out.println("--> Excluidas: ");
 				mostrarAL(excluidas);
+				System.out.println();
+				System.out.println("--> Clasificadas");
+				mostrarHM(cartasClasificadas);
 				break;
 			default:
 			}
@@ -98,7 +125,7 @@ public class Colec_Ejer_09 {
 		int i, pos;
 		for (i = 0; i < LL.size(); i++) {
 			pos = LL.get(i).getNombre().compareToIgnoreCase(nombre);
-			System.out.println(pos);
+			// System.out.println(pos);
 			if (pos >= 0) {
 				return i;
 			}
@@ -117,5 +144,22 @@ public class Colec_Ejer_09 {
 			System.out.println(AL.get(i));
 		}
 	}
+
+	public static void mostrarHM(HashMap<String, LinkedList<Carta>> HM) {
+		for (String clave : HM.keySet()) {
+			System.out.println(clave + ": ");
+			for (int i = 0; i < HM.get(clave).size(); i++) {
+				System.out.println(HM.get(clave).get(i));
+			}
+		}
+	}
+
+	// Carta [nombre=Geison, ciudad=Roma, pais=Italia]
+	// Carta [nombre=Karoll, ciudad=Medellin, pais=Colombia]
+	// Carta [nombre=Luis, ciudad=Madrid, pais=Italia]
+	// Carta [nombre=Samanta, ciudad=buenos, pais=Argentina]
+	// Carta [nombre=Tatiana, ciudad=madrid, pais=España]
+	// Carta [nombre=Zara, ciudad=hola, pais=Alemania]
+	// Carta [nombre=Zully, ciudad=aja, pais=Alemania]
 
 }

@@ -3,7 +3,7 @@ package Practica_15.Colec_Ejer_09_Oficina;
 import java.util.Objects;
 
 public class Carta {
-	private String nombre, ciudad, pais;
+	private String nombre, pais, ciudad;
 
 	public Carta() {
 
@@ -23,9 +23,13 @@ public class Carta {
 		return nombre;
 	}
 
+	public String getPais() {
+		return pais;
+	}
+
 	@Override
 	public String toString() {
-		return "Carta [nombre=" + nombre + ", ciudad=" + ciudad + ", pais=" + pais + "]";
+		return "Carta [nombre=" + nombre + ", pais=" + pais + ", ciudad=" + ciudad + "]";
 	}
 
 	@Override
