@@ -16,7 +16,8 @@ public class Colec_Ejer_09 {
 		HashSet<String> paises = new HashSet<String>();
 		LinkedList<Carta> cartas = new LinkedList<>();
 		ArrayList<Carta> excluidas = new ArrayList<Carta>();
-		HashMap<String, LinkedList<Carta>> cartasClasificadas = new HashMap<String, LinkedList<Carta>>();
+		HashMap<String, ArrayList<Carta>> cartasClasificadas = new HashMap<String, ArrayList<Carta>>();
+		// Creo que mejor deberia ser un array list en el HashMap
 		;
 
 		String pais;
@@ -48,11 +49,6 @@ public class Colec_Ejer_09 {
 		boolean excluida;
 		int opt;
 
-		System.out.println("1. Guarda carta ordenada");
-		System.out.println("2. Clasificar Cartas");
-		System.out.println("3. Mostrar Colecciones");
-		System.out.println("4. Salir");
-
 		cartas.add(new Carta("Geison", "Italia", "Roma"));
 		cartas.add(new Carta("Karoll", "Colombia", "Medellín"));
 		cartas.add(new Carta("Luis", "Italia", "Lu"));
@@ -60,8 +56,14 @@ public class Colec_Ejer_09 {
 		cartas.add(new Carta("Samanta", "Italia", "aja"));
 
 		do {
-			System.out.print("Opcíon: ");
-			opt = sc.nextInt();
+			System.out.println("1. Guarda carta ordenada");
+			System.out.println("2. Clasificar Cartas");
+			System.out.println("3. Mostrar Colecciones");
+			System.out.println("4. Salir");
+			do {
+				System.out.print("Opcíon: ");
+				opt = sc.nextInt();
+			} while (opt < 1 || opt > 4);
 			switch (opt) {
 			case 1:
 				sc.nextLine();
@@ -86,7 +88,7 @@ public class Colec_Ejer_09 {
 				}
 				break;
 			case 2:
-				cartasClasificadas = new HashMap<String, LinkedList<Carta>>();
+				cartasClasificadas = new HashMap<String, ArrayList<Carta>>();
 				// lo creo OTRA VEZ para se cree una nueva clasificación
 				// A no ser que solo se quiera que se añada los que no están clasificados
 				// QUE NO CREO
@@ -97,13 +99,13 @@ public class Colec_Ejer_09 {
 						cartasClasificadas.get(pais).add(cartas.get(i));
 						// tengo entendido que ahí le pasa el valor referencia
 					} else {
-						LinkedList<Carta> clasif = new LinkedList<Carta>();
+						ArrayList<Carta> clasif = new ArrayList<Carta>();
 						clasif.add(cartas.get(i));
 						cartasClasificadas.put(pais, clasif);
 					}
 				}
 				System.out.println("--> Clasificadas");
-				mostrarHM(cartasClasificadas);
+				mostrarHMconAL(cartasClasificadas);
 				break;
 			case 3:
 				System.out.println("--> Incluidas: ");
@@ -113,7 +115,7 @@ public class Colec_Ejer_09 {
 				mostrarAL(excluidas);
 				System.out.println();
 				System.out.println("--> Clasificadas");
-				mostrarHM(cartasClasificadas);
+				mostrarHMconAL(cartasClasificadas);
 				break;
 			default:
 			}
@@ -145,7 +147,7 @@ public class Colec_Ejer_09 {
 		}
 	}
 
-	public static void mostrarHM(HashMap<String, LinkedList<Carta>> HM) {
+	public static void mostrarHMconAL(HashMap<String, ArrayList<Carta>> HM) {
 		for (String clave : HM.keySet()) {
 			System.out.println(clave + ": ");
 			for (int i = 0; i < HM.get(clave).size(); i++) {
