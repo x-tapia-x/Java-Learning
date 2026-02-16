@@ -1,5 +1,7 @@
 package Practica_15.Colec_Ejer_02_Cargamentos;
 
+import java.util.Objects;
+
 public class Cargamento {
 
 	private String nombreFruta, procedencia;
@@ -13,6 +15,11 @@ public class Cargamento {
 	}
 
 	public Cargamento() {
+	};
+
+	public Cargamento(String nombreFruta, String procedencia) {
+		this.nombreFruta = nombreFruta;
+		this.procedencia = procedencia;
 	};
 
 	public Cargamento(String nombreFruta, String procedencia, int kilos, double precioCosteKilo,
@@ -77,6 +84,18 @@ public class Cargamento {
 
 	public int getKilos() {
 		return kilos;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Cargamento other = (Cargamento) obj;
+		return Objects.equals(nombreFruta, other.nombreFruta) && Objects.equals(procedencia, other.procedencia);
 	}
 
 }

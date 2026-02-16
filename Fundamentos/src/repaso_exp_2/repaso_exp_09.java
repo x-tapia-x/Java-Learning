@@ -5,7 +5,7 @@ import java.io.IOException;
 public class repaso_exp_09 {
 
 	public static void main(String[] args) {
-		
+		/*
 		try {
 		    // ...
 			System.out.println("A");
@@ -16,7 +16,7 @@ public class repaso_exp_09 {
 		    // ...
 			System.out.println("C");
 		}
-
+*/
 	}
 
 }

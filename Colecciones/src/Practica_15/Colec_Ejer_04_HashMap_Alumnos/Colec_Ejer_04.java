@@ -1,4 +1,4 @@
-package Practica_15.Colec_Ejer_04;
+package Practica_15.Colec_Ejer_04_HashMap_Alumnos;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -67,6 +67,7 @@ public class Colec_Ejer_04 {
 					System.out.print("Nuevo nombre: ");
 					nombre = sc.nextLine();
 					if (!alumnos.containsKey(nombre)) {
+						alumnos.remove(nombre); // eliminamos el anterior alumno solo si el nuevo es correcto
 						System.out.print("Nueva nota: ");
 						nota = sc.nextDouble();
 						alumnos.put(nombre, nota);

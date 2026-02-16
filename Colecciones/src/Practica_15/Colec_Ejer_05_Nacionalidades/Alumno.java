@@ -1,4 +1,4 @@
-package Practica_15.Colec_Ejer_05;
+package Practica_15.Colec_Ejer_05_Nacionalidades;
 
 import java.util.Objects;
 
