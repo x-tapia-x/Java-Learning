@@ -1,6 +1,7 @@
 package Practica_15.Colec_Ejer_02_Cargamentos;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -53,8 +54,9 @@ public class Colec_Ejer_02 {
 				cargamentos.add(car);
 				break;
 			case 2:
-				for (int i = 0; i < cargamentos.size(); i++) {
-					System.out.println(cargamentos.get(i));
+				Iterator<Cargamento> it = cargamentos.iterator();
+				while (it.hasNext()) {
+					System.out.println(it.next());
 				}
 				break;
 			case 3:
