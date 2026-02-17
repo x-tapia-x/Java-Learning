@@ -37,7 +37,7 @@ public class misFunciones {
 		String fechaString;
 		boolean correcto = false;
 		do {
-			System.out.print("Anota una fecha" + patron + ": ");
+			// System.out.print("Anota una fecha (" + patron + "): ");
 			fechaString = sc.nextLine();
 			try {
 				fecha = LocalDate.parse(fechaString, patronFecha);
