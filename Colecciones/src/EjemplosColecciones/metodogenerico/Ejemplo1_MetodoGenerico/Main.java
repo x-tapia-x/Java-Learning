@@ -1,4 +1,4 @@
-package EjemplosColecciones.metodogenerico;
+package EjemplosColecciones.metodogenerico.Ejemplo1_MetodoGenerico;
 
 public class Main {
     public static void main(String[] args) {

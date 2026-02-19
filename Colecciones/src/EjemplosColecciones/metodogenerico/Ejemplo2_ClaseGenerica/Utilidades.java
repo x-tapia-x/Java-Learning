@@ -1,4 +1,4 @@
-package EjemplosColecciones.metodogenerico_v2;
+package EjemplosColecciones.metodogenerico.Ejemplo2_ClaseGenerica;
 
 //Definimos una clase genérica Caja<T>
 class Caja<T> {

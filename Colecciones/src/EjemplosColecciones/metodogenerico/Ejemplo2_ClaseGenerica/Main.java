@@ -1,4 +1,4 @@
-package EjemplosColecciones.metodogenerico_v2;
+package EjemplosColecciones.metodogenerico.Ejemplo2_ClaseGenerica;
 
 public class Main {
 	public static void main(String[] args) {
@@ -6,7 +6,6 @@ public class Main {
 		Caja<String> cajaString = new Caja<>();
 		cajaString.setContenido("Hola");
 		System.out.println("Contenido: " + cajaString.getContenido());
-
 		// Creamos una Caja de tipo Integer
 		Caja<Integer> cajaInt = new Caja<>();
 		cajaInt.setContenido(42);

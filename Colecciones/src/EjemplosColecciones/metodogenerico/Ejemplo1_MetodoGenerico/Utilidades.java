@@ -1,4 +1,4 @@
-package EjemplosColecciones.metodogenerico;
+package EjemplosColecciones.metodogenerico.Ejemplo1_MetodoGenerico;
 
 import java.util.ArrayList;
 
