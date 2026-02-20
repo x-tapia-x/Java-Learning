@@ -8,6 +8,7 @@ ellos o lo crea si no existe
 */
 
 import java.io.IOException;
+import java.nio.file.DirectoryNotEmptyException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
@@ -21,16 +22,17 @@ public class Ejemplo_01 {
 		// TODO Auto-generated method stub
 		Scanner sc = new Scanner(System.in);
 
-		System.out.println("Introduce ruta:");
+		System.out.print("Introduce ruta: ");
 		String ruta = sc.nextLine();
-		System.out.println("Introduce nombre del fichero:");
+		System.out.print("Introduce nombre del fichero: ");
 		String nombre = sc.nextLine();
 
 		Path fichero = Paths.get(ruta + "/" + nombre);
 
-		if (!Files.exists(fichero))
+		if (!Files.exists(fichero)) {
 			System.out.println("No existe el fichero");
-		else {
+			System.exit(0);
+		} else {
 			if (Files.isDirectory(fichero))
 				System.out.println("Es un directorio");
 			else
@@ -49,8 +51,11 @@ public class Ejemplo_01 {
 			try {
 				Files.delete(fichero);
 			} catch (NoSuchFileException e) {
-				System.out.println("Error, no está vacío el directorio a borrar");
+				System.out.println("Error, no existe el fichero a borrar");
+			} catch (DirectoryNotEmptyException e) {
+				System.out.println("Es un directorio y no está vacio");
 			} catch (IOException e) {
+				// este al ultimo porque todas las exepciones son de esta // las de lo ficheros
 				// TODO Auto-generated catch block
 				System.out.println("Error borrando archivo");
 			}
