@@ -1,4 +1,4 @@
-package EjemplosColecciones.metodogenerico;
+package Practica_15.Colec_Ejer_09_Oficina_Genérico;
 
 class Utilidades {
     // M�todo gen�rico que imprime cualquier tipo de array
@@ -8,6 +8,7 @@ class Utilidades {
         }
         System.out.println();
     }
+   
 }
 
 

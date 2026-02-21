@@ -13,14 +13,14 @@ public class Colec_Ejer_09 {
 
 	public static void main(String[] args) {
 
-		HashSet<String> paises = new HashSet<String>();
+		HashSet<String> paises = new HashSet<String>(); // arrayList
 		LinkedList<Carta> cartas = new LinkedList<>();
 		ArrayList<Carta> excluidas = new ArrayList<Carta>();
 		HashMap<String, ArrayList<Carta>> cartasClasificadas = new HashMap<String, ArrayList<Carta>>();
-		// Creo que mejor deberia ser un array list en el HashMap
-		;
 
 		String pais;
+
+		// cartasClasificadas.put("Alemania", null);
 		paises.add("Alemania");
 		paises.add("Italia");
 		paises.add("Ecuador");
@@ -49,11 +49,18 @@ public class Colec_Ejer_09 {
 		boolean excluida;
 		int opt;
 
-		cartas.add(new Carta("Geison", "Italia", "Roma"));
-		cartas.add(new Carta("Karoll", "Colombia", "Medellín"));
-		cartas.add(new Carta("Luis", "Italia", "Lu"));
-		cartas.add(new Carta("Zara", "Colombia", "Paisa"));
-		cartas.add(new Carta("Samanta", "Italia", "aja"));
+		// cartas.add(new Carta("Sofía", "Italia", "Roma"));
+		// cartas.add(new Carta("Luciana", "Colombia", "Medellín"));
+		// cartas.add(new Carta("Aurora", "Italia", "Venecia"));
+		// cartas.add(new Carta("Isabel", "Colombia", "Bogotá"));
+		// cartas.add(new Carta("Giulia", "Italia", "Siena"));
+		// cartas.add(new Carta("Louise", "Francia", "París"));
+		// cartas.add(new Carta("Matteo", "Alemania", "Berlín"));
+		// cartas.add(new Carta("Léo", "Francia", "Marsella"));
+		// cartas.add(new Carta("Fiona", "Francia", "Nantes"));
+
+		// cartas.add(new Carta("Leonardo", "Italia", "Roma"));
+		// cartas.add(new Carta("Andrés", "Colombia", "Bogotá"));
 
 		do {
 			System.out.println("1. Guarda carta ordenada");
@@ -89,12 +96,11 @@ public class Colec_Ejer_09 {
 				break;
 			case 2:
 				cartasClasificadas = new HashMap<String, ArrayList<Carta>>();
-				// lo creo OTRA VEZ para se cree una nueva clasificación
-				// A no ser que solo se quiera que se añada los que no están clasificados
+				// lo creo INICIALIZO OTRA VEZ para se cree una nueva clasificación
+				// A no ser que solo se quiera que solo se añada a la clasificación
 				// QUE NO CREO
 				for (int i = 0; i < cartas.size(); i++) {
 					pais = cartas.get(i).getPais();
-					nombre = cartas.get(i).getNombre();
 					if (cartasClasificadas.containsKey(pais)) {
 						cartasClasificadas.get(pais).add(cartas.get(i));
 						// tengo entendido que ahí le pasa el valor referencia
@@ -125,13 +131,18 @@ public class Colec_Ejer_09 {
 
 	public static int buscarCartaNombre(LinkedList<Carta> LL, String nombre) {
 		int i, pos;
+		// i es la posicion de cada carta en el array
+		// pos es Solo para comprobar si el compareTo devuelve un positivo
 		for (i = 0; i < LL.size(); i++) {
+			// Busca si alguno es positivo // tiene que ir antes que el actual
 			pos = LL.get(i).getNombre().compareToIgnoreCase(nombre);
 			// System.out.println(pos);
 			if (pos >= 0) {
+				// retorna la posicion donde deberia estar nombre
 				return i;
 			}
 		}
+		// si no lo ha encontrado quiere decir que debe estar al final
 		return LL.size();
 	}
 
