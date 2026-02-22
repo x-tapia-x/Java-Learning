@@ -6,7 +6,7 @@ public class ejer_11 {
 
 	public static void main(String[] args) {
 
-		LinkedList<String> lista = new LinkedList<>();
+		LinkedList<String> lista = new LinkedList<String>();
 		lista.add("X");
 		lista.add("Y");
 		lista.addLast("Z");

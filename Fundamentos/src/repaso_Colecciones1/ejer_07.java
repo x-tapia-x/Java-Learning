@@ -6,7 +6,7 @@ public class ejer_07 {
 
 	public static void main(String[] args) {
 		
-        HashSet<String> set = new HashSet<>();
+        HashSet<String> set = new HashSet<String>();
         set.add("Manzana");
         set.add("Banana");
         set.add("Manzana");

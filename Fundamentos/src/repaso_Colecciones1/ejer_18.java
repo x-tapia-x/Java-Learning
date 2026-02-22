@@ -6,21 +6,19 @@ public class ejer_18 {
 
 	public static void main(String[] args) {
 		
-		LinkedList<Integer> nums = new LinkedList<>();
+		LinkedList<Integer> nums = new LinkedList<Integer>();
 		nums.add(2);
 		nums.add(6);
 		nums.add(8);
 		nums.add(4);
 		nums.add(7);
 		nums.add(1);
-
 		for (int i = 0; i < nums.size(); i++) {
 			if (nums.get(i) > 5) {
 				nums.remove(i);
 			}
 		}
-
 		System.out.println(nums);
+		
 	}
-
 }

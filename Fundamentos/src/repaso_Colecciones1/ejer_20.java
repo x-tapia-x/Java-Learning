@@ -8,7 +8,6 @@ public class ejer_20 {
 
 		String[] palabras = { "java", "python", "java", "c++", "python", "java" };
 		HashMap<String, Integer> mapa = new HashMap<String, Integer>();
-
 		for (String palabra : palabras) {
 			if (mapa.containsKey(palabra)) {
 				mapa.put(palabra, mapa.get(palabra) + 1);
@@ -16,7 +15,6 @@ public class ejer_20 {
 				mapa.put(palabra, 1);
 			}
 		}
-
 		System.out.println(mapa.get("java"));
 
 	}
