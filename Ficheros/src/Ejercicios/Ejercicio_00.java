@@ -12,7 +12,7 @@ public class Ejercicio_00 {
 		// Crear 5 directorios principales
 		String nombre = System.getProperty("user.dir");
 		for (int i = 1; i <= 5; i++) {
-			File dir = new File(nombre, "Dir" + i);
+			File dir = new File(nombre + "/" + "DirectorioPadre", "Dir" + i);
 			crearCarpetaYContenido(dir, 2); // 2 niveles de subdirectorios
 		}
 	}
@@ -24,25 +24,25 @@ public class Ejercicio_00 {
 			dir.mkdirs();
 
 		nivel++;
-		String[] tiposArchivo = {"archivo", "fichero", "documento"};
-		
+		String[] tiposArchivo = { "archivo", "fichero", "documento" };
+
 		try {
 			// Crear 2 archivos de cada tipo en la carpeta actual
-	        for (String tipo : tiposArchivo) {
-	            for (int f = 1; f <= 2; f++) {
-	                File archivo = new File(dir, tipo + nivel + "-" + f + ".txt");
-	                if (!archivo.exists()) {
-	                    try (FileWriter writer = new FileWriter(archivo)) {
-	                        writer.write("Contenido de prueba en " + archivo.getName());
-	                    }
-	                }
-	            }
-	        }
+			for (String tipo : tiposArchivo) {
+				for (int f = 1; f <= 2; f++) {
+					File archivo = new File(dir, tipo + f + ".txt");
+					if (!archivo.exists()) {
+						try (FileWriter writer = new FileWriter(archivo)) {
+							writer.write("Contenido de prueba en " + archivo.getName());
+						}
+					}
+				}
+			}
 
 			// Crear subdirectorios si quedan niveles
 			if (niveles > 0) {
 				for (int s = 1; s <= 2; s++) { // 2 subcarpetas por nivel
-					File subdir = new File(dir, "SubDir" + nivel + "-" + s);
+					File subdir = new File(dir, "SubDir" + s);
 					crearCarpetaYContenido(subdir, niveles - 1);
 				}
 			}
