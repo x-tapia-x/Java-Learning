@@ -31,20 +31,6 @@ public class Ejercicio_02 {
 			System.exit(0);
 		} else {
 			try {
-				if (Files.exists(fichero2)) {
-					System.out.println("¿Quieses sobreescribirlo(True/False)?");
-					confimar = sc.nextBoolean();
-					Files.delete(fichero2);
-					Files.copy(fichero1, fichero2);
-				} else {
-					Files.copy(fichero1, fichero2);
-					System.out.println("Copiado con éxito");
-				}
-			} catch (IOException e) {
-				System.out.println("Error de permisos");
-			}
-
-			try {
 				Files.copy(fichero1, fichero2);
 				System.out.println("Copiado con éxito");
 			} catch (FileAlreadyExistsException e) {
