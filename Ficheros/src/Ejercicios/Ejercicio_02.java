@@ -24,17 +24,38 @@ public class Ejercicio_02 {
 
 		Path fichero1 = Paths.get(ruta1);
 		Path fichero2 = Paths.get(ruta2);
-		
+		boolean confimar;
+
 		if (!Files.exists(fichero1)) {
 			System.out.println("No existe el fichero");
 			System.exit(0);
 		} else {
 			try {
+				if (Files.exists(fichero2)) {
+					System.out.println("¿Quieses sobreescribirlo(True/False)?");
+					confimar = sc.nextBoolean();
+					Files.delete(fichero2);
+					Files.copy(fichero1, fichero2);
+				} else {
+					Files.copy(fichero1, fichero2);
+					System.out.println("Copiado con éxito");
+				}
+			} catch (IOException e) {
+				System.out.println("Error de permisos");
+			}
+
+			try {
 				Files.copy(fichero1, fichero2);
-				System.out.println("Archivo copiado con éxito");
+				System.out.println("Copiado con éxito");
 			} catch (FileAlreadyExistsException e) {
 				System.out.println("El archivo ya existe");
-				// si hay un directorio ya con ese mismo nombre dice que ya existe
+				System.out.println("¿Quieses sobreescribirlo(True/False)?");
+				confimar = sc.nextBoolean();
+				try {
+					Files.delete(fichero2);
+					Files.copy(fichero1, fichero2);
+				} catch (Exception e1) {
+				}
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
