@@ -9,6 +9,8 @@ import java.util.Scanner;
 
 public class Ejercicio_02 {
 
+	static String rutaActual = System.getProperty("user.dir") + "/DirectorioPadre/";
+
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		System.out.println(System.getProperty("user.dir"));
@@ -17,17 +19,17 @@ public class Ejercicio_02 {
 		String ruta2;
 
 		System.out.print("Ruta 1: ");
-		ruta1 = sc.nextLine();
+		ruta1 = rutaActual + sc.nextLine();
 
 		System.out.print("Ruta 2: ");
-		ruta2 = sc.nextLine();
+		ruta2 = rutaActual + sc.nextLine();
 
 		Path fichero1 = Paths.get(ruta1);
 		Path fichero2 = Paths.get(ruta2);
 		boolean confimar;
 
 		if (!Files.exists(fichero1)) {
-			System.out.println("No existe el fichero");
+			System.out.println("No existe el fichero " + fichero1.getFileName());
 			System.exit(0);
 		} else {
 			try {
@@ -41,9 +43,10 @@ public class Ejercicio_02 {
 					Files.delete(fichero2);
 					Files.copy(fichero1, fichero2);
 				} catch (Exception e1) {
+					System.out.println("Error 2");
 				}
 			} catch (IOException e) {
-				e.printStackTrace();
+				System.out.println("Error 1");
 			}
 		}
 
