@@ -19,7 +19,6 @@ public class Ejercicio_03 {
 
 		if (!Files.exists(directorio1)) {
 			System.out.println("No existe el fichero");
-			System.exit(0);
 		} else {
 			if (!Files.isDirectory(directorio1)) {
 				System.out.println("No es un directorio");
@@ -34,6 +33,7 @@ public class Ejercicio_03 {
 							System.out.println("Es un directorio: " + path.getFileName());
 						}
 					}
+					// Files.delete(directorio1);
 				} catch (IOException e) {
 					System.out.println("Error en permisos");
 				}
