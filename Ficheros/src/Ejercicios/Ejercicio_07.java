@@ -10,16 +10,16 @@ import java.util.Scanner;
 
 public class Ejercicio_07 {
 
-	static String rutaActual = System.getProperty("user.dir") + "/DirectorioPadre/";
+	static String rutaPrueba = "DirectorioPadre";
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		Scanner sc = new Scanner(System.in);
 		System.out.println(System.getProperty("user.dir"));
 
 		System.out.print("Fichero: ");
-		String fich = rutaActual + sc.nextLine();
+		String fich = sc.nextLine();
 
-		Path file = Paths.get(fich);
+		Path file = Paths.get(rutaPrueba, fich);
 		Charset charset = Charset.forName("UTF-8");
 		BufferedReader reader = null;
 
@@ -33,18 +33,13 @@ public class Ejercicio_07 {
 				contText += line.length();
 				contCaracteres += contarCaracteresLinea(line);
 			}
-			System.out.println(contText);
-			System.out.println(contCaracteres);
+			System.out.println("Incluido espacios: " + contText);
+			System.out.println("Sin espacios: " + contCaracteres);
 		} catch (IOException x) {
 			System.err.format("IOException: %s%n", x);
 		} finally {
 			if (reader != null) {
-				try {
-					reader.close();
-				} catch (IOException e) {
-					// TODO Auto-generated catch block
-					System.out.println("Error");
-				}
+				reader.close();
 			}
 		}
 	}

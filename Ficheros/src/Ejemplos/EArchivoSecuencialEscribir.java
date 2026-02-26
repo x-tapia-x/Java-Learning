@@ -13,35 +13,36 @@ import java.nio.file.OpenOption;
 import static java.nio.file.StandardOpenOption.*;
 
 /**
- *  @descrition Lee cadenas de teclado y las escribe en un fichero usando Buffer
+ * @descrition Lee cadenas de teclado y las escribe en un fichero usando Buffer
  */
 public class EArchivoSecuencialEscribir {
 
 	public static void main(String[] args) {
 		String linea;
-		Scanner sc=new Scanner(System.in);
-		Path file= Paths.get("salida.txt");
+		Scanner sc = new Scanner(System.in);
+		Path file = Paths.get("salida.txt");
 		Charset charset = Charset.forName("UTF-8");
-		
-		//Creamos un BufferedWriter de java.io de forma eficiente utilizando Files de java.nio
+
+		// Creamos un BufferedWriter de java.io de forma eficiente utilizando Files de
+		// java.nio
 		try {
 			// Crea el fichero si no existe, si existe borra el contenido
-			//BufferedWriter writer = Files.newBufferedWriter(file, charset);
+			// BufferedWriter writer = Files.newBufferedWriter(file, charset);
 			// A�ade informaci�n al final
-			BufferedWriter writer = Files.newBufferedWriter(file, charset,APPEND);
-		
-			do{
+			BufferedWriter writer = Files.newBufferedWriter(file, charset, APPEND);
+
+			do {
 				System.out.println("Anota línea (fin para salir):");
-				linea=sc.nextLine();
-				if (!linea.equalsIgnoreCase("FIN")){
+				linea = sc.nextLine();
+				if (!linea.equalsIgnoreCase("FIN")) {
 					writer.write(linea);
-					//Escribimos nueva l�nea para separarlas
+					// Escribimos nueva l�nea para separarlas
 					writer.newLine();
 				}
-			}while(!linea.equalsIgnoreCase("FIN"));
-		    writer.close();
+			} while (!linea.equalsIgnoreCase("FIN"));
+			writer.close();
 		} catch (IOException x) {
-		    System.err.format("IOException: %s%n", x);
+			System.err.format("IOException: %s%n", x);
 		}
 	}
 
