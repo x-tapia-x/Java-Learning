@@ -1,10 +1,13 @@
 package Ejercicios;
 
-import static java.nio.file.StandardOpenOption.APPEND;
+import static java.nio.file.StandardOpenOption.CREATE;
+import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
+import static java.nio.file.StandardOpenOption.WRITE;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.Writer;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,6 +16,7 @@ import java.text.DateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class Ejercicio_13 {
@@ -20,6 +24,7 @@ public class Ejercicio_13 {
 	public static void main(String[] args) throws IOException {
 		Scanner sc = new Scanner(System.in);
 		Path file = Paths.get("alumnos.txt");
+		Path file2 = Paths.get("notasOrdenadas.txt");
 		Charset charset = Charset.forName("UTF-8");
 		BufferedReader reader = null;
 
@@ -30,12 +35,15 @@ public class Ejercicio_13 {
 		LocalDate fechaNacimiento;
 		DateTimeFormatter patron = DateTimeFormatter.ofPattern("dd/LL/yyyy");
 
+		BufferedWriter writer = Files.newBufferedWriter(file2, charset, CREATE, WRITE, TRUNCATE_EXISTING);
+
 		if (!Files.exists(file)) {
 			System.out.println("Fichero no existe");
 		} else {
 			try {
 				reader = Files.newBufferedReader(file, charset);
 				String line = null;
+				int pos;
 				while ((line = reader.readLine()) != null) {
 					String[] arrayDatos = line.split(",");
 					nombre = arrayDatos[0];
@@ -43,21 +51,35 @@ public class Ejercicio_13 {
 					nota = Double.parseDouble(arrayDatos[2]);
 					fechaNacimiento = LocalDate.parse(arrayDatos[3], patron);
 
-					alumnos.add(new Alumno(nombre, primerApellido, nota, fechaNacimiento));
-					System.out.println(alumnos.getLast());
+					pos = OrdenarNota(alumnos, nota);
+
+					alumnos.add(pos, new Alumno(nombre, primerApellido, nota, fechaNacimiento));
 				}
 
+				Iterator<Alumno> alums = alumnos.iterator();
+				while (alums.hasNext()) {
+					writer.write(alums.next().toString());
+					writer.newLine();
+				}
+				System.out.println("Archivo con notas ordenadas CREADO");
 			} catch (IOException x) {
 				System.err.format("IOException: %s%n", x);
 			} finally {
 				reader.close();
+				writer.close();
 			}
 		}
 
 		// ordena solo el ArrayList? o luego el arrayLis volcar en el fichero?
 	}
 
-	public static void ordenarArray() {
-
+	public static int OrdenarNota(ArrayList<Alumno> alumnos, double nota) {
+		int i;
+		for (i = 0; i < alumnos.size(); i++) {
+			if (alumnos.get(i).getNota() < nota) {
+				return i;
+			}
+		}
+		return i;
 	}
 }

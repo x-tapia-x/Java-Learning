@@ -1,6 +1,6 @@
 package Ejercicios;
 
-import static java.nio.file.StandardOpenOption.APPEND;
+import static java.nio.file.StandardOpenOption.*;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

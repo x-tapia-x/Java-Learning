@@ -18,6 +18,10 @@ public class Alumno {
 		this.fechaNacimiento = fechaNacimiento;
 	}
 
+	public double getNota() {
+		return nota;
+	}
+
 	@Override
 	public String toString() {
 		return "Alumno [nombre=" + nombre + ", primerApellido=" + primerApellido + ", nota=" + nota
