@@ -1,0 +1,4 @@
+Alumno [nombre=Franklin, primerApellido=Bonilla, nota=8.4, fechaNacimiento=2004-02-26]
+Alumno [nombre=Geison, primerApellido=Tapia, nota=8.4, fechaNacimiento=2004-03-15]
+Alumno [nombre=Angel, primerApellido=Rodriguez, nota=5.0, fechaNacimiento=2005-05-05]
+Alumno [nombre=Carlos, primerApellido=Perez, nota=0.5, fechaNacimiento=2005-05-21]
