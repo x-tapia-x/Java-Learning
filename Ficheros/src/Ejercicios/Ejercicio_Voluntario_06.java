@@ -28,6 +28,7 @@ public class Ejercicio_Voluntario_06 {
 		ArrayList<Usuario> usuarios = new ArrayList<Usuario>();
 
 		String elementos[] = { "nombre", "password", "conexion" };
+		// XML sigue un orden?
 		String datos[] = new String[3];
 		int cont;
 		BufferedReader reader = null;
