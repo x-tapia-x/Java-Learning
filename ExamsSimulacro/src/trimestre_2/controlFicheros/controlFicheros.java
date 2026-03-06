@@ -27,7 +27,6 @@ public class controlFicheros {
 		BufferedReader reader = null;
 
 		try {
-			// Creamos un BuffereReader de java.io
 			reader = Files.newBufferedReader(file, charset);
 			String line = null;
 			String[] datos;

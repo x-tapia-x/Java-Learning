@@ -15,6 +15,7 @@ import java.nio.file.Paths;
 import java.text.DateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Scanner;
@@ -46,16 +47,23 @@ public class Ejercicio_13 {
 				int pos;
 				while ((line = reader.readLine()) != null) {
 					String[] arrayDatos = line.split(",");
-					nombre = arrayDatos[0];
-					primerApellido = arrayDatos[1];
-					nota = Double.parseDouble(arrayDatos[2]);
-					fechaNacimiento = LocalDate.parse(arrayDatos[3], patron);
+					try {
+						nombre = arrayDatos[0];
+						primerApellido = arrayDatos[1];
+						nota = Double.parseDouble(arrayDatos[2]);
+						fechaNacimiento = LocalDate.parse(arrayDatos[3], patron);
 
-					pos = OrdenarNota(alumnos, nota);
+						pos = OrdenarNota(alumnos, nota);
 
-					alumnos.add(pos, new Alumno(nombre, primerApellido, nota, fechaNacimiento));
+						alumnos.add(pos, new Alumno(nombre, primerApellido, nota, fechaNacimiento));
+					} catch (IndexOutOfBoundsException e) {
+						System.out.println("Error: datos incompletos " + line);
+					} catch (DateTimeParseException e) {
+						System.out.println("Error: Fecha no válida " + line);
+					} catch (NumberFormatException e) {
+						System.out.println("Error: Nota no válida " + line);
+					}
 				}
-
 				Iterator<Alumno> alums = alumnos.iterator();
 				while (alums.hasNext()) {
 					writer.write(alums.next().toString());
@@ -69,8 +77,6 @@ public class Ejercicio_13 {
 				writer.close();
 			}
 		}
-
-		// ordena solo el ArrayList? o luego el arrayLis volcar en el fichero?
 	}
 
 	public static int OrdenarNota(ArrayList<Alumno> alumnos, double nota) {
