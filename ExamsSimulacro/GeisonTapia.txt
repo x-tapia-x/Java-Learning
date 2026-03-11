@@ -1,0 +1,8 @@
+Titulo: 'Ulises' autor: James Joyce
+Titulo: 'Robot Salvaje' autor: Peter Brown
+Titulo: 'Sabe Me' autor: Mona Kasten
+Titulo: 'La Odisea' autor: Homero
+Titulo: 'Balada de Pájaros Cantores y Serpientes' autor: Suzanne Collins
+Titulo: 'El Priorato del Naranjo' autor: Samantha Shannon
+Titulo: 'Proyecto Hail Mary' autor: Andy Weir
+Titulo: 'Ready Player One' autor: Ernest Cline

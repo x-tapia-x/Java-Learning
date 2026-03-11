@@ -5,6 +5,7 @@ import static java.nio.file.StandardOpenOption.APPEND;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.Writer;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +26,7 @@ public class controlFicheros {
 		Path file = Paths.get("propietario.info");
 		Charset charset = Charset.forName("UTF-8");
 		BufferedReader reader = null;
+		BufferedWriter writer = null;
 
 		try {
 			reader = Files.newBufferedReader(file, charset);
@@ -64,7 +66,7 @@ public class controlFicheros {
 				} catch (errorLog e) {
 					System.out.println(e.getMessage());
 					Path fileLog = Paths.get("log.txt");
-					BufferedWriter writer = Files.newBufferedWriter(fileLog, charset, APPEND);
+					writer = Files.newBufferedWriter(fileLog, charset, APPEND);
 					writer.write(line + " --> " + e.getMessage());
 					writer.newLine();
 					writer.close();
@@ -80,6 +82,10 @@ public class controlFicheros {
 
 			if (reader != null) {
 				reader.close();
+			}
+
+			if (writer != null) {
+				writer.close();
 			}
 		}
 	}

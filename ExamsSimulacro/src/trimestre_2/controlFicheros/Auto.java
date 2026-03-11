@@ -22,6 +22,14 @@ public class Auto {
 		return fechaCompra;
 	}
 
+	public String getMatricula() {
+		return matricula;
+	}
+
+	public String getDNIpropietario() {
+		return DNIpropietario;
+	}
+
 	public double getPrecio() {
 		return precio;
 	}
