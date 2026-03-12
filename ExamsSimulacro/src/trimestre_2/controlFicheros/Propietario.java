@@ -22,6 +22,10 @@ public class Propietario {
 		return DNI;
 	}
 
+	public String nombreApellido() {
+		return nombre + "," + apellido;
+	}
+
 	@Override
 	public String toString() {
 		return "Propietario [nombre=" + nombre + ", apellido=" + apellido + ", DNI=" + DNI + "]";

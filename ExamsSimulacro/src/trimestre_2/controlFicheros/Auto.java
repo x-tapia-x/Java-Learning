@@ -34,6 +34,10 @@ public class Auto {
 		return precio;
 	}
 
+	public String fechaPecioMatricula() {
+		return fechaCompra + "," + precio + "," + matricula;
+	}
+
 	@Override
 	public String toString() {
 		return "Auto [matricula=" + matricula + ", fechaCompra=" + fechaCompra + ", precio=" + precio

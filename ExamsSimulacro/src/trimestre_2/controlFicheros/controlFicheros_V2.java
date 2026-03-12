@@ -87,21 +87,22 @@ public class controlFicheros_V2 {
 				writer.close();
 			}
 		}
+
+		// Guardar en el fichero baratos.txt el DNI, FECHA, PRECIO, MATRICULA, NOMBRE,
+		// APELLIDO
 		String linea;
 		Path fileBaratos = Paths.get("baratos.txt");
-		if (!Files.exists(fileBaratos)) {
-			System.out.println("No existe " + fileBaratos.getFileName());
-		} else {
-			writer = Files.newBufferedWriter(fileBaratos, charset, APPEND);
-			for (Auto auto : autos) {
-				if (auto.getPrecio() < 2000) {
-					String DNIpropietario = auto.getDNIpropietario();
-					Propietario p = propietarios.get(DNIpropietario);
-					linea = auto.getMatricula();
-					// lo cabamos, tenemos que pones DNI, FECHA, PRECIO, MATRICULA, NOMBRE, APELLIDO
-				}
+		writer = Files.newBufferedWriter(fileBaratos, charset, CREATE, WRITE, TRUNCATE_EXISTING);
+		for (Auto auto : autos) {
+			if (auto.getPrecio() < 2000) {
+				String DNIpropietario = auto.getDNIpropietario();
+				Propietario p = propietarios.get(DNIpropietario);
+				linea = DNIpropietario + "," + auto.fechaPecioMatricula() + "," + p.nombreApellido();
+				writer.write(linea);
+				writer.newLine();
 			}
 		}
+		writer.close();
 	}
 
 	public static int ordenarPorFechaPrecio(LinkedList<Auto> autos, LocalDate fecha, double precio) {
