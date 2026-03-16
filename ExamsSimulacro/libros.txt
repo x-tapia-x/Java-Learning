@@ -1,4 +1,5 @@
 9781234567890;El Quijote;Cervantes;1605
 9789876543210;1984;George Orwell;1949
 9781111111111;Clean Code;Robert Martin;2008
-9782222222222;Java Basics;John Smith;2015
+9780439023481;Los juegos del hambre;Suzanne Collins;2008
+9788498386264;Percy Jackson y el ladrón del rayo;Rick Riordan;2005
