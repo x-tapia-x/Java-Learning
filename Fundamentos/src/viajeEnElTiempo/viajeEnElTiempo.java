@@ -21,32 +21,26 @@ public class viajeEnElTiempo {
 				System.exit(0);
 			}
 
-			int anterior = casosPrueba[0], actual = 0, sucesion = casosPrueba[1] - casosPrueba[0];
-			int cambios = 0;
+			int anterior = casosPrueba[0], actual = 0, entre, sucesion = casosPrueba[1] - casosPrueba[0];
+			int cambios = 0, suma;
 			boolean pasado = false;
 
 			for (int i = 1; i < casosPrueba.length; i++) {
 				actual = casosPrueba[i];
-				if (actual >= limite) {
-					actual -= limite;
-				}
-				if (anterior >= limite) {
-					anterior -= limite;
+
+				entre = contar(actual, anterior);
+				suma = anterior + sucesion;
+				if (suma >= 1000000) {
+					suma -= 1000000;
+					System.out.println("ajam " + suma);
+					if (suma == actual) {
+						System.out.println("ok " + suma);
+						entre = sucesion;
+					}
 				}
 
 				System.out.println("Actual: " + actual + " -- Anterior: " + anterior);
-				if (pasado) {
-					if (anterior - actual != sucesion) {
-						sucesion = anterior - actual;
-						cambios++;
-					}
-				} else {
-
-					if (actual - anterior != sucesion) {
-						sucesion = actual - anterior;
-						cambios++;
-					}
-				}
+				System.out.println("Entre: " + entre);
 				anterior = actual;
 			}
 			System.out.println("Cambios: " + cambios);
@@ -58,4 +52,17 @@ public class viajeEnElTiempo {
 
 	}
 
+	private static int contar(int primero, int segundo) {
+		int mayor, menor, cont = 0;
+		if (primero < segundo) {
+			mayor = segundo;
+			menor = primero;
+		} else if (primero > segundo) {
+			mayor = primero;
+			menor = segundo;
+		} else {
+			return 0;
+		}
+		return mayor - menor;
+	}
 }
