@@ -45,6 +45,12 @@ public class Cuenta {
 
 
 
+	public double getSaldo() {
+		return saldo;
+	}
+
+
+
 	@Override
 	public String toString() {
 		return "Cuenta [numero=" + numero + ", titulares=" + titulares + ", interes=" + interes + ", saldo=" + saldo
