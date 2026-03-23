@@ -136,7 +136,7 @@ public class Main {
 				while (it2.hasNext()) {
 					Cuenta c = it2.next();
 					// System.out.println(c.getClass().getName());
-					if (c.getClass().getName().endsWith("Cuentón")) {
+					if (c.getClass().getSimpleName().equals("Cuentón")) {
 						posCuentones.add(cont);
 					}
 					cont++;
