@@ -9,6 +9,20 @@ import java.util.Scanner;
 public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
+
+		String nombre, dni, direccion, empresaProcede;
+		int telef, empleId, horas;
+		boolean externo;
+		double beneficio, beneficioIndividual, acordado;
+		int opt = 0, pos, empPropios;
+
+		LinkedList<Empleado> empleados = new LinkedList<Empleado>();
+
+		empleados.add(new Propio("Samuel", "S12355", "Calle San benido", 696969696, 30.0));
+		empleados.add(new Externo("Pilar", "P12345", "Calle felipe III", 909090901, "Salesianas"));
+		empleados.add(new Propio("Pedro", "P99955", "Calle Agustin", 666777888, 10));
+		empleados.add(new Propio("Jose", "J7711", "Calle Agustin", 666777888, 10));
+		empleados.add(new Externo("Maria", "M33333", "Calle Libetad", 633364445, "Axiliadora"));
 		System.out.println("Menu: ");
 		System.out.println(" 1) Dar de alta un empleado");
 		System.out.println(" 2) Fichar un empleado");
@@ -17,43 +31,39 @@ public class Main {
 		System.out.println(" 5) Información de todos los empleados");
 		System.out.println(" 6) Salir");
 
-		String nombre, dni, direccion, empresaProcede;
-		int telef, empleId, horas;
-		boolean externo;
-		double beneficio, beneficioIndividual;
-		int opt = 0, pos, empPropios;
-
-		LinkedList<Empleado> empleados = new LinkedList<Empleado>();
-
 		do {
+			System.out.print("Opción: ");
+			opt = sc.nextInt();
 			switch (opt) {
 			case 1:
 				sc.nextLine();
-				System.out.println("Nomnre: ");
+				System.out.print("Nombre: ");
 				nombre = sc.nextLine();
-				System.out.println("DNI: ");
+				System.out.print("DNI: ");
 				dni = sc.nextLine();
-				System.out.println("Dirección: ");
+				System.out.print("Dirección: ");
 				direccion = sc.nextLine();
-				System.out.println("Telefono: ");
+				System.out.print("Telefono: ");
 				telef = sc.nextInt();
-				System.out.println("Empleado externo? ");
+				System.out.print("Empleado externo? ");
 				externo = sc.nextBoolean();
 				if (externo) {
-					System.out.println("Empresa procedencia: ");
+					System.out.print("Empresa procedencia: ");
 					empresaProcede = sc.nextLine();
 					empleados.add(new Externo(nombre, dni, direccion, telef, empresaProcede));
 				} else {
-					empleados.add(new Propio(nombre, dni, direccion, telef));
+					System.out.print("Cantidad acordada: ");
+					acordado = sc.nextDouble();
+					empleados.add(new Propio(nombre, dni, direccion, telef, acordado));
 				}
 				break;
 			case 2:
-				System.out.println("Identificador Empleado: ");
+				System.out.print("Identificador Empleado: ");
 				empleId = sc.nextInt();
-				System.out.println("Horas: ");
-				horas = sc.nextInt();
 				pos = buscarEmpleId(empleados, empleId);
 				if (pos != -1) {
+					System.out.print("Horas: ");
+					horas = sc.nextInt();
 					if (empleados.get(pos).ficharHoras(horas)) {
 						System.out.println("Horas fichadas");
 						System.out.println(empleados.get(pos));
@@ -65,7 +75,7 @@ public class Main {
 				}
 				break;
 			case 3:
-				System.out.println("Beneficio: ");
+				System.out.print("Beneficio: ");
 				beneficio = sc.nextDouble();
 				if (beneficio < 0) {
 					System.out.println("Beneficio NO puede ser negativo");
@@ -82,10 +92,16 @@ public class Main {
 				}
 				break;
 			case 4:
-
+				for (Empleado empleado : empleados) {
+					System.out.println(empleado);
+					System.out.println("Salario pagado: " + empleado.salarioPagar());
+					empleado.reinciarSalario();
+				}
 				break;
 			case 5:
-
+				for (Empleado empleado : empleados) {
+					System.out.println(empleado);
+				}
 				break;
 			case 6:
 				System.out.println("Adeu");

@@ -2,9 +2,10 @@ package ejercicios.ejer04;
 
 public abstract class Empleado {
 	// nombre, dni, dirección, teléfono.
-	private String nombre, dni, direccion;
-	private int telef, empleId, horas;
-	private double salario, beneficio;
+	protected String nombre, dni, direccion;
+	protected int telef, empleId, horas;
+	protected double salario, beneficio;
+	protected double precioHora;
 	private static int numEmpleados = 0;
 
 	public Empleado(String nombre, String dni, String direccion, int telef) {
@@ -58,6 +59,15 @@ public abstract class Empleado {
 	public void setBeneficio(double beneficio) {
 		this.beneficio = beneficio;
 	}
+
+	public double salarioPagar() {
+		return (horas * precioHora) + beneficio;
+	}
+
+	public void reinciarSalario() {
+		horas = 0;
+		beneficio = 0;
+	};
 
 	@Override
 	public String toString() {
