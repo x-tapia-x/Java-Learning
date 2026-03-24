@@ -61,13 +61,15 @@ public abstract class Empleado {
 	}
 
 	public double salarioPagar() {
-		return (horas * precioHora) + beneficio;
-	}
-
-	public void reinciarSalario() {
+		double salario = (horas * precioHora) + beneficio; 
 		horas = 0;
 		beneficio = 0;
-	};
+		return salario;
+	}
+
+	public static int getNumEmpleados() {
+		return numEmpleados;
+	}
 
 	@Override
 	public String toString() {

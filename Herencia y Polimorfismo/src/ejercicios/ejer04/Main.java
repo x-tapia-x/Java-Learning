@@ -80,7 +80,7 @@ public class Main {
 				if (beneficio < 0) {
 					System.out.println("Beneficio NO puede ser negativo");
 				} else {
-					empPropios = contrarEmpleadosPropios(empleados);
+					empPropios = Propio.getPropios();
 					beneficioIndividual = beneficio / empPropios;
 					System.out.println("Empleados Propios: " + empPropios);
 					System.out.println("Le toca a cada uno: " + beneficioIndividual);
@@ -93,9 +93,8 @@ public class Main {
 				break;
 			case 4:
 				for (Empleado empleado : empleados) {
-					System.out.println(empleado);
+					System.out.println(empleado.getNombre());
 					System.out.println("Salario pagado: " + empleado.salarioPagar());
-					empleado.reinciarSalario();
 				}
 				break;
 			case 5:
@@ -120,15 +119,5 @@ public class Main {
 			}
 		}
 		return -1;
-	}
-
-	public static int contrarEmpleadosPropios(LinkedList<Empleado> empleados) {
-		int cont = 0;
-		for (int i = 0; i < empleados.size(); i++) {
-			if (empleados.get(i) instanceof Propio) {
-				cont++;
-			}
-		}
-		return cont;
 	}
 }
