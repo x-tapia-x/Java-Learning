@@ -1,22 +1,115 @@
 package ejercicioGymnasio;
 
+import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Locale;
+import java.util.Scanner;
 
 public class Gymnasio {
 
 	public static void main(String[] args) {
-		LinkedList<Socio> socios = new LinkedList<Socio>();
+		Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
+		ArrayList<Socio> socios = new ArrayList<Socio>();
+		boolean preferente;
+		int opt;
+		do {
+			System.out.println("OPCIONES: ");
+			System.out.println("1. Dar de alta un socio");
+			System.out.println("2. Entrada de un socio");
+			System.out.println("3. Salida de un socio");
+			System.out.println("4. Salida de un socio");
+			System.out.println("5. Mostrar información de socios");
+			System.out.println("6. Salir");
+			opt = sc.nextInt();
 
-		try {
-			// socios.add( new Preferente())
+			String codSocio, nombre, apellidos, fechaNac;
+			int telefono;
 
-		} catch (DateTimeParseException e) {
-			System.out.println("Error en la fecha");
-		}
+			int pos;
+			switch (opt) {
+			case 1:
+				try {
+					System.out.println("Nombre: ");
+					nombre = sc.nextLine();
+					System.out.println("Apellidos: ");
+					apellidos = sc.nextLine();
+					System.out.println("Fecha nacimiento: ");
+					telefono = sc.nextInt();
+					System.out.println("Telefono: ");
+					fechaNac = sc.nextLine();
+					System.out.println("Es preferente? (True/False): ");
+					preferente = sc.nextBoolean();
+					if (preferente) {
+						socios.add(new Preferente(nombre, apellidos, telefono, fechaNac));
+					} else {
+						socios.add(new Resto(nombre, apellidos, telefono, fechaNac));
+					}
+				} catch (DateTimeParseException e) {
+					System.out.println("Error en la fecha");
+				}
+				break;
+			case 2:
+				System.out.println("Código de socio: ");
+				codSocio = sc.nextLine();
+				pos = buscarSocio(codSocio, socios);
+				if (socios.get(pos).entrarGimnasio()) {
+					System.out.println("Socio ha entrado con éxito");
+				} else {
+					System.out.println("Cuidado!! El socio ya está dentro");
+				}
+				break;
+			case 3:
+				System.out.println("Código de socio: ");
+				codSocio = sc.nextLine();
+				try {
+					pos = buscarSocioExc(codSocio, socios);
+					if (socios.get(pos).entrarGimnasio()) {
+						System.out.println("Socio ha entrado con éxito");
+					} else {
+						System.out.println("Cuidado!! El socio no está dentro");
+					}
+				} catch (socioNoEncontradoException e) {
+					System.out.println(e.getMessage());
+				}
+				break;
+			case 4:
+				for (Socio socio : socios) {
+					System.out.println(socio.toString());
+				}
+				break;
+			case 5:
+				for (Socio socio : socios) {
+					System.out.println(socio.cobrarMensualidad());
+				}
+				break;
+			case 6:
+				System.out.println("Saliendo...");
+				break;
+			default:
+			}
+		} while (opt != 6);
+		System.out.println("Fin del programa");
 
 	}
 
-	
+	public static int buscarSocio(String codSocio, ArrayList<Socio> socios) {
+		for (int i = 0; i < socios.size(); i++) {
+			if (codSocio.equals(socios.get(i).getCodSocio())) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	public static int buscarSocioExc(String codSocio, ArrayList<Socio> socios) throws socioNoEncontradoException {
+		for (int i = 0; i < socios.size(); i++) {
+			if (codSocio.equals(socios.get(i).getCodSocio())) {
+				return i;
+			}
+		}
+		throw new socioNoEncontradoException("Error socio no encontrado");
+	}
 
 }
