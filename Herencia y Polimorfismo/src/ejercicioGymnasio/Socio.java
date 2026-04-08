@@ -69,6 +69,22 @@ public abstract class Socio {
 		return codSocio;
 	}
 
+	public String getNombre() {
+		return nombre;
+	}
+
+	public String getApellidos() {
+		return apellidos;
+	}
+
+	public int getTeléfono() {
+		return teléfono;
+	}
+
+	public LocalDate getFechaNacimiento() {
+		return fechaNacimiento;
+	}
+
 	@Override
 	public String toString() {
 		return "Socio [nombre=" + nombre + ", apellidos=" + apellidos + ", codSocio=" + codSocio + ", teléfono="

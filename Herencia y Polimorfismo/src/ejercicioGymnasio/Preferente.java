@@ -8,7 +8,7 @@ public class Preferente extends Socio {
 	private static final double CuotaMensual = 10, PrecioEntrada = 2;
 
 	public Preferente(String nombre, String apellidos, int teléfono, String fechaNac) {
-		super(nombre, apellidos, "P" + socios, teléfono, fechaNac);
+		super(nombre, apellidos, "P" + (++socios), teléfono, fechaNac);
 	}
 
 	public double calcularImportePagar(long tiempoEntSal) {

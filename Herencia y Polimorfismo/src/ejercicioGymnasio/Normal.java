@@ -1,11 +1,11 @@
 package ejercicioGymnasio;
 
-public class Resto extends Socio {
-	private static int restos;
+public class Normal extends Socio {
+	private static int normales;
 	private static final double PrecioMenos30Secs = 6, PrecioMenos1Min = 9, PrecioMas1Min = 12;
 
-	public Resto(String nombre, String apellidos, int teléfono, String fechaNac) {
-		super(nombre, apellidos, "P" + restos, teléfono, fechaNac);
+	public Normal(String nombre, String apellidos, int teléfono, String fechaNac) {
+		super(nombre, apellidos, "N" + (++normales), teléfono, fechaNac);
 		// TODO Auto-generated constructor stub
 	}
 
