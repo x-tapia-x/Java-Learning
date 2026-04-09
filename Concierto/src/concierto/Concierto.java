@@ -7,7 +7,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.*;
 
-public class Concierto implements ActionListener {
+public class Concierto extends JFrame implements ActionListener {
 	JLabel ciudad, numEntradas, tipoEntradas, codDescuento;
 	JTextField tfNumEntradas, tfCodDescuento;
 	JButton botonEnviar;
@@ -20,7 +20,8 @@ public class Concierto implements ActionListener {
 	JFrame frame;
 
 	Concierto() {
-		frame = new JFrame("Concierto");
+		// setTitle("Entradas Concierto");
+		frame = new JFrame("Entradas Concierto");
 
 		ciudad = new JLabel("Ciudad: ");
 		String[] ciudades = { "Madrid", "Santander", "Bilbao" };
@@ -64,7 +65,7 @@ public class Concierto implements ActionListener {
 		// boton
 		frame.add(botonEnviar);
 
-		frame.setSize(300, 400);
+		frame.setSize(350, 450);
 		frame.setLayout(new GridLayout(0, 2));
 		// frame.setLayout(new FlowLayout());
 		frame.setVisible(true);
