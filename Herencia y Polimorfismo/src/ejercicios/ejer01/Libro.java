@@ -1,6 +1,6 @@
 package ejercicios.ejer01;
 
-public class Libro {
+public class Libro implements Comparable<Libro> {
 	protected String titulo, autor, editorial;
 	protected double precio;
 
@@ -19,5 +19,10 @@ public class Libro {
 	public double getPrecio() {
 		return precio;
 	}
-	
+
+	@Override
+	public int compareTo(Libro l) {
+		return titulo.compareTo(l.titulo);
+	}
+
 }

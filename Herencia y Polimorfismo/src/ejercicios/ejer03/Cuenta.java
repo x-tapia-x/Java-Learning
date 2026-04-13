@@ -19,8 +19,6 @@ public class Cuenta {
 		this.titulares = titulares;
 	}
 
-
-
 	public int getNumero() {
 		return numero;
 	}
@@ -48,8 +46,6 @@ public class Cuenta {
 	public double getSaldo() {
 		return saldo;
 	}
-
-
 
 	@Override
 	public String toString() {

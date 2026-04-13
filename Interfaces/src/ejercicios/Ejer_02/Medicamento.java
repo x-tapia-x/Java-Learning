@@ -9,8 +9,8 @@ public class Medicamento implements Caducable {
 	LocalDate fechaVencimiento;
 
 	public Medicamento(String nombre, String fVencimiento) {
-		DateTimeFormatter patron = DateTimeFormatter.ofPattern("dd/LL/yyyy");
 		this.nombre = nombre;
+		DateTimeFormatter patron = DateTimeFormatter.ofPattern("dd/LL/yyyy");
 		this.fechaVencimiento = LocalDate.parse(fVencimiento, patron);
 	}
 

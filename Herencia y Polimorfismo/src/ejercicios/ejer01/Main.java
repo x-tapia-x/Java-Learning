@@ -1,6 +1,7 @@
 package ejercicios.ejer01;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Scanner;
@@ -63,6 +64,12 @@ public class Main {
 				Iterator<Libro> it = libreria.iterator();
 				while (it.hasNext()) {
 					System.out.println(it.next());
+				}
+				System.out.println("Ordenados: ");
+				Collections.sort(libreria);
+				Iterator<Libro> it1 = libreria.iterator();
+				while (it1.hasNext()) {
+					System.out.println(it1.next());
 				}
 				break;
 			case 3:

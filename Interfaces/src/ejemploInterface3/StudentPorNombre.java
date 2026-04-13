@@ -2,7 +2,7 @@ package ejemploInterface3;
 
 import java.util.Comparator;
 
-public class StudentPorNombre implements Comparator<Student>{
+public class StudentPorNombre implements Comparator<Student> {
 
 	@Override
 	public int compare(Student arg0, Student arg1) {
