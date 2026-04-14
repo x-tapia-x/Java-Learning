@@ -1,4 +1,4 @@
-package ejercicios.Ejer_04;
+package exam_MontañaRusa;
 
 public interface interfaz {
 }
