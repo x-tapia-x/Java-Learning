@@ -99,6 +99,14 @@ public class Main {
 		System.out.println("Recaudado Video Juegos: " + videoJuego.getRecaudado());
 	}
 
+	public static int buscarTitulo(String titulo, ArrayList<Prestable> prestables) {
+		for (int i = 0; i < prestables.size(); i++) {
+				if (prestables.get(i).getTitulo().equals(titulo)) 
+					return i;
+		}
+		return -1;
+	}
+	
 	/*
 	public static int buscarTitulo(String titulo, ArrayList<Prestable> prestables) {
 		for (int i = 0; i < prestables.size(); i++) {
@@ -115,14 +123,4 @@ public class Main {
 	}
 	*/
 
-	public static int buscarTitulo(String titulo, ArrayList<Prestable> prestables) {
-		for (int i = 0; i < prestables.size(); i++) {
-			
-				if (prestables.get(i).getTitulo().equals(titulo)) 
-					return i;
-			
-		}
-		return -1;
-	}
-	
 }
