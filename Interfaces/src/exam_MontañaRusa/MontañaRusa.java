@@ -1,0 +1,96 @@
+package exam_MontañaRusa;
+
+import java.time.format.DateTimeParseException;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Locale;
+import java.util.Random;
+import java.util.Scanner;
+
+public class MontañaRusa {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
+
+		LinkedList<Entrada> colaEspera = new LinkedList<Entrada>();
+		Entrada rusa[];
+		HashMap<String, Integer> contTipos = new HashMap<String, Integer>();
+
+		int opt;
+		do {
+
+			System.out.println(" ==================== MENU ==================== ");
+			System.out.println("1) Añadir a la cola");
+			System.out.println("2) Ordenar por Edad y luego por Altura");
+			System.out.println("3) Montar en la attracción");
+			System.out.println("4) Poner en marcha la atracción");
+			System.out.println("5) Parar la atracción");
+			System.out.println("6) Mostrar información de las personas en Cola y en la Atracción");
+			System.out.println("7) Salir");
+			do {
+				System.out.print("Opción: ");
+				opt = sc.nextInt();
+			} while (opt < 1 || opt > 7);
+
+			boolean rusaLlena;
+			double altura;
+			switch (opt) {
+			case 1:
+				Random r = new Random();
+				int dia = r.nextInt(32) + 1;
+				int mes = r.nextInt(13) + 1;
+				int año = r.nextInt(70) + 1950;
+				String fecha = String.format("%02d/%02d/%d", dia, mes, año);
+				altura = (r.nextInt(14100) + 7000) / 100;
+				double importe = (r.nextInt(1000)) + 1 / 10;
+				int tipo = r.nextInt(3) + 1;
+				String tipoEntrada = "";
+				switch (tipo) {
+				case 1:
+					tipoEntrada = "Normal";
+					break;
+				case 2:
+					tipoEntrada = "Bono";
+					break;
+				case 3:
+					tipoEntrada = "Promocional";
+					break;
+				}
+				try {
+					colaEspera.add(new Entrada(fecha, altura, tipoEntrada, importe));
+					System.out.println(colaEspera.getLast());
+				} catch (DateTimeParseException e) {
+					System.out.println("ERROR: Formato fecha de nacimiento incorrecto: " + fecha);
+				}
+				break;
+			case 2:
+				Collections.sort(colaEspera);
+				for (Entrada entrada : colaEspera) {
+					System.out.println(entrada);
+				}
+				break;
+			case 3:
+				rusaLlena = false;
+				do {
+					try {
+						colaEspera.getFirst().montarAtracción();
+
+					} catch (GeisonTapiaException e) {
+						colaEspera.removeFirst();
+						System.out.println(e.getMessage());
+					}
+
+				} while (colaEspera.size() > 0 || rusaLlena);
+				break;
+			case 4:
+				break;
+			case 5:
+				break;
+			case 6:
+				break;
+			}
+		} while (opt != 7);
+		System.out.println(" = = = =  = = = = FIN DEL PROGRAMA = = = =  = = = = ");
+	}
+}

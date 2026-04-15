@@ -1,0 +1,12 @@
+package exam_MontañaRusa;
+
+public class Promoción extends Entrada {
+	String codigo;
+
+	public Promoción(String fechaNac, double altura, String tipoEntrada, double importe, String codigo) {
+		super(fechaNac, altura, tipoEntrada, importe);
+		this.codigo = codigo;
+		this.costeEntradaAdulto = Integer.parseInt(codigo.substring(codigo.length() - 2, codigo.length()));
+	}
+
+}
