@@ -15,4 +15,11 @@ public class Promoción extends Entrada {
 		recaudado += costeEntradaAdulto;
 	}
 
+	@Override
+	public String toString() {
+		return "Promoción [edad=" + edad + ", altura=" + altura + ", tipoEntrada=" + tipoEntrada + ", importe="
+				+ importe + ", costeEntradaAdulto=" + costeEntradaAdulto + ", costeEntradaMenor=" + costeEntradaMenor
+				+ ", codigo=" + codigo + "]";
+	}
+
 }

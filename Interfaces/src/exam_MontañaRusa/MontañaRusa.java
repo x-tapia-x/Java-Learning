@@ -3,6 +3,7 @@ package exam_MontañaRusa;
 import java.time.format.DateTimeParseException;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Locale;
 import java.util.Random;
@@ -18,6 +19,13 @@ public class MontañaRusa {
 		HashMap<String, Integer> contTipos = new HashMap<String, Integer>();
 
 		int opt;
+		boolean rusaLlena = false, enMarcha = false;
+		int contMontados = 0;
+		String codPromocional;
+		contTipos.put("Normal", 0);
+		contTipos.put("Bono", 0);
+		contTipos.put("Promoción", 0);
+		int contador;
 		do {
 
 			System.out.println(" ==================== MENU ==================== ");
@@ -33,8 +41,6 @@ public class MontañaRusa {
 				opt = sc.nextInt();
 			} while (opt < 1 || opt > 7);
 
-			boolean rusaLlena = false, enMarcha = false;
-			int contMontados = 0;
 			double altura;
 			switch (opt) {
 			case 1:
@@ -47,6 +53,7 @@ public class MontañaRusa {
 				double importe = ((r.nextInt(1000)) + 1) / 10.0;
 				int tipo = r.nextInt(3) + 1;
 				String tipoEntrada = "";
+				codPromocional = "";
 				switch (tipo) {
 				case 1:
 					tipoEntrada = "Normal";
@@ -62,10 +69,20 @@ public class MontañaRusa {
 					if (tipoEntrada.equals("Normal"))
 						colaEspera.add(new Entrada(fecha, altura, tipoEntrada, importe));
 					if (tipoEntrada.equals("Bono"))
-						colaEspera.add(new Bono(fecha, altura, tipoEntrada, importe, 3));
-					if (tipoEntrada.equals("Promocional"))
-						colaEspera.add(new Promoción(fecha, altura, tipoEntrada, importe, "HOLA12"));
-					System.out.println(colaEspera.getLast());
+						colaEspera.add(new Bono(fecha, altura, tipoEntrada, importe));
+					if (tipoEntrada.equals("Promocional")) {
+						int cantLetras = r.nextInt(3) + 1;
+						for (int i = 0; i < cantLetras; i++) {
+							char letra = (char) ('A' + r.nextInt(26));
+							codPromocional += letra;
+							// System.out.println("Letra: " + letra);
+							// System.out.println("Cod: " + codPromocional);
+						}
+						int nums = r.nextInt(11) + 10;
+						codPromocional += nums;
+						colaEspera.add(new Promoción(fecha, altura, tipoEntrada, importe, codPromocional));
+					}
+					// System.out.println(colaEspera.getLast());
 				} catch (DateTimeParseException e) {
 					System.out.println("ERROR: Formato fecha de nacimiento incorrecto: " + fecha);
 				}
@@ -77,13 +94,28 @@ public class MontañaRusa {
 				}
 				break;
 			case 3:
-				rusaLlena = false;
-				while (colaEspera.size() != 0 && !rusaLlena && contMontados <= colaEspera.size()) {
+				while (colaEspera.size() != 0 && !rusaLlena) {
 					try {
-						System.out.println("Cola Actual: " + colaEspera.getFirst());
+						// System.out.println("Cola Actual: " + colaEspera.getFirst());
 						colaEspera.getFirst().montarAtracción();
 						rusa[contMontados] = colaEspera.getFirst();
 						contMontados++;
+
+						if (colaEspera.getFirst() instanceof Bono) {
+							contador = contTipos.get("Bono");
+							contTipos.put("Bono", ++contador);
+						} else {
+							if (colaEspera.getFirst() instanceof Promoción) {
+								contador = contTipos.get("Promoción");
+								contTipos.put("Promoción", ++contador);
+							} else {
+								if (colaEspera.getFirst() instanceof Entrada) {
+									contador = contTipos.get("Normal");
+									contTipos.put("Normal", ++contador);
+								}
+							}
+						}
+
 					} catch (GeisonTapiaException e) {
 						System.out.println(e.getMessage());
 					}
@@ -91,9 +123,8 @@ public class MontañaRusa {
 					colaEspera.removeFirst();
 					rusaLlena = contMontados == 4;
 					// System.out.println(rusaLlena);
-					System.out.println("Primero: " + (colaEspera.size() != 0));
-					System.out.println("Segundo: " + !rusaLlena);
-					System.out.println("Tercero: " + (contMontados < colaEspera.size()));
+					// System.out.println("Primero: " + (colaEspera.size() != 0));
+					// System.out.println("Segundo: " + !rusaLlena);
 				}
 				if (rusaLlena)
 					System.out.println("La montaña Rusa está llena");
@@ -102,7 +133,7 @@ public class MontañaRusa {
 				break;
 			case 4:
 				if (rusaLlena) {
-					System.out.println("Atracción en marcha");
+					System.out.println("Atracción puesta en marcha");
 					enMarcha = true;
 				} else
 					System.out.println("Faltan personas!!");
@@ -110,19 +141,40 @@ public class MontañaRusa {
 			case 5:
 				if (enMarcha) {
 					System.out.println("Atraccion parada");
+					for (int i = 0; i < rusa.length; i++) {
+						if (rusa[i] instanceof Bono)
+							if (((Bono) rusa[i]).tieneViajes())
+								colaEspera.add(rusa[i]);
+						rusa[i] = null;
+					}
+					contMontados = 0;
+					rusaLlena = false;
 				} else {
 					System.out.println("No está en marcha, LOL");
 				}
 				break;
 			case 6:
 				System.out.println(" --- Personas en la atracción --- ");
-				for (Entrada entrada : rusa) {
-					if (entrada != null)
-						System.out.println(entrada);
+				if (contMontados == 0) {
+					System.out.println("Ninguna persona se ha montado");
+				} else {
+					for (Entrada entrada : rusa) {
+						if (entrada != null)
+							System.out.println(entrada);
+					}
 				}
 				System.out.println(" --- Cola de espera --- ");
-				for (Entrada entrada : colaEspera) {
-					System.out.println(entrada);
+				if (colaEspera.size() > 0) {
+					for (Entrada entrada : colaEspera) {
+						System.out.println(entrada);
+					}
+
+				} else {
+					System.out.println("No hay cola de espera");
+				}
+				System.out.println(" --- Cantidad de montados --- ");
+				for (String tipoMap : contTipos.keySet()) {
+					System.out.println(tipoMap + ": " + contTipos.get(tipoMap));
 				}
 				System.out.println("Total Recaudado: " + Entrada.getRecaudado());
 				break;

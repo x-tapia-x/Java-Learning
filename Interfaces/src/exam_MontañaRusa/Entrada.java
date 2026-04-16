@@ -5,12 +5,12 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 public class Entrada implements Comparable<Entrada> {
-	private int edad;
-	private double altura;
-	private String tipoEntrada;
-	private double importe;
+	protected int edad;
+	protected double altura;
+	protected String tipoEntrada;
+	protected double importe;
 	protected static double recaudado;
-	protected static double costeEntradaAdulto = 4, costeEntradaMenor = 3;
+	protected double costeEntradaAdulto = 4, costeEntradaMenor = 3;
 
 	public Entrada(String fechaNac, double altura, String tipoEntrada, double importe) {
 		super();
