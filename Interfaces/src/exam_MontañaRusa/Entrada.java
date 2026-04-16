@@ -49,7 +49,7 @@ public class Entrada implements Comparable<Entrada> {
 	}
 
 	public void montarAtracción() throws GeisonTapiaException {
-		if (altura >= 100 && altura <= 190) {
+		if (altura >= 100 && altura <= 210) {
 			pagar();
 			return;
 		}

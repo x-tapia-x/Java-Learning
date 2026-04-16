@@ -59,7 +59,12 @@ public class MontañaRusa {
 					break;
 				}
 				try {
-					colaEspera.add(new Entrada(fecha, altura, tipoEntrada, importe));
+					if (tipoEntrada.equals("Normal"))
+						colaEspera.add(new Entrada(fecha, altura, tipoEntrada, importe));
+					if (tipoEntrada.equals("Bono"))
+						colaEspera.add(new Bono(fecha, altura, tipoEntrada, importe, 3));
+					if (tipoEntrada.equals("Promocional"))
+						colaEspera.add(new Promoción(fecha, altura, tipoEntrada, importe, "HOLA12"));
 					System.out.println(colaEspera.getLast());
 				} catch (DateTimeParseException e) {
 					System.out.println("ERROR: Formato fecha de nacimiento incorrecto: " + fecha);
@@ -73,17 +78,22 @@ public class MontañaRusa {
 				break;
 			case 3:
 				rusaLlena = false;
-				while (colaEspera.size() != 0 && !rusaLlena) {
+				while (colaEspera.size() != 0 && !rusaLlena && contMontados <= colaEspera.size()) {
 					try {
-						colaEspera.get(contMontados).montarAtracción();
-						rusa[contMontados++] = colaEspera.getFirst();
-						System.out.println(rusa[contMontados - 1]);
-						rusaLlena = contMontados == 4;
-						System.out.println(rusaLlena);
+						System.out.println("Cola Actual: " + colaEspera.getFirst());
+						colaEspera.getFirst().montarAtracción();
+						rusa[contMontados] = colaEspera.getFirst();
+						contMontados++;
 					} catch (GeisonTapiaException e) {
-						colaEspera.removeFirst();
 						System.out.println(e.getMessage());
 					}
+					// montado o no se deberia eliminar, no?
+					colaEspera.removeFirst();
+					rusaLlena = contMontados == 4;
+					// System.out.println(rusaLlena);
+					System.out.println("Primero: " + (colaEspera.size() != 0));
+					System.out.println("Segundo: " + !rusaLlena);
+					System.out.println("Tercero: " + (contMontados < colaEspera.size()));
 				}
 				if (rusaLlena)
 					System.out.println("La montaña Rusa está llena");
@@ -105,12 +115,12 @@ public class MontañaRusa {
 				}
 				break;
 			case 6:
-				System.out.println("Personas en la atracción");
+				System.out.println(" --- Personas en la atracción --- ");
 				for (Entrada entrada : rusa) {
 					if (entrada != null)
 						System.out.println(entrada);
 				}
-				System.out.println("Cola de espera");
+				System.out.println(" --- Cola de espera --- ");
 				for (Entrada entrada : colaEspera) {
 					System.out.println(entrada);
 				}

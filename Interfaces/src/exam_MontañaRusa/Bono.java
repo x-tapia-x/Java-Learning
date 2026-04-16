@@ -12,7 +12,9 @@ public class Bono extends Entrada {
 		this.costeEntradaMenor = 4;
 	}
 
+	@Override
 	public void pagar() {
+		System.out.println("Pagando con Bono");
 		if (viajes == 3)
 			if (getEdad() < 18) {
 				recaudado += costeEntradaMenor;

@@ -9,7 +9,9 @@ public class Promoción extends Entrada {
 		this.costeEntradaAdulto = Integer.parseInt(codigo.substring(codigo.length() - 2, codigo.length()));
 	}
 
+	@Override
 	public void pagar() {
+		System.out.println("Pagando con Promocion");
 		recaudado += costeEntradaAdulto;
 	}
 
