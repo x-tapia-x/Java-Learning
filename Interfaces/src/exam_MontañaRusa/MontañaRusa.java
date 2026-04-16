@@ -14,7 +14,7 @@ public class MontañaRusa {
 		Scanner sc = new Scanner(System.in).useLocale(Locale.ENGLISH);
 
 		LinkedList<Entrada> colaEspera = new LinkedList<Entrada>();
-		Entrada rusa[];
+		Entrada rusa[] = new Entrada[4];
 		HashMap<String, Integer> contTipos = new HashMap<String, Integer>();
 
 		int opt;
@@ -33,7 +33,8 @@ public class MontañaRusa {
 				opt = sc.nextInt();
 			} while (opt < 1 || opt > 7);
 
-			boolean rusaLlena;
+			boolean rusaLlena = false, enMarcha = false;
+			int contMontados = 0;
 			double altura;
 			switch (opt) {
 			case 1:
@@ -43,7 +44,7 @@ public class MontañaRusa {
 				int año = r.nextInt(70) + 1950;
 				String fecha = String.format("%02d/%02d/%d", dia, mes, año);
 				altura = (r.nextInt(14100) + 7000) / 100;
-				double importe = (r.nextInt(1000)) + 1 / 10;
+				double importe = ((r.nextInt(1000)) + 1) / 10.0;
 				int tipo = r.nextInt(3) + 1;
 				String tipoEntrada = "";
 				switch (tipo) {
@@ -72,22 +73,48 @@ public class MontañaRusa {
 				break;
 			case 3:
 				rusaLlena = false;
-				do {
+				while (colaEspera.size() != 0 && !rusaLlena) {
 					try {
-						colaEspera.getFirst().montarAtracción();
-
+						colaEspera.get(contMontados).montarAtracción();
+						rusa[contMontados++] = colaEspera.getFirst();
+						System.out.println(rusa[contMontados - 1]);
+						rusaLlena = contMontados == 4;
+						System.out.println(rusaLlena);
 					} catch (GeisonTapiaException e) {
 						colaEspera.removeFirst();
 						System.out.println(e.getMessage());
 					}
-
-				} while (colaEspera.size() > 0 || rusaLlena);
+				}
+				if (rusaLlena)
+					System.out.println("La montaña Rusa está llena");
+				else
+					System.out.println("Aun faltan " + (rusa.length - contMontados) + " personas");
 				break;
 			case 4:
+				if (rusaLlena) {
+					System.out.println("Atracción en marcha");
+					enMarcha = true;
+				} else
+					System.out.println("Faltan personas!!");
 				break;
 			case 5:
+				if (enMarcha) {
+					System.out.println("Atraccion parada");
+				} else {
+					System.out.println("No está en marcha, LOL");
+				}
 				break;
 			case 6:
+				System.out.println("Personas en la atracción");
+				for (Entrada entrada : rusa) {
+					if (entrada != null)
+						System.out.println(entrada);
+				}
+				System.out.println("Cola de espera");
+				for (Entrada entrada : colaEspera) {
+					System.out.println(entrada);
+				}
+				System.out.println("Total Recaudado: " + Entrada.getRecaudado());
 				break;
 			}
 		} while (opt != 7);

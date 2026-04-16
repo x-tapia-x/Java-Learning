@@ -9,7 +9,7 @@ public class Entrada implements Comparable<Entrada> {
 	private double altura;
 	private String tipoEntrada;
 	private double importe;
-
+	protected static double recaudado;
 	protected static double costeEntradaAdulto = 4, costeEntradaMenor = 3;
 
 	public Entrada(String fechaNac, double altura, String tipoEntrada, double importe) {
@@ -24,8 +24,12 @@ public class Entrada implements Comparable<Entrada> {
 		this.importe = importe;
 	}
 
-	public boolean pagar() {
-		return true;
+	public void pagar() {
+		if (this.edad < 18) {
+			recaudado += costeEntradaMenor;
+		}
+		recaudado += costeEntradaAdulto;
+		System.out.println("Pagando Normal");
 	}
 
 	public int getEdad() {
@@ -44,9 +48,10 @@ public class Entrada implements Comparable<Entrada> {
 		return importe;
 	}
 
-	public boolean montarAtracción() throws GeisonTapiaException {
-		if (altura > 100 && altura < 190) {
+	public void montarAtracción() throws GeisonTapiaException {
+		if (altura >= 100 && altura <= 190) {
 			pagar();
+			return;
 		}
 		throw new GeisonTapiaException("Altura no aceptada");
 	};
@@ -68,6 +73,10 @@ public class Entrada implements Comparable<Entrada> {
 				return 0;
 		}
 		return -1;
+	}
+
+	public static double getRecaudado() {
+		return recaudado;
 	};
 
 }
