@@ -8,7 +8,7 @@ public class SueldoFijo extends Comercial {
 	}
 
 	public void pagar() {
-		totalVendido += importeFijo + 5;
+		totalVendido += importeFijo + (5 * ventas);
 	}
 
 	public static void establecerImporteFijo(double importeFijo) {
@@ -20,5 +20,5 @@ public class SueldoFijo extends Comercial {
 		return "SueldoFijo [nombre=" + nombre + ", numEmpleado=" + numEmpleado + ", totalVendido=" + totalVendido
 				+ ", unidadesVende=" + unidadesVende + ", unidadesVendidas=" + unidadesVendidas + "]";
 	}
-	
+
 }
