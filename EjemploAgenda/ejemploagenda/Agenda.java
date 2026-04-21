@@ -23,10 +23,10 @@ public class Agenda {
 
 		do {
 			System.out.println(
-					"\n1.Nuevo Contacto\n2.Borrar Contacto\n3.Consultar teléfono\n4.Mostrar contactos\n5.Salir");
+					"\n1. Nuevo Contacto\n2. Borrar Contacto\n3. Consultar teléfono\n4. Mostrar contactos\n5. Modificar un contacto\n6. Buscar el nombre y apellido de un contacto dado su telefono\n7. Salir");
 
 			opc = sc.nextInt();
-
+			int filas;
 			switch (opc) {
 			case 1:
 				sc.nextLine();// Limpiando buffer
@@ -45,14 +45,9 @@ public class Agenda {
 
 			case 2:
 				sc.nextLine(); // Limpiando buffer
-				System.out.println("Introduce nombre");
-				nombre = sc.nextLine();
-				System.out.println("Introduce apellidos");
-				apellidos = sc.nextLine();
 				System.out.println("Introduce telefono");
 				telefono = sc.nextLine();
-				ct = new Contacto(nombre, apellidos, telefono);
-				int filas = bd.borrar(ct);
+				filas = bd.borrar(telefono);
 				switch (filas) {
 				case 0:
 					System.out.println("No es contacto");
@@ -84,9 +79,43 @@ public class Agenda {
 				ArrayList<Contacto> v = bd.mostrarContactos();
 				for (int i = 0; i < v.size(); i++)
 					System.out.println(v.get(i));
-
+			case 5:
+				sc.nextLine(); // Limpiando buffer
+				System.out.println("Introduce telefono");
+				telefono = sc.nextLine();
+				System.out.println("Introduce nuevo nombre");
+				nombre = sc.nextLine();
+				System.out.println("Introduce nuevos apellidos");
+				apellidos = sc.nextLine();
+				ct = new Contacto(nombre, apellidos, telefono);
+				filas = bd.modificar(ct);
+				switch (filas) {
+				case 0:
+					System.out.println("No es contacto");
+					break;
+				case 1:
+					System.out.println("Contacto modificado");
+					break;
+				default:
+					System.out.println("En este momento no podemos modificarlo. Inténtalo más tarde");
+				}
+				break;
+			case 6:
+				sc.nextLine(); // Limpiando buffer
+				System.out.println("Introduce telefono");
+				telefono = sc.nextLine();
+				String[] nombreApellido = bd.buscarNombreApellido(telefono);
+				if (nombreApellido.length == 0)
+					System.out.println("Por motivos técnicos no podemos obtener la información en este momento");
+				else if (telefono.equals(""))
+					System.out.println("No es contacto");
+				else {
+					System.out.println("Su nombre es: " + nombreApellido[0]);
+					System.out.println("Su apellido es: " + nombreApellido[1]);
+				}
+				break;
 			}
-		} while (opc != 5);
+		} while (opc != 7);
 
 	}
 

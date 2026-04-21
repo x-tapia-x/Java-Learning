@@ -1,8 +1,7 @@
-
+package bbdd;
 /*
  * BD_Agenda: Operaciones de inserci�n, borrado y b�squeda en la tabla contactos
  */
-package bbdd;
 
 import java.sql.*;
 import java.util.*;
@@ -35,9 +34,8 @@ public class BD_Agenda extends BD_Conector {
 
 	}
 
-	public int borrar(Contacto ct) {
-		String cadena = "DELETE FROM contactos WHERE nombre='" + ct.getNombre() + "' AND apellidos='"
-				+ ct.getApellidos() + "' AND telefono='" + ct.getTelefono() + "'";
+	public int borrar(String tel) {
+		String cadena = "DELETE FROM contactos WHERE telefono='" + tel + "'";
 
 		try {
 			this.abrir();
@@ -76,6 +74,30 @@ public class BD_Agenda extends BD_Conector {
 
 	}
 
+	public String[] buscarNombreApellido(String tel) {
+		String cadena = "SELECT nombre, apellidos FROM contactos WHERE telefono='" + tel + "'";
+		try {
+			String array[] = { "", "" };
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadena);
+			if (reg.next()) {
+				array[0] = reg.getString(1);
+				array[1] = reg.getString(2);
+			}
+			// t=reg.getString("telefono");
+
+			s.close();
+			this.cerrar();
+			return array;
+		} catch (SQLException e) {
+
+			return null;
+
+		}
+
+	}
+
 	public ArrayList<Contacto> mostrarContactos() {
 		ArrayList<Contacto> v = new ArrayList<Contacto>();
 		String cadena = "SELECT * FROM contactos ";
@@ -99,4 +121,20 @@ public class BD_Agenda extends BD_Conector {
 
 	}
 
+	public int modificar(Contacto c1) {
+		String cadena = "UPDATE contactos set nombre = '" + c1.getNombre() + "', apellidos = '" + c1.getApellidos()
+				+ "' WHERE telefono='" + c1.getTelefono() + "'";
+		try {
+			this.abrir();
+			s = c.createStatement();
+			int filas = s.executeUpdate(cadena);
+			s.close();
+			this.cerrar();
+			return filas;
+
+		} catch (SQLException e) {
+			this.cerrar();
+			return -1;
+		}
+	}
 }

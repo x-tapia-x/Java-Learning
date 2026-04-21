@@ -17,7 +17,7 @@ public class BD_Agenda extends BD_Conector {
 		super(bbdd);
 	}
 
-	public boolean añadir(Contacto ct) {
+	public boolean aÃ±adir(Contacto ct) {
 		String cadena = "INSERT INTO contactos VALUES('" + ct.getNombre() + "','" + ct.getApellidos() + "','"
 				+ ct.getTelefono() + "')";
 

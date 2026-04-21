@@ -23,7 +23,7 @@ public class Agenda {
 
 		do {
 			System.out.println(
-					"\n1.Nuevo Contacto\n2.Borrar Contacto\n3.Consultar teléfono\n4.Mostrar contactos\n5.Salir");
+					"\n1.Nuevo Contacto\n2.Borrar Contacto\n3.Consultar telï¿½fono\n4.Mostrar contactos\n5.Salir");
 		
 				opc = sc.nextInt();
 			
@@ -37,8 +37,8 @@ public class Agenda {
 				System.out.println("Introduce telefono");
 				telefono = sc.nextLine();
 				ct = new Contacto(nombre, apellidos, telefono);
-				if (bd.añadir(ct))
-					System.out.println("Añadido");
+				if (bd.aÃ±adir(ct))
+					System.out.println("Aï¿½adido");
 				else
 					System.out.println("No se ha podido aÃ±adir");
 				break;
