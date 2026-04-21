@@ -105,9 +105,9 @@ public class Agenda {
 				System.out.println("Introduce telefono");
 				telefono = sc.nextLine();
 				String[] nombreApellido = bd.buscarNombreApellido(telefono);
-				if (nombreApellido.length == 0)
+				if (nombreApellido == null)
 					System.out.println("Por motivos técnicos no podemos obtener la información en este momento");
-				else if (telefono.equals(""))
+				else if (nombreApellido[0].equals(""))
 					System.out.println("No es contacto");
 				else {
 					System.out.println("Su nombre es: " + nombreApellido[0]);
