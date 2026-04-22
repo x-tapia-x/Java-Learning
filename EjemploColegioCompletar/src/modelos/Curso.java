@@ -5,8 +5,8 @@ public class Curso {
 	private String descripcion;
 	private String curso;
 	private String aula;
-	
-	public Curso(String descripcion, String curso, String aula) {
+
+	public Curso(String curso, String descripcion, String aula) {
 		super();
 		this.descripcion = descripcion;
 		this.curso = curso;
@@ -36,9 +36,5 @@ public class Curso {
 	public void setAula(String aula) {
 		this.aula = aula;
 	}
-	
-	
-	
-	
-	
+
 }

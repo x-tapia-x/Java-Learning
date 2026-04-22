@@ -6,6 +6,7 @@ import java.util.*;
 import java.time.*;
 import colegio.*;
 import modelos.Alumno;
+import modelos.Curso;
 
 public class BD_Colegio extends BD_Conector {
 
@@ -30,6 +31,59 @@ public class BD_Colegio extends BD_Conector {
 			return filas;
 		} catch (SQLException e) {
 			throw new ErrorBaseDatos("No se puede realizar el alta");
+		}
+	}
+
+	public int borrar_Alumno(int matricula) throws ErrorBaseDatos {
+		String cadenaSQL = "DELETE FROM alumnos WHERE matricula=" + matricula;
+
+		try {
+			this.abrir();
+			s = c.createStatement();
+			int filas = s.executeUpdate(cadenaSQL);
+			s.close();
+			this.cerrar();
+			return filas;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("No se puede borrar el alumno");
+		}
+	}
+
+	public int info_Alumno(int matricula) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT nombre, dni, telefono, curso, fechaMatricula FROM alumnos WHERE matricula="
+				+ matricula;
+		Alumno al;
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			if (reg.next()) {
+				al = new Alumno(reg.getString("dni"), reg.getString("nombre"), reg.getString("curso"),
+						reg.getInt("matricula"), reg.getString("telefono"), reg.getDate("fechaMatricula"));
+				// String dni, String nombre, String curso, int matricula, String telenono,
+				// LocalDate fechaMatricula
+			}
+			s.close();
+			this.cerrar();
+//			return filas;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("No se puede borrar el alumno");
+		}
+	}
+
+	public int añadir_Curso(Curso curso) throws ErrorBaseDatos {
+		String cadenaSQL = "INSERT INTO cursos VALUES('" + curso.getCurso() + "','" + curso.getDescripcion() + "','"
+				+ curso.getAula() + "')";
+
+		try {
+			this.abrir();
+			s = c.createStatement();
+			int filas = s.executeUpdate(cadenaSQL);
+			s.close();
+			this.cerrar();
+			return filas;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("No se puede realizar el alta del Curso");
 		}
 	}
 

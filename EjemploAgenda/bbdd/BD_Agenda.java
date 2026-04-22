@@ -67,9 +67,7 @@ public class BD_Agenda extends BD_Conector {
 			this.cerrar();
 			return t;
 		} catch (SQLException e) {
-
 			return null;
-
 		}
 
 	}
@@ -91,11 +89,45 @@ public class BD_Agenda extends BD_Conector {
 			this.cerrar();
 			return array;
 		} catch (SQLException e) {
-
 			return null;
 
 		}
 
+	}
+
+	public String buscarTelefono2(String tel) {
+		String cadena = "SELECT nombre, apellidos FROM contactos WHERE telefono='" + tel + "'";
+		try {
+			String datos = "";
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadena);
+			if (reg.next()) {
+				datos += reg.getString("nombre");
+				datos += " " + reg.getString("apellidos");
+			}
+			// t=reg.getString("telefono");
+
+			s.close();
+			this.cerrar();
+			return datos;
+		} catch (SQLException e) {
+			return null;
+		}
+	}
+
+	public Contacto buscarTelefono3(String tel) throws SQLException {
+		String cadena = "SELECT nombre, apellidos FROM contactos WHERE telefono='" + tel + "'";
+		Contacto c1 = null;
+		this.abrir();
+		s = c.createStatement();
+		reg = s.executeQuery(cadena);
+		if (reg.next()) {
+			c1 = new Contacto(reg.getString("nombre"), reg.getString("apellidos"), tel);
+		}
+		s.close();
+		this.cerrar();
+		return c1;
 	}
 
 	public ArrayList<Contacto> mostrarContactos() {
@@ -114,9 +146,7 @@ public class BD_Agenda extends BD_Conector {
 			this.cerrar();
 			return v;
 		} catch (SQLException e) {
-
 			return null;
-
 		}
 
 	}
