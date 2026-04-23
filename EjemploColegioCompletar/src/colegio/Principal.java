@@ -8,6 +8,7 @@ import java.sql.*;
 import bbdd.*;
 import modelos.Alumno;
 import modelos.Curso;
+import modelos.Tutor;
 
 public class Principal {
 
@@ -37,6 +38,11 @@ public class Principal {
 			String nombre, telefono, dni, nombreCurso, descripcion, aula;
 			int matricula, filas;
 			Curso c1;
+			Alumno al;
+			ArrayList<Alumno> alumnos = new ArrayList<Alumno>();
+			HashMap<String, ArrayList<Alumno>> alumnosPorTutor = new HashMap<String, ArrayList<Alumno>>();
+			HashMap<Tutor, ArrayList<Alumno>> alumnosPorTutorC = new HashMap<Tutor, ArrayList<Alumno>>();
+			Tutor tutor;
 			switch (opc) {
 			case 1:
 				System.out.println("\n\nALTA ALUMNO");
@@ -55,7 +61,7 @@ public class Principal {
 					System.out.println("Contacte con sistemas:" + e.getMessage());
 					break;
 				}
-				if (cursos == null) {
+				if (cursos.size() == 0) {
 					System.out.println("No hay cursos disponibles");
 					break;
 				}
@@ -64,7 +70,7 @@ public class Principal {
 					System.out.println(cursos.get(i));
 				System.out.print("Teclea el curso\t");
 				String curso = sLeer.next();
-				Alumno al = new Alumno(dni, nombre, curso, matricula, telefono);
+				al = new Alumno(dni, nombre, curso, matricula, telefono);
 				try {
 					filas = bd.añadir_Alumno(al);
 					switch (filas) {
@@ -175,11 +181,68 @@ public class Principal {
 					System.out.println(cursos.get(i));
 				break;
 			case 6:
-				
+				sLeer.nextLine();
+				try {
+					System.out.print("DNI: ");
+					dni = sLeer.nextLine();
+					al = bd.info_Alumno(dni);
+					System.out.println(al);
+				} catch (ErrorBaseDatos e) {
+					System.out.println("Contacte con sistemas:" + e.getMessage());
+					break;
+				}
 				break;
 			case 7:
+				sLeer.nextLine();
+				try {
+					System.out.print("curso: ");
+					curso = sLeer.nextLine();
+					tutor = bd.info_TutorCurso(curso);
+					System.out.println(tutor);
+				} catch (ErrorBaseDatos e) {
+					System.out.println("Contacte con sistemas:" + e.getMessage());
+					break;
+				}
 				break;
 			case 8:
+				sLeer.nextLine();
+				try {
+					alumnosPorTutorC = bd.listadoAlumnosTutorClase();
+					if (alumnosPorTutorC.size() == 0) {
+						System.out.println("No hay turores");
+					} else {
+						for (Tutor t : alumnosPorTutorC.keySet()) {
+							System.out.println("Turor: "+t.getNombre());
+							if (alumnosPorTutorC.get(t).size() == 0) {
+								System.out.println("No hay alumnos para este tutor");
+							} else {
+								for (Alumno alumno : alumnosPorTutorC.get(t)) {
+									System.out.println(alumno);
+								}
+							}
+							System.out.println();
+						}
+					}
+					/*
+					 if (alumnosPorTutor.size() == 0) {
+						System.out.println("No hay turores");
+					} else {
+						for (String t : alumnosPorTutor.keySet()) {
+							System.out.println("Turor: "+t);
+							if (alumnosPorTutor.get(t).size() == 0) {
+								System.out.println("No hay alumnos para este tutor");
+							} else {
+								for (Alumno alumno : alumnosPorTutor.get(t)) {
+									System.out.println(alumno);
+								}
+							}
+							System.out.println();
+						}
+					}
+					 */
+				} catch (ErrorBaseDatos e) {
+					System.out.println("Contacte con sistemas:" + e.getMessage());
+				}
 				break;
 			case 9:
 				try {

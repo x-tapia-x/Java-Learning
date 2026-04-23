@@ -7,6 +7,7 @@ import java.time.*;
 import colegio.*;
 import modelos.Alumno;
 import modelos.Curso;
+import modelos.Tutor;
 
 public class BD_Colegio extends BD_Conector {
 
@@ -49,25 +50,49 @@ public class BD_Colegio extends BD_Conector {
 		}
 	}
 
-	public int info_Alumno(int matricula) throws ErrorBaseDatos {
+	public Alumno info_Alumno(int matricula) throws ErrorBaseDatos {
 		String cadenaSQL = "SELECT nombre, dni, telefono, curso, fechaMatricula FROM alumnos WHERE matricula="
 				+ matricula;
-		Alumno al;
+		Alumno al = null;
 		try {
 			this.abrir();
 			s = c.createStatement();
 			reg = s.executeQuery(cadenaSQL);
 			if (reg.next()) {
-				al = new Alumno(reg.getString("dni"), reg.getString("nombre"), reg.getString("curso"),
-						reg.getInt("matricula"), reg.getString("telefono"), reg.getDate("fechaMatricula"));
+				java.sql.Date f = reg.getDate("fechaMatricula");
+				LocalDate fBuena = f.toLocalDate();
+				al = new Alumno(reg.getString("dni"), reg.getString("nombre"), reg.getString("curso"), matricula,
+						reg.getString("telefono"), fBuena);
 				// String dni, String nombre, String curso, int matricula, String telenono,
 				// LocalDate fechaMatricula
 			}
 			s.close();
 			this.cerrar();
-//			return filas;
+			return al;
 		} catch (SQLException e) {
-			throw new ErrorBaseDatos("No se puede borrar el alumno");
+			throw new ErrorBaseDatos("No se puede consulat el alumno");
+		}
+	}
+
+	public Alumno info_Alumno(String Dni) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT nombre, matricula, telefono, curso, fechaMatricula FROM alumnos WHERE dni='" + Dni
+				+ "'";
+		Alumno al = null;
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			if (reg.next()) {
+				java.sql.Date f = reg.getDate("fechaMatricula");
+				LocalDate fBuena = f.toLocalDate();
+				al = new Alumno(Dni, reg.getString("nombre"), reg.getString("curso"), reg.getInt("matricula"),
+						reg.getString("telefono"), fBuena);
+			}
+			s.close();
+			this.cerrar();
+			return al;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("No se puede consulat el alumno");
 		}
 	}
 
@@ -155,6 +180,83 @@ public class BD_Colegio extends BD_Conector {
 			// System.out.println(e.getMessage());
 			throw new ErrorBaseDatos("Listando cursos");
 
+		}
+	}
+
+	public Tutor info_TutorCurso(String curso) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT dni, nombre FROM tutores t JOIN cursos c ON t.curso=c.curso WHERE c.curso='" + curso
+				+ "'";
+		Tutor tutor = null;
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			if (reg.next()) {
+				tutor = new Tutor(reg.getString("dni"), reg.getString("nombre"), curso);
+			}
+			s.close();
+			this.cerrar();
+			return tutor;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("No se puede consulat el tutor");
+		}
+	}
+
+	public HashMap<String, ArrayList<Alumno>> listadoAlumnosTutor() throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT * FROM tutores";
+		HashMap<String, ArrayList<Alumno>> listaAlumTutor = new HashMap<String, ArrayList<Alumno>>();
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			while (reg.next()) {
+				ArrayList<Alumno> listaAlumnos = new ArrayList<Alumno>();
+				String curso = reg.getString("curso");
+				Statement s2 = c.createStatement();
+				ResultSet reg2 = s2.executeQuery("select * from alumnos WHERE curso='" + curso + "'");
+				while (reg2.next()) {
+					java.sql.Date f = reg2.getDate("fechaMatricula");
+					LocalDate fBuena = f.toLocalDate();
+					listaAlumnos.add(new Alumno(reg2.getString("dni"), reg2.getString("nombre"),
+							reg2.getString("curso"), reg2.getInt("matricula"), reg2.getString("telefono"), fBuena));
+				}
+				listaAlumTutor.put(reg.getString("nombre"), listaAlumnos);
+				// problema si el nombre de los tutores coinciden
+			}
+			s.close();
+			this.cerrar();
+			return listaAlumTutor;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("Listando alumnos por tutor");
+		}
+	}
+	
+	public HashMap<Tutor, ArrayList<Alumno>> listadoAlumnosTutorClase() throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT * FROM tutores";
+		HashMap<Tutor, ArrayList<Alumno>> listaAlumTutor = new HashMap<Tutor, ArrayList<Alumno>>();
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			while (reg.next()) {
+				ArrayList<Alumno> listaAlumnos = new ArrayList<Alumno>();
+				String curso = reg.getString("curso");
+				Statement s2 = c.createStatement();
+				ResultSet reg2 = s2.executeQuery("select * from alumnos WHERE curso='" + curso + "'");
+				while (reg2.next()) {
+					java.sql.Date f = reg2.getDate("fechaMatricula");
+					LocalDate fBuena = f.toLocalDate();
+					listaAlumnos.add(new Alumno(reg2.getString("dni"), reg2.getString("nombre"),
+							reg2.getString("curso"), reg2.getInt("matricula"), reg2.getString("telefono"), fBuena));
+				}
+				listaAlumTutor.put(new Tutor(reg.getString("dni"), reg.getString("nombre"), curso), listaAlumnos);
+				// problema si el nombre de los tutores coinciden
+			}
+			s.close();
+			this.cerrar();
+			return listaAlumTutor;
+		} catch (SQLException e) {
+			throw new ErrorBaseDatos("Listando alumnos por tutor");
 		}
 	}
 
