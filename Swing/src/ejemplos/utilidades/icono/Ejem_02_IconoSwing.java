@@ -3,13 +3,13 @@ package ejemplos.utilidades.icono;
 import javax.swing.*;  
 import java.awt.*;  
 
-class IconoSwing {   
-    IconoSwing(){   
+class Ejem_02_IconoSwing {   
+    Ejem_02_IconoSwing(){   
         // Crear un JFrame
         JFrame frame = new JFrame();   
 
         // Obtener la imagen del icono utilizando Toolkit
-        Image icono = Toolkit.getDefaultToolkit().getImage("D:\\icon.png");  
+        Image icono = Toolkit.getDefaultToolkit().getImage(getClass().getResource("/Directorio/images.png"));  
 
         // Establecer el icono en la barra de título
         frame.setIconImage(icono);  
@@ -22,6 +22,6 @@ class IconoSwing {
     }   
 
     public static void main(String args[]){   
-        new IconoSwing();   
+        new Ejem_02_IconoSwing();   
     }   
 }

@@ -5,6 +5,8 @@ import javax.swing.*;
 import java.awt.Checkbox;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.*;
 
 public class Concierto extends JFrame implements ActionListener {
@@ -20,8 +22,14 @@ public class Concierto extends JFrame implements ActionListener {
 	JFrame frame;
 
 	Concierto() {
+		
 		// setTitle("Entradas Concierto");
 		frame = new JFrame("Entradas Concierto");
+
+		Image icono = Toolkit.getDefaultToolkit()
+                .getImage(getClass().getResource("concierto.png"));
+
+		frame.setIconImage(icono);
 
 		ciudad = new JLabel("Ciudad: ");
 		String[] ciudades = { "Madrid", "Santander", "Bilbao" };

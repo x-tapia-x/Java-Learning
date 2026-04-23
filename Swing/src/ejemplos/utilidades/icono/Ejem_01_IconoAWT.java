@@ -2,8 +2,10 @@ package ejemplos.utilidades.icono;
 
 import java.awt.*;
 
-class IconoAWT {
-	IconoAWT() {
+import javax.swing.JFrame;
+
+class Ejem_01_IconoAWT {
+	Ejem_01_IconoAWT() {
 		// Crear un frame (ventana) de AWT
 		Frame frame = new Frame();
 
@@ -20,6 +22,6 @@ class IconoAWT {
 	}
 
 	public static void main(String args[]) {
-		new IconoAWT();
+		new Ejem_01_IconoAWT();
 	}
 }
