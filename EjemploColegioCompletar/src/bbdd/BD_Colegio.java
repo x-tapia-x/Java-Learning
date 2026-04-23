@@ -230,7 +230,7 @@ public class BD_Colegio extends BD_Conector {
 			throw new ErrorBaseDatos("Listando alumnos por tutor");
 		}
 	}
-	
+
 	public HashMap<Tutor, ArrayList<Alumno>> listadoAlumnosTutorClase() throws ErrorBaseDatos {
 		String cadenaSQL = "SELECT * FROM tutores";
 		HashMap<Tutor, ArrayList<Alumno>> listaAlumTutor = new HashMap<Tutor, ArrayList<Alumno>>();
@@ -242,7 +242,7 @@ public class BD_Colegio extends BD_Conector {
 				ArrayList<Alumno> listaAlumnos = new ArrayList<Alumno>();
 				String curso = reg.getString("curso");
 				Statement s2 = c.createStatement();
-				ResultSet reg2 = s2.executeQuery("select * from alumnos WHERE curso='" + curso + "'");
+				ResultSet reg2 = s2.executeQuery("select * from alumnos WHERE curso='" + curso +"'");
 				while (reg2.next()) {
 					java.sql.Date f = reg2.getDate("fechaMatricula");
 					LocalDate fBuena = f.toLocalDate();
@@ -256,6 +256,7 @@ public class BD_Colegio extends BD_Conector {
 			this.cerrar();
 			return listaAlumTutor;
 		} catch (SQLException e) {
+			System.out.println("Error BBDD: " + e.getMessage());
 			throw new ErrorBaseDatos("Listando alumnos por tutor");
 		}
 	}
