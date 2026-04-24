@@ -22,12 +22,11 @@ public class Concierto extends JFrame implements ActionListener {
 	JFrame frame;
 
 	Concierto() {
-		
+
 		// setTitle("Entradas Concierto");
 		frame = new JFrame("Entradas Concierto");
 
-		Image icono = Toolkit.getDefaultToolkit()
-                .getImage(getClass().getResource("concierto.png"));
+		Image icono = Toolkit.getDefaultToolkit().getImage(getClass().getResource("concierto.png"));
 
 		frame.setIconImage(icono);
 
@@ -36,15 +35,13 @@ public class Concierto extends JFrame implements ActionListener {
 		cbCiudad = new JComboBox<>(ciudades);
 
 		numEntradas = new JLabel("Número de entradas: ");
-		tfNumEntradas = new JTextField(10);
+		tfNumEntradas = new JTextField(3);
 
 		tipoEntradas = new JLabel("Tipo de entrada: ");
 		rbTipoPista = new JRadioButton("Pista");
 		rbTipoGrada = new JRadioButton("Grada");
 		rbTipoPalco = new JRadioButton("Palco");
-		rbTipoPista.setBounds(100, 50, 100, 30);
-		rbTipoGrada.setBounds(100, 50, 100, 30);
-		rbTipoPalco.setBounds(100, 50, 100, 30);
+
 		grupoTipo = new ButtonGroup();
 		grupoTipo.add(rbTipoPista);
 		grupoTipo.add(rbTipoGrada);
@@ -74,8 +71,7 @@ public class Concierto extends JFrame implements ActionListener {
 		frame.add(botonEnviar);
 
 		frame.setSize(350, 450);
-		frame.setLayout(new GridLayout(0, 2));
-		// frame.setLayout(new FlowLayout());
+		frame.setLayout(new FlowLayout());
 		frame.setVisible(true);
 	}
 
