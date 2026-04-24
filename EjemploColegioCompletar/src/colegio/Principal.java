@@ -27,7 +27,8 @@ public class Principal {
 			System.out.println("***************");
 			System.out.println("1.Nuevo Alumno\n" + "2.Nuevo Curso\n3.Borrar Alumno\n4.Listado alumnos por curso\n"
 					+ "5.Listado de cursos\n" + "6.Consultar alumno\n" + "7.Consultar tutor de un curso\n"
-					+ "8.Listado alumnos por tutor\n" + "9.Listado alumnos por curso");
+					+ "8.Listado alumnos por tutor\n" + "9.Listado alumnos por curso\n"
+					+ "10. Alumnos con la matricula superior a un número introducido por teclado");
 			System.out.print("\tTeclea opción: ");
 			try {
 				opc = sLeer.nextInt();
@@ -212,7 +213,7 @@ public class Principal {
 						System.out.println("No hay turores");
 					} else {
 						for (Tutor t : alumnosPorTutorC.keySet()) {
-							System.out.println("Turor: "+t.getNombre());
+							System.out.println("Turor: " + t.getNombre());
 							if (alumnosPorTutorC.get(t).size() == 0) {
 								System.out.println("No hay alumnos para este tutor");
 							} else {
@@ -224,21 +225,12 @@ public class Principal {
 						}
 					}
 					/*
-					 if (alumnosPorTutor.size() == 0) {
-						System.out.println("No hay turores");
-					} else {
-						for (String t : alumnosPorTutor.keySet()) {
-							System.out.println("Turor: "+t);
-							if (alumnosPorTutor.get(t).size() == 0) {
-								System.out.println("No hay alumnos para este tutor");
-							} else {
-								for (Alumno alumno : alumnosPorTutor.get(t)) {
-									System.out.println(alumno);
-								}
-							}
-							System.out.println();
-						}
-					}
+					 * if (alumnosPorTutor.size() == 0) { System.out.println("No hay turores"); }
+					 * else { for (String t : alumnosPorTutor.keySet()) {
+					 * System.out.println("Turor: "+t); if (alumnosPorTutor.get(t).size() == 0) {
+					 * System.out.println("No hay alumnos para este tutor"); } else { for (Alumno
+					 * alumno : alumnosPorTutor.get(t)) { System.out.println(alumno); } }
+					 * System.out.println(); } }
 					 */
 				} catch (ErrorBaseDatos e) {
 					System.out.println("Contacte con sistemas:" + e.getMessage());
@@ -251,9 +243,26 @@ public class Principal {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
+			case 10:
+				System.out.println("Anota matricula: ");
+				matricula = sLeer.nextInt();
+				try {
+					listado = bd.buscarAlumPorMat(matricula);
+					if (listado.size() == 0)
+						System.out.println("No hay alumno con matricula mayor a " + matricula);
+					else {
+						for (Alumno alumno : listado) {
+							System.out.println(alumno);
+						}
+					}
+				} catch (ErrorBaseDatos e) {
+					System.out.println(e);
+				}
 
+				break;
 			}
-		} while (opc != 10);
+
+		} while (opc != 11);
 
 	}
 
