@@ -22,7 +22,6 @@ public class BD_Colegio extends BD_Conector {
 		String cadenaSQL = "INSERT INTO alumnos VALUES('" + al.getNombre() + "','" + al.getDni() + "','"
 				+ al.getTelenono() + "'," + al.getMatricula() + ",'" + al.getCurso() + "','" + al.getFechaMatricula()
 				+ "')";
-
 		try {
 			this.abrir();
 			s = c.createStatement();
