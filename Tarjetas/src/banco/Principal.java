@@ -19,7 +19,7 @@ public class Principal {
 		Random r = new Random();
 		int opc = 0;
 
-		BD_Banco bd = new BD_Banco("mysql-properties.xml");  
+		BD_Banco bd = new BD_Banco("mysql-properties.xml");
 
 		int opt;
 		do {
@@ -237,7 +237,21 @@ public class Principal {
 				// continuar
 				break;
 			case 5:
-
+				System.out.print("Número Tarjeta: ");
+				numTarjeta = sc.nextInt();
+				try {
+					filas = bd.cargarMovimientos(numTarjeta);
+					switch (filas) {
+					case 0:
+						System.out.println("Sin movimientos NO CARGADOS en la tarjeta");
+						break;
+					case 1:
+						System.out.println("Cargado con exito");
+						break;
+					}
+				} catch (ErrorBaseDatos e) {
+					e.printStackTrace();
+				}
 				break;
 			case 6:
 

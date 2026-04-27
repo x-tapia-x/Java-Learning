@@ -138,13 +138,13 @@ public class BD_Banco extends BD_Conector {
 			return num;
 		} catch (SQLException e) {
 			System.out.println(e);
-			throw new ErrorBaseDatos("Error a buscar el número de tarjeta más altos");
+			throw new ErrorBaseDatos("Error a Sacar dinero Debito");
 		}
 	}
 
 	public int registrarMovimiento(Movimiento m) throws ErrorBaseDatos {
-		String cadenaSQL = "INSERT INTO movimientos (values tarjeta, cargado, importe, fecha) VALUES (" + m.getTarjeta()
-				+ ", '" + m.isCargado() + "', " + m.getImporte() + "', " + m.getFecha();
+		String cadenaSQL = "INSERT INTO movimientos (tarjeta, cargado, importe, fecha) VALUES (" + m.getTarjeta() + ", "
+				+ m.isCargado() + ", " + m.getImporte() + ", '" + m.getFecha() + "')";
 		int filas;
 		double saldo;
 		try {
@@ -156,9 +156,80 @@ public class BD_Banco extends BD_Conector {
 			return filas;
 		} catch (SQLException e) {
 			System.out.println(e);
-			throw new ErrorBaseDatos("Error a buscar el número de tarjeta más altos");
+			throw new ErrorBaseDatos("Error al registrar movimiento");
 		}
 	}
+
+	public ArrayList<Movimiento> recorgerMovimientosNoCargados(int numTarjeta) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT * FROM movimientos WHERE tarjeta = " + numTarjeta + " AND cargado = 0";
+		ArrayList<Movimiento> movimientos = new ArrayList<Movimiento>();
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			while (reg.next()) {
+				movimientos.add(new Movimiento(reg.getInt("tarjeta"), reg.getBoolean("cargado"),
+						reg.getDouble("importe"), reg.getDate("fecha").toLocalDate()));
+			}
+			s.close();
+			this.cerrar();
+			return movimientos;
+		} catch (SQLException e) {
+			System.out.println(e);
+			throw new ErrorBaseDatos("Error a Sacar dinero Debito");
+		}
+	}
+
+	public int cargarMovimientos(int numTarjeta) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT SUM(importe) sumaimporte FROM movimientos WHERE tarjeta = " + numTarjeta
+				+ " AND cargado = 0";
+		ArrayList<Movimiento> movimientos = new ArrayList<Movimiento>();
+		double importe;
+		int filas = 0;
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			if (reg.next()) {
+				importe = reg.getDouble("sumaimporte");
+				cadenaSQL = "UPDATE movimientos SET cargado = 1 WHERE tarjeta = " + numTarjeta + " AND cargado = 0";
+				s.executeUpdate(cadenaSQL);
+				cadenaSQL = "SELECT número FROM cuentas c JOIN tarjetas t ON c.número = t.cuenta WHERE numero = "
+						+ numTarjeta;
+				reg = s.executeQuery(cadenaSQL);
+				if (reg.next()) {
+					cadenaSQL = "UPDATE cuentas SET saldo = saldo - " + importe + " WHERE número = "
+							+ reg.getInt("número");
+					filas = s.executeUpdate(cadenaSQL);
+				}
+			}
+			s.close();
+			this.cerrar();
+			return filas;
+		} catch (SQLException e) {
+			System.out.println(e);
+			throw new ErrorBaseDatos("Error a Sacar dinero Debito");
+		}
+	}
+
+	public int cargarMovimiento(Movimiento m) throws ErrorBaseDatos {
+		String cadenaSQL = "UPDATE movimientos SET cargado = 1 WHERE movimiento = " + m.getNumero();
+		int filas;
+		double saldo;
+		try {
+			this.abrir();
+			s = c.createStatement();
+			filas = s.executeUpdate(cadenaSQL);
+			s.close();
+			this.cerrar();
+			return filas;
+		} catch (SQLException e) {
+			System.out.println(e);
+			throw new ErrorBaseDatos("Error al registrar movimiento");
+		}
+	}
+	// tambien se podria hacer el caso donde se pasa el número de Tarjetas y se
+	// estable todos a 1 con ese número de tarjeta
 
 	public int maxNumTarjeta() throws ErrorBaseDatos {
 		String cadenaSQL = "SELECT max(numero) nummax FROM tarjetas ";
