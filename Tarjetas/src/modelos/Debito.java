@@ -2,12 +2,7 @@ package modelos;
 
 import java.time.LocalDate;
 
-import banco.ErrorBaseDatos;
-import bbdd.*;
-
 public class Debito extends Tarjeta {
-	BD_Banco bd = new BD_Banco("mysql-properties.xml");
-
 	public Debito(int numero, int cuenta, String titular, String clave) {
 		super(numero, cuenta, titular, 0, 'D', LocalDate.now().plusMonths(6), clave);
 	}
@@ -18,12 +13,12 @@ public class Debito extends Tarjeta {
 	}
 
 	@Override
-	public int sacarDinero(String contraseña, double dinero) throws ErrorBaseDatos {
+	public int validaciónTarjeta(String contraseña, double dinero) {
 		if (!comprobarContraseña(contraseña))
 			return 2;
 		if (isBloqueada())
 			return 3;
-		return bd.sacarDineroDebito(this.numero, dinero);
+		return 1;
 	}
 
 }

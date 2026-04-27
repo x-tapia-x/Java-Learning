@@ -1,7 +1,6 @@
 package banco;
 
 import java.io.*;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 import java.sql.*;
@@ -20,7 +19,7 @@ public class Principal {
 		Random r = new Random();
 		int opc = 0;
 
-		BD_Banco bd = new BD_Banco("mysql-properties.xml");
+		BD_Banco bd = new BD_Banco("mysql-properties.xml");  
 
 		int opt;
 		do {
@@ -149,17 +148,29 @@ public class Principal {
 						if (!(tarjeta instanceof Debito)) {
 							num = 0;
 						} else {
-							num = tarjeta.sacarDinero(clave, dinero);
+							num = tarjeta.validaciónTarjeta(clave, dinero);
 						}
 						switch (num) {
 						case -1:
 							System.out.println("Saldo insuficiente");
 							break;
 						case 0:
-							System.out.println("No es debito");
+							System.out.println("No es Débito");
 							break;
 						case 1:
-							System.out.println("Se ha sacado dinero correctamente");
+							Movimiento m = new Movimiento(tarjeta.getNumero(), dinero);
+							filas = bd.sacarDineroDebito(m);
+							switch (filas) {
+							case -1:
+								System.out.println("Saldo insuficiente");
+								break;
+							case 0:
+								System.out.println("Tarjeta Débito no encontrada");
+								break;
+							case 1:
+								System.out.println("Se ha sacado dinero con exito");
+								break;
+							}
 							break;
 						case 2:
 							System.out.println("Clave incorrecta");
@@ -168,13 +179,62 @@ public class Principal {
 							System.out.println("Lo sentimos! Su tarjeta está bloqueada");
 							break;
 						}
+
 					}
 				} catch (ErrorBaseDatos e) {
 					System.out.println("Contactar con sistemas: " + e.getMessage());
 				}
 				break;
 			case 4:
-// continuar
+				System.out.print("Numéro de tarjeta: ");
+				numTarjeta = sc.nextInt();
+				sc.nextLine();
+				System.out.print("Clave: ");
+				clave = sc.nextLine();
+				System.out.print("Dinero: ");
+				dinero = sc.nextDouble();
+				try {
+					tarjeta = bd.consultarTarjeta(numTarjeta);
+					if (tarjeta == null) {
+						System.out.println("Tarjeta no encontrada");
+					} else {
+						int num;
+						if (!(tarjeta instanceof Credito)) {
+							num = 0;
+						} else {
+							num = tarjeta.validaciónTarjeta(clave, dinero);
+						}
+						switch (num) {
+						case 0:
+							System.out.println("No es Crédito");
+							break;
+						case 1:
+							Movimiento m = new Movimiento(tarjeta.getNumero(), dinero);
+							filas = bd.registrarMovimiento(m);
+							switch (filas) {
+							case 0:
+								System.out.println("Tarjeta Débito no encontrada");
+								break;
+							case 1:
+								System.out.println("Se ha registrado el movimiento correctamente");
+								break;
+							}
+							break;
+						case 2:
+							System.out.println("Clave incorrecta");
+							break;
+						case 3:
+							System.out.println("Lo sentimos! Su tarjeta está bloqueada");
+							break;
+						case 4:
+							System.out.println("No puedes superar el limite");
+							break;
+						}
+					}
+				} catch (ErrorBaseDatos e) {
+					System.out.println("Contactar con sistemas: " + e.getMessage());
+				}
+				// continuar
 				break;
 			case 5:
 

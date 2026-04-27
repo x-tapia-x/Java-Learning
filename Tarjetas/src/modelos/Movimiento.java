@@ -27,6 +27,13 @@ public class Movimiento {
 		this.fecha = LocalDate.now();
 	}
 
+	public Movimiento(int tarjeta, double importe) {
+		this.tarjeta = tarjeta;
+		this.importe = importe;
+		this.cargado = false;
+		this.fecha = LocalDate.now();
+	}
+
 	public int getNumero() {
 		return numero;
 	}

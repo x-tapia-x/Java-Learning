@@ -22,7 +22,6 @@ public abstract class Tarjeta {
 		this.tipo = tipo;
 		this.caducidad = caducidad;
 		this.clave = clave;
-		this.bloqueada = bloqueada;
 	}
 
 	public Tarjeta(int numero, int cuenta, String titular, double limite, char tipo, LocalDate caducidad, String clave,
@@ -38,7 +37,7 @@ public abstract class Tarjeta {
 		this.bloqueada = bloqueada;
 	}
 
-	public abstract int sacarDinero(String contraseña, double dinero) throws ErrorBaseDatos;
+	public abstract int validaciónTarjeta(String contraseña, double dinero);
 
 	public boolean comprobarContraseña(String contraseña) {
 		if (clave.equals(contraseña))
