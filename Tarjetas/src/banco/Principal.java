@@ -254,7 +254,23 @@ public class Principal {
 				}
 				break;
 			case 6:
-
+				sc.nextLine();
+				System.out.print("Nombre titular: ");
+				nombreTitular = sc.nextLine();
+				ArrayList<Tarjeta> listaTarjetas;
+				try {
+					listaTarjetas = bd.tarjetarPorNombreTitular(nombreTitular);
+					if (listaTarjetas.size() == 0) {
+						System.out.println("No hay tarjetas para ese usuario");
+					} else {
+						for (Tarjeta tarjet2 : listaTarjetas) {
+							System.out.println(tarjet2);
+						}
+					}
+				} catch (ErrorBaseDatos e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				break;
 			case 7:
 

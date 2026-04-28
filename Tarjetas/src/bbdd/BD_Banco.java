@@ -5,11 +5,7 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 import banco.ErrorBaseDatos;
-import modelos.Credito;
-import modelos.Cuenta;
-import modelos.Debito;
-import modelos.Movimiento;
-import modelos.Tarjeta;
+import modelos.*;
 
 import java.time.*;
 
@@ -231,6 +227,39 @@ public class BD_Banco extends BD_Conector {
 	// tambien se podria hacer el caso donde se pasa el número de Tarjetas y se
 	// estable todos a 1 con ese número de tarjeta
 
+	public ArrayList<Tarjeta> tarjetarPorNombreTitular(String nombreTitular) throws ErrorBaseDatos {
+		String cadenaSQL = "SELECT * FROM tarjetas WHERE titular = '" + nombreTitular + "';";
+		ArrayList<Tarjeta> listaTarjetas = new ArrayList<Tarjeta>();
+		try {
+			this.abrir();
+			s = c.createStatement();
+			reg = s.executeQuery(cadenaSQL);
+			while (reg.next()) {
+				if (reg.getString("tipo").charAt(0) == 'D')
+					listaTarjetas.add(new Credito(reg.getInt("numero"), reg.getInt("cuenta"), reg.getString("titular"),
+							reg.getDouble("limite"), reg.getString("tipo").charAt(0),
+							reg.getDate("caducidad").toLocalDate(), reg.getString("clave"),
+							reg.getBoolean("bloqueada")));
+				if (reg.getString("tipo").charAt(0) == 'C')
+					listaTarjetas.add(new Debito(reg.getInt("numero"), reg.getInt("cuenta"), reg.getString("titular"),
+							reg.getDouble("limite"), reg.getString("tipo").charAt(0),
+							reg.getDate("caducidad").toLocalDate(), reg.getString("clave"),
+							reg.getBoolean("bloqueada")));
+			}
+			/*
+			 * reg.getInt("numero"), reg.getInt("cuenta"), reg.getString("titular"),
+			 * reg.getString("tipo").charAt(0), reg.getDate("fecha").toLocalDate(),
+			 * reg.getInt("caducidad"), reg.getInt("clave"), reg.getBoolean("bloqueada")
+			 */
+			s.close();
+			this.cerrar();
+			return listaTarjetas;
+		} catch (SQLException e) {
+			System.out.println(e);
+			throw new ErrorBaseDatos("Error a Sacar dinero Debito");
+		}
+	}
+
 	public int maxNumTarjeta() throws ErrorBaseDatos {
 		String cadenaSQL = "SELECT max(numero) nummax FROM tarjetas ";
 		int num = 0;
@@ -249,5 +278,4 @@ public class BD_Banco extends BD_Conector {
 			throw new ErrorBaseDatos("Error a buscar el número de tarjeta más altos");
 		}
 	}
-
 }

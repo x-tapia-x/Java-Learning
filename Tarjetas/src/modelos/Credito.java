@@ -3,6 +3,9 @@ package modelos;
 import java.time.LocalDate;
 
 public class Credito extends Tarjeta {
+	
+	
+	
 	public Credito(int numero, int cuenta, String titular, double limite, String clave) {
 		super(numero, cuenta, titular, limite, 'C', LocalDate.now().plusYears(1), clave);
 
