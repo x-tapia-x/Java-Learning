@@ -3,9 +3,13 @@ package concierto;
 import javax.swing.*;
 
 import java.awt.Checkbox;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.*;
 
@@ -30,14 +34,39 @@ public class Concierto extends JFrame implements ActionListener {
 
 		frame.setIconImage(icono);
 
+		frame.setLayout(new GridBagLayout());
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.insets = new Insets(5, 5, 5, 5);
+
+		/*** CIUDAD ***/
 		ciudad = new JLabel("Ciudad: ");
+		configurarLabel(ciudad, 100, 25, SwingConstants.LEFT);
+		gbc.gridx = 0;
+		gbc.gridy = 0;
+		frame.add(ciudad, gbc);
+
 		String[] ciudades = { "Madrid", "Santander", "Bilbao" };
 		cbCiudad = new JComboBox<>(ciudades);
+		gbc.gridx = 1;
+		frame.add(cbCiudad, gbc);
 
+		/*** NUMERO ENTRADAS ***/
 		numEntradas = new JLabel("Número de entradas: ");
-		tfNumEntradas = new JTextField(3);
+		gbc.gridx = 2;
+		frame.add(numEntradas, gbc);
+		configurarLabel(numEntradas, 100, 25, SwingConstants.LEFT);
 
+		tfNumEntradas = new JTextField(3);
+		gbc.gridx = 3;
+		frame.add(tfNumEntradas, gbc);
+
+		/*** TIPO ENTRADAS ***/
 		tipoEntradas = new JLabel("Tipo de entrada: ");
+		gbc.gridy = 1;
+		gbc.gridx = 0;
+		frame.add(tipoEntradas, gbc);
+		configurarLabel(tipoEntradas, 100, 25, SwingConstants.LEFT);
+
 		rbTipoPista = new JRadioButton("Pista");
 		rbTipoGrada = new JRadioButton("Grada");
 		rbTipoPalco = new JRadioButton("Palco");
@@ -47,32 +76,21 @@ public class Concierto extends JFrame implements ActionListener {
 		grupoTipo.add(rbTipoGrada);
 		grupoTipo.add(rbTipoPalco);
 
+		/*** CODIGO DESCUENTO ***/
 		codDescuento = new JLabel("Código de descuento: ");
 		tfCodDescuento = new JTextField(10);
 
 		cbPulcera = new JCheckBox("Pulcera");
 
 		botonEnviar = new JButton("Enviar");
-
-		// agregar
-		frame.add(ciudad);
-		frame.add(cbCiudad);
-		frame.add(numEntradas);
-		frame.add(tfNumEntradas);
-		frame.add(tipoEntradas);
-		frame.add(rbTipoPista);
-		frame.add(rbTipoGrada);
-		frame.add(rbTipoPalco);
-		frame.add(codDescuento);
-		frame.add(tfCodDescuento);
-		frame.add(cbPulcera);
+		botonEnviar.addActionListener(this);
 
 		// boton
-		frame.add(botonEnviar);
+		frame.add(botonEnviar, gbc);
 
 		frame.setSize(350, 450);
-		frame.setLayout(new FlowLayout());
 		frame.setVisible(true);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	}
 
 	public void actionPerformed(ActionEvent e) {
@@ -83,4 +101,8 @@ public class Concierto extends JFrame implements ActionListener {
 		new Concierto();
 	}
 
+	private static void configurarLabel(JLabel label, int ancho, int alto, int alineacion) {
+		label.setPreferredSize(new Dimension(ancho, alto));
+		label.setHorizontalAlignment(alineacion);
+	}
 }

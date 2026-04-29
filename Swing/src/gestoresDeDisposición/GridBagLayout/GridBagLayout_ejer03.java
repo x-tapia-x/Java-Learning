@@ -18,7 +18,7 @@ public class GridBagLayout_ejer03 {
 		c.insets = new Insets(5, 5, 5, 5); // margen entre componentes
 
 		// 🔹 CIUDAD
-		JLabel lblCiudad = new JLabel("Ciudad:");
+		JLabel lblCiudad = new JLabel("Ciudad: ");
 		configurarLabel(lblCiudad, 100, 25, SwingConstants.LEFT);
 		JComboBox<String> cbCiudad = new JComboBox<>(new String[] { "Madrid", "Bilbao", "Santander" });
 		cbCiudad.setPreferredSize(new Dimension(120, 25));
