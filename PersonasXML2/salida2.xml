@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persona>
+    <nombre>Ana</nombre>
+    <edad>30</edad>
+    <aficiones>
+        <aficion>
+            <nombre>Leer</nombre>
+            <descripcion>Lectura de novelas históricas</descripcion>
+        </aficion>
+        <aficion>
+            <nombre>Senderismo</nombre>
+            <descripcion>Excursiones por la montaña</descripcion>
+        </aficion>
+    </aficiones>
+</persona>

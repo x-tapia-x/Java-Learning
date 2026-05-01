@@ -1,0 +1,11 @@
+{
+  "nombre" : "Ana",
+  "edad" : 30,
+  "aficiones" : [ {
+    "nombre" : "Leer",
+    "descripcion" : "Lectura de novelas históricas"
+  }, {
+    "nombre" : "Senderismo",
+    "descripcion" : "Excursiones por la montaña"
+  } ]
+}
