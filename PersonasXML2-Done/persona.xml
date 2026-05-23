@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<daw1>
+    <personas>
+        <persona>
+            <nombre>Ana</nombre>
+            <edad>30</edad>
+            <aficiones>
+                <aficion>
+                    <nombre>Leer</nombre>
+                    <descripcion>Lectura de novelas históricas</descripcion>
+                </aficion>
+                <aficion>
+                    <nombre>Senderismo</nombre>
+                    <descripcion>Excursiones por la montaña</descripcion>
+                </aficion>
+            </aficiones>
+        </persona>
+        <persona>
+            <nombre>Pedro</nombre>
+            <edad>48</edad>
+            <aficiones>
+                <aficion>
+                    <nombre>Gym</nombre>
+                    <descripcion>Entrenamiento físico y mejora de la condición corporal</descripcion>
+                </aficion>
+                <aficion>
+                    <nombre>Ciclismo</nombre>
+                    <descripcion>Recorridos en bicicleta por ciudad o rutas naturales</descripcion>
+                </aficion>
+                <aficion>
+                    <nombre>Leer</nombre>
+                    <descripcion>Lectura de novelas históricas</descripcion>
+                </aficion>
+            </aficiones>
+        </persona>
+        <persona>
+            <nombre>Geison Tapia</nombre>
+            <edad>22</edad>
+            <aficiones>
+                <aficion>
+                    <nombre>Programación</nombre>
+                    <descripcion>Desarrollar aplicaciones y aprender nuevas tecnologías</descripcion>
+                </aficion>
+            </aficiones>
+        </persona>
+        <persona>
+            <nombre>Franklin</nombre>
+            <edad>48</edad>
+            <aficiones/>
+        </persona>
+    </personas>
+</daw1>

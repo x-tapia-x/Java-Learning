@@ -2,10 +2,7 @@ package concierto;
 
 import javax.swing.*;
 
-import java.awt.Checkbox;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -32,13 +29,13 @@ public class Concierto extends JFrame implements ActionListener {
 
 	Concierto() {
 
-		// setTitle("Entradas Concierto");
-		frame = new JFrame("Entradas Concierto");
+		setTitle("Entradas Concierto");
+		
 		Image icono = Toolkit.getDefaultToolkit().getImage(getClass().getResource("concierto.png"));
 
-		frame.setIconImage(icono);
+		setIconImage(icono);
 
-		frame.setLayout(new GridBagLayout());
+		setLayout(new GridBagLayout());
 
 		GridBagConstraints gbc = new GridBagConstraints();
 
@@ -55,13 +52,13 @@ public class Concierto extends JFrame implements ActionListener {
 		gbc.gridx = 0;
 		gbc.gridy = 0;
 
-		frame.add(ciudad, gbc);
+		add(ciudad, gbc);
 
 		cbCiudad = new JComboBox<>(ciudades);
 
 		gbc.gridx = 1;
 
-		frame.add(cbCiudad, gbc);
+		add(cbCiudad, gbc);
 
 		/*** NUMERO ENTRADAS ***/
 		numEntradas = new JLabel("Número de entradas: ");
@@ -70,14 +67,14 @@ public class Concierto extends JFrame implements ActionListener {
 
 		configurarLabel(numEntradas, tamAncho, tamLargo, SwingConstants.LEFT);
 
-		frame.add(numEntradas, gbc);
+		add(numEntradas, gbc);
 
 		tfNumEntradas = new JTextField(2);
 		tfNumEntradas.setHorizontalAlignment(SwingConstants.RIGHT);
 
 		gbc.gridx = 3;
 
-		frame.add(tfNumEntradas, gbc);
+		add(tfNumEntradas, gbc);
 
 		/*** TIPO ENTRADAS ***/
 		tipoEntradas = new JLabel("Tipo de entrada: ");
@@ -85,7 +82,7 @@ public class Concierto extends JFrame implements ActionListener {
 		gbc.gridy = 1;
 		gbc.gridx = 0;
 
-		frame.add(tipoEntradas, gbc);
+		add(tipoEntradas, gbc);
 
 		configurarLabel(tipoEntradas, tamAncho, tamLargo, SwingConstants.LEFT);
 
@@ -100,13 +97,13 @@ public class Concierto extends JFrame implements ActionListener {
 		grupoTipo.add(rbTipoPalco);
 
 		gbc.gridx = 1;
-		frame.add(rbTipoPista, gbc);
+		add(rbTipoPista, gbc);
 
 		gbc.gridx = 2;
-		frame.add(rbTipoGrada, gbc);
+		add(rbTipoGrada, gbc);
 
 		gbc.gridx = 3;
-		frame.add(rbTipoPalco, gbc);
+		add(rbTipoPalco, gbc);
 
 		/*** CODIGO DESCUENTO ***/
 		codDescuento = new JLabel("Código de descuento: ");
@@ -118,16 +115,16 @@ public class Concierto extends JFrame implements ActionListener {
 		gbc.gridy = 2;
 		gbc.gridx = 0;
 
-		frame.add(codDescuento, gbc);
+		add(codDescuento, gbc);
 
 		gbc.gridx = 1;
 
-		frame.add(tfCodDescuento, gbc);
+		add(tfCodDescuento, gbc);
 
 		/*** PULCERA ***/
 		gbc.gridx = 2;
 		cbPulcera = new JCheckBox("Pulcera");
-		frame.add(cbPulcera, gbc);
+		add(cbPulcera, gbc);
 
 		/*** BOTON ENVIAR ***/
 		gbc.gridwidth = 4; // ocupa 4 columnas
@@ -142,17 +139,17 @@ public class Concierto extends JFrame implements ActionListener {
 
 		botonEnviar.setPreferredSize(new Dimension(600, 25));
 
-		frame.add(botonEnviar, gbc);
+		add(botonEnviar, gbc);
 
 		gbc.gridwidth = 1; // restaurar
 
-		frame.setSize(650, 450);
+		setSize(650, 450);
 
-		frame.setMinimumSize(new Dimension(650, 450));
+		setMinimumSize(new Dimension(650, 450));
 
-		frame.setVisible(true);
+		setVisible(true);
 
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 	}
 
@@ -227,7 +224,7 @@ public class Concierto extends JFrame implements ActionListener {
 			panel.add(new JLabel("Precio Final:"));
 			panel.add(new JLabel(precioTotal + " €", SwingConstants.RIGHT));
 
-			JOptionPane.showMessageDialog(frame, panel);
+			JOptionPane.showMessageDialog(this, panel);
 		} else {
 			double descuentoAplicado = precioTotal * descuento / 100;
 			double precioFinal = precioTotal;
@@ -251,12 +248,12 @@ public class Concierto extends JFrame implements ActionListener {
 			panel.add(new JLabel("Precio Final:"));
 			panel.add(new JLabel(precioFinal + " €", SwingConstants.RIGHT));
 
-			JOptionPane.showMessageDialog(frame, panel);
+			JOptionPane.showMessageDialog(this, panel);
 		}
 	}
 
 	public void mensajeValidar(String mensaje) {
-		JOptionPane.showMessageDialog(frame, mensaje, "Advertencia", JOptionPane.WARNING_MESSAGE);
+		JOptionPane.showMessageDialog(this, mensaje, "Advertencia", JOptionPane.WARNING_MESSAGE);
 	}
 
 	public static void main(String[] args) {

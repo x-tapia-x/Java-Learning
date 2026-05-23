@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+// NO CORREGIR ESTE, solo es una prueba
+
 public class ConciertoResponsive implements ActionListener {
 
 	JLabel ciudad, numEntradas, tipoEntradas, codDescuento;
@@ -33,27 +35,26 @@ public class ConciertoResponsive implements ActionListener {
 		gbc.fill = GridBagConstraints.HORIZONTAL;
 		gbc.weightx = 1;
 
-		/* ===== FILA 1 ===== */
+		/*** CIUDAD ***/
 		ciudad = new JLabel("Ciudad:");
 		cbCiudad = new JComboBox<>(ciudades);
-
-		numEntradas = new JLabel("Número entradas:");
-		tfNumEntradas = new JTextField(5);
 
 		gbc.gridx = 0;
 		gbc.gridy = 0;
 		frame.add(ciudad, gbc);
-
 		gbc.gridx = 1;
 		frame.add(cbCiudad, gbc);
+		
+		/*** NUMERO ENTRADAS ***/
+		numEntradas = new JLabel("Número entradas:");
+		tfNumEntradas = new JTextField(5);
 
 		gbc.gridx = 2;
 		frame.add(numEntradas, gbc);
-
 		gbc.gridx = 3;
 		frame.add(tfNumEntradas, gbc);
 
-		/* ===== FILA 2 ===== */
+		/*** TIPO ENTRADAS ***/
 		tipoEntradas = new JLabel("Tipo entrada:");
 
 		rbTipoPista = new JRadioButton("Pista");
@@ -66,7 +67,6 @@ public class ConciertoResponsive implements ActionListener {
 		grupoTipo.add(rbTipoPalco);
 
 		gbc.gridy = 1;
-
 		gbc.gridx = 0;
 		frame.add(tipoEntradas, gbc);
 
@@ -79,25 +79,25 @@ public class ConciertoResponsive implements ActionListener {
 		gbc.gridx = 3;
 		frame.add(rbTipoPalco, gbc);
 
-		/* ===== FILA 3 ===== */
+		/*** CODIGO DESCUENTO ***/
 		codDescuento = new JLabel("Código descuento:");
 		tfCodDescuento = new JTextField(10);
 
-		cbPulcera = new JCheckBox("Pulsera");
-
 		gbc.gridy = 2;
-
 		gbc.gridx = 0;
 		frame.add(codDescuento, gbc);
 
 		gbc.gridx = 1;
 		frame.add(tfCodDescuento, gbc);
 
+		/*** PULCERA ***/
+		cbPulcera = new JCheckBox("Pulsera");
+
 		gbc.gridx = 2;
 		frame.add(cbPulcera, gbc);
 
-		/* ===== FILA 4 BOTÓN ===== */
-		botonEnviar = new JButton("Enviar");
+		/*** BOTON ENVIAR ***/
+		botonEnviar = new JButton("Enviar"); // ocupa 4 columnas
 		botonEnviar.addActionListener(this);
 
 		gbc.gridy = 3;
@@ -107,7 +107,7 @@ public class ConciertoResponsive implements ActionListener {
 
 		frame.add(botonEnviar, gbc);
 
-		frame.pack(); // 👈 clave para responsive en Swing
+		frame.pack(); // 
 		frame.setMinimumSize(new Dimension(500, 300));
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);

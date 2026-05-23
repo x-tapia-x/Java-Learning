@@ -12,6 +12,7 @@ public class DesSerializar {
 		Unmarshaller unmarshaller = context.createUnmarshaller();
 
 		DAW1 clase = (DAW1) unmarshaller.unmarshal(new File("persona.xml"));
+		
 		for (Persona p : clase.getPersonas()) {
 			System.out.println(p.getNombre() + " - " + p.getEdad());
 			if (p.getAficiones().size() == 0) {

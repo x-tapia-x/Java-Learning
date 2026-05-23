@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persona>
+    <nombre>Geison Tapia</nombre>
+    <edad>22</edad>
+    <aficiones>
+        <aficion>
+            <nombre>Programación</nombre>
+            <descripcion>Desarrollar aplicaciones y aprender nuevas tecnologías</descripcion>
+        </aficion>
+        <aficion>
+            <nombre>Ciclismo</nombre>
+            <descripcion>Recorridos en bicicleta por ciudad o rutas naturales</descripcion>
+        </aficion>
+    </aficiones>
+</persona>

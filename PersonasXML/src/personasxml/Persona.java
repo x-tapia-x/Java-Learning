@@ -2,7 +2,7 @@ package personasxml;
 
 import jakarta.xml.bind.annotation.*;
 
-// Indicamos que persona es el elmento ra�z
+// Indicamos que persona es el elmento raíz
 
 @XmlRootElement
 
