@@ -6,10 +6,10 @@ import java.util.Arrays;
 
 public class Main {
 	public static void main(String[] args) throws Exception {
-		Aficion a1 = new Aficion("Leer", "Lectura de novelas hist�ricas");
-		Aficion a2 = new Aficion("Senderismo", "Excursiones por la monta�a");
+		Aficion a1 = new Aficion("Programación", "Desarrollar aplicaciones y aprender nuevas tecnologías");
+		Aficion a2 = new Aficion("Gym", "Entrenamiento físico y mejora de la condición corporal");
 
-		Persona persona = new Persona("Ana", 30, Arrays.asList(a1, a2));
+		Persona persona = new Persona("Geison Tapia", 30, Arrays.asList(a1, a2));
 
 		ObjectMapper mapper = new ObjectMapper();
 
@@ -17,7 +17,7 @@ public class Main {
 		mapper.writerWithDefaultPrettyPrinter().writeValue(new File("persona.json"), persona);
 
 		// Leer desde JSON
-		Persona personaLeida = mapper.readValue(new File("salida.json"), Persona.class);
-		System.out.println("Nombre le�do: " + personaLeida.getNombre() + personaLeida.getAficiones());
+		Persona personaLeida = mapper.readValue(new File("persona.json"), Persona.class);
+		System.out.println("Nombre leído: " + personaLeida.getNombre() + personaLeida.getAficiones());
 	}
 }

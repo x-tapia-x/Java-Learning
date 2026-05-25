@@ -31,3 +31,4 @@ public class Serializar {
 		marshaller.marshal(clase, new File("persona.xml")); // salida a fichero
 	}
 }
+

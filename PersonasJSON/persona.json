@@ -2,10 +2,10 @@
   "nombre" : "Ana",
   "edad" : 30,
   "aficiones" : [ {
-    "nombre" : "Leer",
-    "descripcion" : "Lectura de novelas históricas"
+    "nombre" : "Programación",
+    "descripcion" : "Desarrollar aplicaciones y aprender nuevas tecnologías"
   }, {
-    "nombre" : "Senderismo",
-    "descripcion" : "Excursiones por la montaña"
+    "nombre" : "Gym",
+    "descripcion" : "Entrenamiento físico y mejora de la condición corporal"
   } ]
 }

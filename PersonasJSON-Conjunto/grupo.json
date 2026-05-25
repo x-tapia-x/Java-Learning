@@ -1,0 +1,14 @@
+{
+  "nombre" : "Grupo 1",
+  "personas" : [ {
+    "nombre" : "Geison Tapia",
+    "edad" : 30,
+    "aficiones" : [ {
+      "nombre" : "Programación",
+      "descripcion" : "Desarrollar aplicaciones y aprender nuevas tecnologías"
+    }, {
+      "nombre" : "Gym",
+      "descripcion" : "Entrenamiento físico y mejora de la condición corporal"
+    } ]
+  } ]
+}

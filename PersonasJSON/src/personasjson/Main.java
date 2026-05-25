@@ -1,22 +1,24 @@
 package personasjson;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.io.File;
 import java.util.Arrays;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        Aficion a1 = new Aficion("Leer", "Lectura de novelas histÛricas");
-        Aficion a2 = new Aficion("Senderismo", "Excursiones por la montaÒa");
+	public static void main(String[] args) throws Exception {
+		Aficion a1 = new Aficion("Programaci√≥n", "Desarrollar aplicaciones y aprender nuevas tecnolog√≠as");
+		Aficion a2 = new Aficion("Gym", "Entrenamiento f√≠sico y mejora de la condici√≥n corporal");
 
-        Persona persona = new Persona("Ana", 30, Arrays.asList(a1, a2));
+		Persona persona = new Persona("Ana", 30, Arrays.asList(a1, a2));
 
-        ObjectMapper mapper = new ObjectMapper();
+		ObjectMapper mapper = new ObjectMapper();
 
-        // Escribir a JSON
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File("persona.json"), persona);
+		// Escribir a JSON
+		mapper.writerWithDefaultPrettyPrinter().writeValue(new File("persona.json"), persona);
 
-        // Leer desde JSON
-        Persona personaLeida = mapper.readValue(new File("salida.json"), Persona.class);
-        System.out.println("Nombre leÌdo: " + personaLeida.getNombre() + personaLeida.getAficiones());
-    }
+		// Leer desde JSON
+		Persona personaLeida = mapper.readValue(new File("persona.json"), Persona.class);
+		System.out.println("Nombre le√≠do: " + personaLeida.getNombre() + personaLeida.getAficiones());
+	}
 }
