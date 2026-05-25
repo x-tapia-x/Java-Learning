@@ -1,14 +1,38 @@
 {
   "nombre" : "Grupo 1",
   "personas" : [ {
-    "nombre" : "Geison Tapia",
+    "nombre" : "Ana",
     "edad" : 30,
+    "aficiones" : [ {
+      "nombre" : "Leer",
+      "descripcion" : "Lectura de novelas históricas"
+    }, {
+      "nombre" : "Senderismo",
+      "descripcion" : "Excursiones por la montaña"
+    } ]
+  }, {
+    "nombre" : "Pedro",
+    "edad" : 48,
+    "aficiones" : [ {
+      "nombre" : "Gym",
+      "descripcion" : "Entrenamiento físico y mejora de la condición corporal"
+    }, {
+      "nombre" : "Ciclismo",
+      "descripcion" : "Recorridos en bicicleta por ciudad o rutas naturales"
+    }, {
+      "nombre" : "Leer",
+      "descripcion" : "Lectura de novelas históricas"
+    } ]
+  }, {
+    "nombre" : "Geison Tapia",
+    "edad" : 22,
     "aficiones" : [ {
       "nombre" : "Programación",
       "descripcion" : "Desarrollar aplicaciones y aprender nuevas tecnologías"
-    }, {
-      "nombre" : "Gym",
-      "descripcion" : "Entrenamiento físico y mejora de la condición corporal"
     } ]
+  }, {
+    "nombre" : "Franklin",
+    "edad" : 48,
+    "aficiones" : [ ]
   } ]
 }
