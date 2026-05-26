@@ -4,7 +4,7 @@ import javax.persistence.*;
 import java.util.List;
 import java.util.Scanner;
 
-public class GestionLibros {
+public class GeisonTapiaBBDDOO {
 	public static void main(String[] args) {
 		String titulo, autor, id;
 		int opcion;
