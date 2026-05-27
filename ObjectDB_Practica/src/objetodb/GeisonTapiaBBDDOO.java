@@ -20,7 +20,7 @@ public class GeisonTapiaBBDDOO {
 
 			switch (opcion) {
 			case 1:
-
+				// ALTA LIBRO
 				sc.nextLine();
 
 				System.out.print("Introduce id: ");
@@ -34,50 +34,40 @@ public class GeisonTapiaBBDDOO {
 
 				try {
 
-					// Inicia una transacción para guardar datos
 					em.getTransaction().begin();
 
-					// Crea un nuevo objeto Libro
 					Libro l1 = new Libro(id, titulo, autor);
 
-					// Inserta el objeto en la base de datos
 					em.persist(l1);
 
-					// Confirma los cambios
 					em.getTransaction().commit();
 
 					System.out.println("Libro insertado correctamente");
 
-				} catch (Exception e) {
+				} catch (EntityExistsException | RollbackException e) {
 
-					// Si ocurre un error y la transacción sigue activa,
-					// se cancelan los cambios
 					if (em.getTransaction().isActive()) {
 						em.getTransaction().rollback();
 					}
 
-					// Muestra error cuando el ID ya existe
 					System.out.println("Error: ya existe un libro con ese código");
 
 				}
 
 				break;
 			case 2:
-
-				// Consulta JPQL para obtener todos los libros
+				// MOSTRAR LIBROS
 				TypedQuery<Libro> consulta = em.createQuery("SELECT l FROM Libro l", Libro.class);
 
-				// Ejecuta la consulta y guarda los resultados
 				List<Libro> libros = consulta.getResultList();
 
-				// Recorre la lista y muestra cada libro
 				for (Libro l : libros) {
 					System.out.println(l);
 				}
 
 				break;
 			case 3:
-
+				// BUSCAR LIBROS POR NOMBRE
 				sc.nextLine();
 
 				System.out.print("Introduce el título a buscar: ");
@@ -86,16 +76,13 @@ public class GeisonTapiaBBDDOO {
 				TypedQuery<Libro> consultaTitulo = em.createQuery("SELECT l FROM Libro l WHERE l.titulo = :titulo",
 						Libro.class);
 
-				// Sustituye :titulo por el valor introducido
 				consultaTitulo.setParameter("titulo", titulo);
 
 				List<Libro> resultado = consultaTitulo.getResultList();
 
-				// Verifica si encontró resultados
 				if (resultado.isEmpty()) {
 					System.out.println("No se encontró ningún libro.");
 				} else {
-					// Muestra los libros encontrados
 					for (Libro l : resultado) {
 						System.out.println(l);
 					}
@@ -103,13 +90,12 @@ public class GeisonTapiaBBDDOO {
 
 				break;
 			case 4:
-
+				// MODIFICAR AUTOR
 				sc.nextLine();
 
 				System.out.print("Introduce el id del libro: ");
 				id = sc.nextLine();
 
-				// Busca el libro mediante su clave primaria (id)
 				Libro libro = em.find(Libro.class, id);
 
 				if (libro != null) {
@@ -117,13 +103,10 @@ public class GeisonTapiaBBDDOO {
 					System.out.print("Introduce el nuevo autor: ");
 					autor = sc.nextLine();
 
-					// Inicia transacción
 					em.getTransaction().begin();
 
-					// Modifica el atributo autor
 					libro.setAutor(autor);
 
-					// Guarda cambios
 					em.getTransaction().commit();
 
 					System.out.println("Autor modificado correctamente");
@@ -134,24 +117,20 @@ public class GeisonTapiaBBDDOO {
 
 				break;
 			case 5:
-
+				// BORRAR LIBRO
 				sc.nextLine();
 
 				System.out.print("Introduce el id del libro a borrar: ");
 				id = sc.nextLine();
 
-				// Busca el libro por ID
 				Libro libroEliminar = em.find(Libro.class, id);
 
 				if (libroEliminar != null) {
 
-					// Inicia transacción
 					em.getTransaction().begin();
 
-					// Elimina el objeto de la base de datos
 					em.remove(libroEliminar);
 
-					// Guarda cambios
 					em.getTransaction().commit();
 
 

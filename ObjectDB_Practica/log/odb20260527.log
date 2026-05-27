@@ -1,0 +1,61 @@
+------------------------------------------------------------------------------------------------------------------------
+
+[2026-05-27 10:16:18 #1 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is opened by 3223@Salesianas
+
+[2026-05-27 10:16:18 #2 store] 
+Configuration path: ?
+
+[2026-05-27 10:16:18 #3 type] 
+Type objetodb.Libro is not enhanced.
+
+[2026-05-27 10:16:21 #4 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is closed by 3223@Salesianas
+
+------------------------------------------------------------------------------------------------------------------------
+
+[2026-05-27 10:42:26 #1 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is opened by 4379@Salesianas
+
+[2026-05-27 10:42:26 #2 store] 
+Configuration path: ?
+
+[2026-05-27 10:42:26 #3 type] 
+Type objetodb.Libro is not enhanced.
+
+------------------------------------------------------------------------------------------------------------------------
+
+[2026-05-27 10:44:31 #1 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is opened by 4484@Salesianas
+
+[2026-05-27 10:44:31 #2 store] 
+Configuration path: ?
+
+[2026-05-27 10:44:31 #3 type] 
+Type objetodb.Libro is not enhanced.
+
+------------------------------------------------------------------------------------------------------------------------
+
+[2026-05-27 10:45:58 #1 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' has been recovered (tr. 11-11)
+
+[2026-05-27 10:45:58 #2 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is opened by 4522@Salesianas
+
+[2026-05-27 10:45:58 #3 store] 
+Configuration path: ?
+
+[2026-05-27 10:45:58 #4 type] 
+Type objetodb.Libro is not enhanced.
+
+------------------------------------------------------------------------------------------------------------------------
+
+[2026-05-27 10:46:03 #1 store] 
+Database '/home/inf1/DAW2027/Programación/Java-Learning/ObjectDB_Practica/db/libros.odb' is opened by 4548@Salesianas
+
+[2026-05-27 10:46:03 #2 store] 
+Configuration path: ?
+
+[2026-05-27 10:46:03 #3 type] 
+Type objetodb.Libro is not enhanced.
+

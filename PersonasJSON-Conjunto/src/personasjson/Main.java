@@ -1,5 +1,6 @@
 package personasjson;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -19,17 +20,20 @@ public class Main {
 		Persona p2 = new Persona("Pedro", 48, Arrays.asList(a4, a5, a1));
 		Persona p3 = new Persona("Geison Tapia", 22, Arrays.asList(a3));
 		Persona p4 = new Persona("Franklin", 48, Arrays.asList());
-		Grupo grupo = new Grupo("Grupo 1", Arrays.asList(p1, p2, p3, p4));
-
+		ArrayList<Persona> listaPersonas = new ArrayList<Persona>();
+		listaPersonas.add(p1);
+		listaPersonas.add(p2);
+		listaPersonas.add(p3);
+		listaPersonas.add(p4);
 		ObjectMapper mapper = new ObjectMapper();
 
 		// Escribir a JSON
-		mapper.writerWithDefaultPrettyPrinter().writeValue(new File("grupo.json"), grupo);
+		mapper.writerWithDefaultPrettyPrinter().writeValue(new File("personas.json"), listaPersonas);
 
 		// Leer desde JSON
-		Grupo grupoLeido = mapper.readValue(new File("grupo.json"), Grupo.class);
-		System.out.println("Grupo: " + grupoLeido.getNombre());
-		ArrayList<Persona> personas = (ArrayList<Persona>) grupoLeido.getPersonas();
+		ArrayList<Persona> personas = mapper.readValue(new File("personas.json"),
+				new TypeReference<ArrayList<Persona>>() {
+				});
 		for (Persona persona : personas) {
 			System.out.println("Persona: " + persona.getNombre());
 			System.out.println("Edad: " + persona.getEdad());
